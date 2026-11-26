@@ -7,7 +7,7 @@ The initial deliverable is a working first draft, not the completion standard fo
 | Area | Required evidence | Current audit status |
 |---|---|---|
 | Proposal and rubric alignment | Map each promised analysis and deliverable to implemented behavior and actual artifact | Pending full reconciliation |
-| Data provenance | Immutable official sources, licence, metadata interpretation, download receipts | Pinned manifest and checksum-enforced cache/download; fresh-network full reproduction still pending |
+| Data provenance | Immutable official sources, licence, metadata interpretation, download receipts | Pinned manifest and checksum-enforced retrieval; fresh public-network clean-clone reproduction passed |
 | Quality rules | Official-code interpretation, record-level reason ledger, excluded/retained counts by year and station | Record decisions and station/year exclusion ledgers generated for every scenario |
 | Schema robustness | Small fixture files for both formats, invalid/unknown fields fail clearly | Legacy and modern fixtures cover schema, units, unknown codes, censoring and duplicate ranking |
 | Forecast semantics | Strictly earlier data, availability lag, fitted-label cutoff, eligibility independent of test | Input contracts enforce nonnegative delay, unique station/date and past-only history; delayed labels corrected |
@@ -17,7 +17,7 @@ The initial deliverable is a working first draft, not the completion standard fo
 | Model understanding | Explain loss, features, pooled modeling, limitation of permutation importance | Worked numerical feature example and technical-defense guide committed |
 | Further analysis | Training-only temporal backtests, feature ablation, error distribution and station heterogeneity | Five earlier-year folds, loss and feature ablations, classifier comparisons and station/error diagnostics implemented |
 | Software quality | Clear API, explicit configuration, typed public interfaces, useful errors, modular tests | Input contracts and resolved estimator manifest added; broader interface review pending |
-| Reproduction | Source hashes, clean environment, one command, automated numeric comparison | Automated scientific-field verifier passes; clean-clone replay after all audit changes pending |
+| Reproduction | Source hashes, clean environment, one command, automated numeric comparison | Fresh clone at 1882c5c downloaded all seven sources and passed full primary reproduction, numerical verification and 35 tests |
 | CI | Unit tests plus miniature offline end-to-end pipeline/report generation | 35 passing tests including offline dual-schema pipeline and report rendering with changed metric fixtures |
 | Reporting | All figures/tables generated from one result source; no stale hardcoded findings | Report counts and exploratory figures now derive from result inputs with a source-hash manifest; script and slides refresh remains |
 | Slides | Editable charts, readable rendering, source notes, sufficient method/code detail | 13 slides rendered; code walkthrough and full script notes can improve |
@@ -108,3 +108,10 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - Added six report figures in total, including earlier-year stability and same-cohort missed-event/false-alarm comparisons. Added a source-hash manifest identifying all nine numeric inputs.
 - Added a PDF-generation test that deliberately changes event counts and confirms the prose updates. CI now installs the report group. All 35 tests pass.
 - Rendered and visually inspected all eight report pages, then rechecked the changed chart pages after adding the exploratory figures. No clipping or overlap observed. Presentation/script refresh, final rubric reconciliation and fresh clean-checkout reproduction remain pending.
+
+### Pass 8: fresh public-network reproduction and requirements reconciliation
+
+- Cloned the private GitHub quality-audit branch at 1882c5c into a new temporary directory with no data cache. The documented command downloaded all seven official resources, verified hashes, rebuilt features and all primary sensitivity predictions, generated the eight-page report, and passed 35 tests with exit code zero.
+- All scientific receipt fields passed comparison for primary, lag30, censor-half and both common-cohort views. Primary feature bytes, all three prediction CSVs and validation-importance bytes match the existing results exactly. The compact receipt records hashes, command, commit and limitations.
+- GitHub CI for the same code commit passed. This is same-host macOS full-data reproduction plus Linux offline CI, not full-data cross-platform equivalence. Exploratory fits are not rerun by the primary script.
+- Re-read the saved official course instructions and added a requirement-by-requirement checklist. Actual video recording/access, actual contributions and AI reflection remain group-owned. Slide/script consistency and final handoff remain unfinished; no claim of full goal completion.

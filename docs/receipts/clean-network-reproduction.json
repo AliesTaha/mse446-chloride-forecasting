@@ -1,0 +1,63 @@
+{
+  "verified_utc": "2026-11-26T18:27:18.146987+00:00",
+  "commit": "1882c5c1296f98e8df63e65d8dd93ba59362c549",
+  "clone_url": "https://github.com/AliesTaha/mse446-chloride-forecasting",
+  "branch": "quality-audit",
+  "command": "bash scripts/reproduce.sh",
+  "exit_code": 0,
+  "data_acquisition": "Empty data directory; all seven official resources downloaded over the public network and checksum-verified. No cached data files copied.",
+  "environment": "New clone and virtual environment; uv package cache may be reused. Same macOS host as original run, not an independent operating system.",
+  "clone_directory": "/tmp/mse446-clean-audit.Cqv1Rf",
+  "log_path": "/tmp/mse446-clean-audit.Cqv1Rf.log",
+  "log_sha256": "f488ec76b295fdd09a2d1be5f4ae662bbf2c986f077257acd55f36c8b37fcdfd",
+  "scientific_verification": {
+    "status": "passed",
+    "reference": "docs/receipts/evaluation.json",
+    "scenarios": [
+      "primary",
+      "lag30",
+      "censor_half",
+      "lag30_common",
+      "censor_half_common"
+    ],
+    "relative_tolerance": 1e-10,
+    "absolute_tolerance": 1e-12,
+    "scope": "All scientific fields in the committed evaluation receipt; provenance excluded"
+  },
+  "byte_comparisons": {
+    "features_primary.parquet": {
+      "fresh_sha256": "537912b564f2323703ce6aef994ac55a46d524f1895e2639fda248e92322e4c8",
+      "existing_sha256": "537912b564f2323703ce6aef994ac55a46d524f1895e2639fda248e92322e4c8",
+      "byte_identical": true
+    },
+    "predictions_primary.csv": {
+      "fresh_sha256": "117086fb3533991ecc4dcb2fcced7c553c5cca861cdca8a25a492a16fdcebb00",
+      "existing_sha256": "117086fb3533991ecc4dcb2fcced7c553c5cca861cdca8a25a492a16fdcebb00",
+      "byte_identical": true
+    },
+    "predictions_lag30.csv": {
+      "fresh_sha256": "48a090392cb5e8a43718db681230e467d61cbce143d4e6294fa66ce9806b080b",
+      "existing_sha256": "48a090392cb5e8a43718db681230e467d61cbce143d4e6294fa66ce9806b080b",
+      "byte_identical": true
+    },
+    "predictions_censor_half.csv": {
+      "fresh_sha256": "ddee7ed75853161a260a099a51090d771575e0e8bdd5064101a340f4b370d38c",
+      "existing_sha256": "ddee7ed75853161a260a099a51090d771575e0e8bdd5064101a340f4b370d38c",
+      "byte_identical": true
+    },
+    "validation-importance.csv": {
+      "fresh_sha256": "4177c9ccc8ee25c8336bfeb5c4ebe4d896a1da2bc48650d4e1b3dfaa88800aa2",
+      "existing_sha256": "4177c9ccc8ee25c8336bfeb5c4ebe4d896a1da2bc48650d4e1b3dfaa88800aa2",
+      "byte_identical": true
+    }
+  },
+  "tests": {
+    "passed": 35
+  },
+  "report": "Eight-page PDF generated; main-worktree report previously rendered and reviewed. Fresh PDF has new provenance and was not separately visually reviewed.",
+  "scope_exclusions": [
+    "Does not rerun earlier-year exploratory fits or physical-source audit; report uses committed extension receipts.",
+    "Does not verify video, team contributions or AI reflection."
+  ],
+  "ci_url": "https://github.com/AliesTaha/mse446-chloride-forecasting/actions/runs/45875793369"
+}
