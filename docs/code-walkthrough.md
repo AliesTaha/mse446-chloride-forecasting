@@ -105,3 +105,27 @@ The additional selection audit changes that one choice. For a 2016 forecast, it 
 Both comparisons must contain the same outer station/date/target rows. Otherwise a lower error could simply reflect an easier evaluation population. The code checks that identity before comparing metrics. Earlier-only selection improves pooled boosting MAE from 29.92 to 28.30 mg/L, while the median remains at 23.40. These are retrospective descriptive results: earlier-only fitting does not undo the later knowledge used to design the features and candidate grid.
 
 For rehearsal, explain why changing the last forecast target cannot change a selected configuration or that visit's prediction. Then explain the distinct case of an earlier forecast target: once observed, it may legitimately become a historical feature for a later visit. Neither case permits refitting the frozen estimator during the forecast year.
+
+## Weather pilot: follow one complete window
+
+This is supplementary material for understanding report Appendix E. It is not an extra segment already budgeted into the ten-minute main narration.
+
+The weather extension has three stages. `weather_data.select_pilot` ranks sites by their 2010–2015 observation counts and fixes nearest qualifying climate matches before looking at model performance. `add_weather_windows` creates two predictors from complete prior-day windows. `weather_experiment.run_fold` fits the baseline and two boosting variants on identical rows; `verify_weather` checks saved rows, coverage, baseline values and metrics against reconstructed inputs and the frozen result.
+
+For a chloride visit on **January 10**, the window uses **January 2–8**, inclusive. January 9 and January 10 are excluded. The day gap accommodates the fact that a climate observation date can include the following morning, but historical publication time is still an assumption.
+
+| Observation date | Precipitation, mm | Mean temperature, degrees C | Included? |
+| --- | ---: | ---: | --- |
+| January 1 | 1 | -3 | No: before the seven-day window |
+| January 2–8 | 2, 3, 4, 5, 6, 7, 8 | -2, -1, 0, 1, 2, 3, 4 | Yes: all seven dates |
+| January 9–10 | Any values | Any values | No: too recent |
+
+The two predictors are **35 mm** precipitation and **1 degree C** mean temperature. This is a hand-calculable teaching example used in the tests, not a recorded environmental event. Changing January 9–10 values to extreme numbers cannot change either predictor. Removing January 3, flagging its precipitation, or making either accepted measurement missing makes the entire window incomplete. It does not become a shorter average or a zero-rain day.
+
+Within each annual fold, a station needs at least 24 weather-complete fitting rows. The fold needs 100 fitting rows and two stations in each of the fitting and forecast cohorts. Eligibility uses fitting history; additional forecast observations cannot rescue insufficient fitting history. In a test, changing every forecast target leaves all three models' predictions unchanged while changing their measured errors.
+
+Both boosting versions use the same fixed structural settings and the same fitting/forecast rows. The weather version adds only the two summaries. This isolates that feature addition within the selected cohort. It does not isolate the effect of adding weather to the original full population: only 359 of 1,846 matched rows had complete windows, and the five-year forecast comparison contains 179 visits at four sites.
+
+For this pilot, `weather_minus_history_mae` means weather-model MAE minus original-feature boosting MAE. **Negative favors weather; positive favors the original features.** This direction differs from the primary comparator-minus-boosting interval, so always name the subtraction. The pooled difference is +0.166 mg/L, with mixed annual results. It provides no consistent improvement here; it does not establish that weather is harmful or that hydrology is irrelevant. The seasonal median remains better on this identical subset.
+
+A useful rehearsal question is: “Why did we retain the sparse result instead of switching to a weather station with better observed coverage?” The answer is that station selection and the 25 km rule were fixed before this extension ran. Switching after inspecting outcomes would define a new experiment requiring its own disclosed protocol. More complete, representative data and reviewed spatial matching remain valid future work.
