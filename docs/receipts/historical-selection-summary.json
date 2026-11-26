@@ -1,0 +1,1255 @@
+{
+  "status": "exploratory retrospective earlier-only parameter selection",
+  "protocol": "docs/historical-selection-protocol.md",
+  "forecast_rows": 13814,
+  "folds": [
+    {
+      "forecast_year": 2016,
+      "inner_fit_end_year": 2014,
+      "inner_validation_year": 2015,
+      "inner_training_rows": 12304,
+      "inner_validation_rows": 2694,
+      "inner_eligible_stations": 361,
+      "outer_fit_end_year": 2015,
+      "outer_training_rows": 15758,
+      "outer_eligible_stations": 392,
+      "forecast_rows": 2854,
+      "forecast_stations": 377,
+      "selected_configs": {
+        "ridge": {
+          "alpha": 10.0
+        },
+        "boosting": {
+          "max_leaf_nodes": 31,
+          "l2_regularization": 100.0,
+          "min_samples_leaf": 30
+        }
+      },
+      "inner_trials": [
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 0.1
+          },
+          "mae": 31.50708856769225,
+          "rmse": 107.38195896720899
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 1.0
+          },
+          "mae": 31.506834246495323,
+          "rmse": 107.37665098706573
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 10.0
+          },
+          "mae": 31.50460823091072,
+          "rmse": 107.32577745660254
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 100.0
+          },
+          "mae": 31.549472905065926,
+          "rmse": 107.00751677793204
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 1000.0
+          },
+          "mae": 33.71684540416366,
+          "rmse": 109.88839121653457
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 7,
+            "l2_regularization": 0.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 23.971505530142014,
+          "rmse": 90.70149009821716
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 7,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 23.307125523039137,
+          "rmse": 86.28599803910731
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 7,
+            "l2_regularization": 100.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 23.129750257101872,
+          "rmse": 78.51824454588213
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 15,
+            "l2_regularization": 0.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 24.60837582640834,
+          "rmse": 91.07784309444592
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 15,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 23.964865628408045,
+          "rmse": 85.73986283503449
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 15,
+            "l2_regularization": 100.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 22.896026164130337,
+          "rmse": 77.80439642786324
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 0.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 24.619545645245456,
+          "rmse": 90.85814308002223
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 24.046417316060136,
+          "rmse": 85.87217007949901
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 100.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 22.66738486663411,
+          "rmse": 77.56875521454305
+        }
+      ],
+      "regression": {
+        "persistence": {
+          "mae": 33.11687105816397,
+          "rmse": 231.6044227132923
+        },
+        "seasonal_median": {
+          "mae": 24.958304134548,
+          "rmse": 143.20118675442836
+        },
+        "ridge": {
+          "mae": 37.04863829050146,
+          "rmse": 191.1552876680779
+        },
+        "boosting": {
+          "mae": 29.284187829597112,
+          "rmse": 163.6077222643558
+        }
+      },
+      "comparison": {
+        "persistence": {
+          "historical_selection": {
+            "mae": 33.11687105816397,
+            "rmse": 231.6044227132923
+          },
+          "later_selected_fixed_settings": {
+            "mae": 33.11687105816397,
+            "rmse": 231.6044227132923
+          },
+          "mae_change_historical_minus_fixed": 0.0,
+          "rmse_change_historical_minus_fixed": 0.0
+        },
+        "seasonal_median": {
+          "historical_selection": {
+            "mae": 24.958304134548,
+            "rmse": 143.20118675442836
+          },
+          "later_selected_fixed_settings": {
+            "mae": 24.958304134548,
+            "rmse": 143.20118675442836
+          },
+          "mae_change_historical_minus_fixed": 0.0,
+          "rmse_change_historical_minus_fixed": 0.0
+        },
+        "ridge": {
+          "historical_selection": {
+            "mae": 37.04863829050146,
+            "rmse": 191.1552876680779
+          },
+          "later_selected_fixed_settings": {
+            "mae": 37.04398110150106,
+            "rmse": 191.14160964060176
+          },
+          "mae_change_historical_minus_fixed": 0.004657189000397466,
+          "rmse_change_historical_minus_fixed": 0.013678027476146326
+        },
+        "boosting": {
+          "historical_selection": {
+            "mae": 29.284187829597112,
+            "rmse": 163.6077222643558
+          },
+          "later_selected_fixed_settings": {
+            "mae": 30.090258102811408,
+            "rmse": 167.097264910473
+          },
+          "mae_change_historical_minus_fixed": -0.8060702732142957,
+          "rmse_change_historical_minus_fixed": -3.4895426461172008
+        }
+      }
+    },
+    {
+      "forecast_year": 2017,
+      "inner_fit_end_year": 2015,
+      "inner_validation_year": 2016,
+      "inner_training_rows": 15758,
+      "inner_validation_rows": 2854,
+      "inner_eligible_stations": 392,
+      "outer_fit_end_year": 2016,
+      "outer_training_rows": 19120,
+      "outer_eligible_stations": 414,
+      "forecast_rows": 3123,
+      "forecast_stations": 395,
+      "selected_configs": {
+        "ridge": {
+          "alpha": 0.1
+        },
+        "boosting": {
+          "max_leaf_nodes": 31,
+          "l2_regularization": 100.0,
+          "min_samples_leaf": 30
+        }
+      },
+      "inner_trials": [
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 0.1
+          },
+          "mae": 37.04398110150106,
+          "rmse": 191.14160964060176
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 1.0
+          },
+          "mae": 37.044389660302414,
+          "rmse": 191.1428500942887
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 10.0
+          },
+          "mae": 37.04863829050146,
+          "rmse": 191.1552876680779
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 100.0
+          },
+          "mae": 37.10948019903468,
+          "rmse": 191.28233551666477
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 1000.0
+          },
+          "mae": 38.27840108207117,
+          "rmse": 192.52974029009962
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 7,
+            "l2_regularization": 0.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 30.090258102811408,
+          "rmse": 167.097264910473
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 7,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 30.189997949413215,
+          "rmse": 166.8873474158748
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 7,
+            "l2_regularization": 100.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 29.800135601919308,
+          "rmse": 161.9462556393473
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 15,
+            "l2_regularization": 0.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 30.94671414019037,
+          "rmse": 172.48213245133238
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 15,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 30.28125598093657,
+          "rmse": 167.69675037859707
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 15,
+            "l2_regularization": 100.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 29.49410709680096,
+          "rmse": 163.5273195106875
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 0.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 30.99407618741467,
+          "rmse": 171.27754369412128
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 30.642947717692735,
+          "rmse": 169.65458282869886
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 100.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 29.284187829597112,
+          "rmse": 163.6077222643558
+        }
+      ],
+      "regression": {
+        "persistence": {
+          "mae": 26.47873839257124,
+          "rmse": 107.23072860827268
+        },
+        "seasonal_median": {
+          "mae": 18.800368235670827,
+          "rmse": 73.881075821575
+        },
+        "ridge": {
+          "mae": 32.31807867527134,
+          "rmse": 95.68483795636472
+        },
+        "boosting": {
+          "mae": 27.77971305677462,
+          "rmse": 110.9036211068646
+        }
+      },
+      "comparison": {
+        "persistence": {
+          "historical_selection": {
+            "mae": 26.47873839257124,
+            "rmse": 107.23072860827268
+          },
+          "later_selected_fixed_settings": {
+            "mae": 26.47873839257124,
+            "rmse": 107.23072860827268
+          },
+          "mae_change_historical_minus_fixed": 0.0,
+          "rmse_change_historical_minus_fixed": 0.0
+        },
+        "seasonal_median": {
+          "historical_selection": {
+            "mae": 18.800368235670827,
+            "rmse": 73.881075821575
+          },
+          "later_selected_fixed_settings": {
+            "mae": 18.800368235670827,
+            "rmse": 73.881075821575
+          },
+          "mae_change_historical_minus_fixed": 0.0,
+          "rmse_change_historical_minus_fixed": 0.0
+        },
+        "ridge": {
+          "historical_selection": {
+            "mae": 32.31807867527134,
+            "rmse": 95.68483795636472
+          },
+          "later_selected_fixed_settings": {
+            "mae": 32.31807867527134,
+            "rmse": 95.68483795636472
+          },
+          "mae_change_historical_minus_fixed": 0.0,
+          "rmse_change_historical_minus_fixed": 0.0
+        },
+        "boosting": {
+          "historical_selection": {
+            "mae": 27.77971305677462,
+            "rmse": 110.9036211068646
+          },
+          "later_selected_fixed_settings": {
+            "mae": 30.80839301394793,
+            "rmse": 159.57119303958697
+          },
+          "mae_change_historical_minus_fixed": -3.02867995717331,
+          "rmse_change_historical_minus_fixed": -48.66757193272237
+        }
+      }
+    },
+    {
+      "forecast_year": 2018,
+      "inner_fit_end_year": 2016,
+      "inner_validation_year": 2017,
+      "inner_training_rows": 19120,
+      "inner_validation_rows": 3123,
+      "inner_eligible_stations": 414,
+      "outer_fit_end_year": 2017,
+      "outer_training_rows": 22703,
+      "outer_eligible_stations": 433,
+      "forecast_rows": 3352,
+      "forecast_stations": 415,
+      "selected_configs": {
+        "ridge": {
+          "alpha": 10.0
+        },
+        "boosting": {
+          "max_leaf_nodes": 15,
+          "l2_regularization": 100.0,
+          "min_samples_leaf": 30
+        }
+      },
+      "inner_trials": [
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 0.1
+          },
+          "mae": 32.31807867527134,
+          "rmse": 95.68483795636472
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 1.0
+          },
+          "mae": 32.317914802606055,
+          "rmse": 95.68229720643681
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 10.0
+          },
+          "mae": 32.31660330279035,
+          "rmse": 95.65714763212226
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 100.0
+          },
+          "mae": 32.316713153565836,
+          "rmse": 95.42993127890169
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 1000.0
+          },
+          "mae": 32.64875844517303,
+          "rmse": 94.59971551109423
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 7,
+            "l2_regularization": 0.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 30.80839301394793,
+          "rmse": 159.57119303958697
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 7,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 29.721728566172317,
+          "rmse": 144.61936018182618
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 7,
+            "l2_regularization": 100.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 28.1177842594274,
+          "rmse": 109.25651132844041
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 15,
+            "l2_regularization": 0.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 31.74438041236306,
+          "rmse": 161.71620793176388
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 15,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 30.31083922759888,
+          "rmse": 146.9253360454232
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 15,
+            "l2_regularization": 100.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 27.570681720822215,
+          "rmse": 109.03183082634382
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 0.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 32.71708049209653,
+          "rmse": 163.93219688293203
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 31.025458162573283,
+          "rmse": 149.19824218370448
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 100.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 27.77971305677462,
+          "rmse": 110.9036211068646
+        }
+      ],
+      "regression": {
+        "persistence": {
+          "mae": 28.562142004773268,
+          "rmse": 142.09077711949652
+        },
+        "seasonal_median": {
+          "mae": 22.78366646778043,
+          "rmse": 95.54416069571666
+        },
+        "ridge": {
+          "mae": 32.68491473543648,
+          "rmse": 117.63766347739725
+        },
+        "boosting": {
+          "mae": 28.053225352341524,
+          "rmse": 115.61025057156263
+        }
+      },
+      "comparison": {
+        "persistence": {
+          "historical_selection": {
+            "mae": 28.562142004773268,
+            "rmse": 142.09077711949652
+          },
+          "later_selected_fixed_settings": {
+            "mae": 28.562142004773268,
+            "rmse": 142.09077711949652
+          },
+          "mae_change_historical_minus_fixed": 0.0,
+          "rmse_change_historical_minus_fixed": 0.0
+        },
+        "seasonal_median": {
+          "historical_selection": {
+            "mae": 22.78366646778043,
+            "rmse": 95.54416069571666
+          },
+          "later_selected_fixed_settings": {
+            "mae": 22.78366646778043,
+            "rmse": 95.54416069571666
+          },
+          "mae_change_historical_minus_fixed": 0.0,
+          "rmse_change_historical_minus_fixed": 0.0
+        },
+        "ridge": {
+          "historical_selection": {
+            "mae": 32.68491473543648,
+            "rmse": 117.63766347739725
+          },
+          "later_selected_fixed_settings": {
+            "mae": 32.67834772264676,
+            "rmse": 117.63393077023578
+          },
+          "mae_change_historical_minus_fixed": 0.006567012789716387,
+          "rmse_change_historical_minus_fixed": 0.003732707161475446
+        },
+        "boosting": {
+          "historical_selection": {
+            "mae": 28.053225352341524,
+            "rmse": 115.61025057156263
+          },
+          "later_selected_fixed_settings": {
+            "mae": 29.055963413428202,
+            "rmse": 119.85435166632332
+          },
+          "mae_change_historical_minus_fixed": -1.0027380610866778,
+          "rmse_change_historical_minus_fixed": -4.244101094760694
+        }
+      }
+    },
+    {
+      "forecast_year": 2019,
+      "inner_fit_end_year": 2017,
+      "inner_validation_year": 2018,
+      "inner_training_rows": 22703,
+      "inner_validation_rows": 3352,
+      "inner_eligible_stations": 433,
+      "outer_fit_end_year": 2018,
+      "outer_training_rows": 26121,
+      "outer_eligible_stations": 436,
+      "forecast_rows": 3356,
+      "forecast_stations": 418,
+      "selected_configs": {
+        "ridge": {
+          "alpha": 0.1
+        },
+        "boosting": {
+          "max_leaf_nodes": 31,
+          "l2_regularization": 100.0,
+          "min_samples_leaf": 30
+        }
+      },
+      "inner_trials": [
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 0.1
+          },
+          "mae": 32.67834772264676,
+          "rmse": 117.63393077023578
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 1.0
+          },
+          "mae": 32.67894632123655,
+          "rmse": 117.63426896098996
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 10.0
+          },
+          "mae": 32.68491473543648,
+          "rmse": 117.63766347739725
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 100.0
+          },
+          "mae": 32.74297244147794,
+          "rmse": 117.67427114379987
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 1000.0
+          },
+          "mae": 33.37575707830075,
+          "rmse": 118.17186710652041
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 7,
+            "l2_regularization": 0.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 29.055963413428202,
+          "rmse": 119.85435166632332
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 7,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 29.323542928714996,
+          "rmse": 120.8013306054881
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 7,
+            "l2_regularization": 100.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 28.35293606663452,
+          "rmse": 115.36691242324058
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 15,
+            "l2_regularization": 0.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 28.03317952216701,
+          "rmse": 122.28448465521178
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 15,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 28.499650841582266,
+          "rmse": 124.35553777753874
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 15,
+            "l2_regularization": 100.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 28.053225352341524,
+          "rmse": 115.61025057156263
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 0.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 28.736414773103537,
+          "rmse": 127.61587861171989
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 28.601747982772718,
+          "rmse": 125.39088389755531
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 100.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 27.84568498210042,
+          "rmse": 115.8971591943416
+        }
+      ],
+      "regression": {
+        "persistence": {
+          "mae": 28.16856376638856,
+          "rmse": 144.24299297383587
+        },
+        "seasonal_median": {
+          "mae": 22.31765494636472,
+          "rmse": 121.36159879937576
+        },
+        "ridge": {
+          "mae": 34.129510981679644,
+          "rmse": 137.47796365935832
+        },
+        "boosting": {
+          "mae": 22.660935750083812,
+          "rmse": 97.67098267429094
+        }
+      },
+      "comparison": {
+        "persistence": {
+          "historical_selection": {
+            "mae": 28.16856376638856,
+            "rmse": 144.24299297383587
+          },
+          "later_selected_fixed_settings": {
+            "mae": 28.16856376638856,
+            "rmse": 144.24299297383587
+          },
+          "mae_change_historical_minus_fixed": 0.0,
+          "rmse_change_historical_minus_fixed": 0.0
+        },
+        "seasonal_median": {
+          "historical_selection": {
+            "mae": 22.31765494636472,
+            "rmse": 121.36159879937576
+          },
+          "later_selected_fixed_settings": {
+            "mae": 22.31765494636472,
+            "rmse": 121.36159879937576
+          },
+          "mae_change_historical_minus_fixed": 0.0,
+          "rmse_change_historical_minus_fixed": 0.0
+        },
+        "ridge": {
+          "historical_selection": {
+            "mae": 34.129510981679644,
+            "rmse": 137.47796365935832
+          },
+          "later_selected_fixed_settings": {
+            "mae": 34.129510981679644,
+            "rmse": 137.47796365935832
+          },
+          "mae_change_historical_minus_fixed": 0.0,
+          "rmse_change_historical_minus_fixed": 0.0
+        },
+        "boosting": {
+          "historical_selection": {
+            "mae": 22.660935750083812,
+            "rmse": 97.67098267429094
+          },
+          "later_selected_fixed_settings": {
+            "mae": 24.31603519495636,
+            "rmse": 96.22236882006199
+          },
+          "mae_change_historical_minus_fixed": -1.6550994448725476,
+          "rmse_change_historical_minus_fixed": 1.4486138542289524
+        }
+      }
+    },
+    {
+      "forecast_year": 2020,
+      "inner_fit_end_year": 2018,
+      "inner_validation_year": 2019,
+      "inner_training_rows": 26121,
+      "inner_validation_rows": 3356,
+      "inner_eligible_stations": 436,
+      "outer_fit_end_year": 2019,
+      "outer_training_rows": 29535,
+      "outer_eligible_stations": 438,
+      "forecast_rows": 1129,
+      "forecast_stations": 371,
+      "selected_configs": {
+        "ridge": {
+          "alpha": 0.1
+        },
+        "boosting": {
+          "max_leaf_nodes": 31,
+          "l2_regularization": 100.0,
+          "min_samples_leaf": 30
+        }
+      },
+      "inner_trials": [
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 0.1
+          },
+          "mae": 34.129510981679644,
+          "rmse": 137.47796365935832
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 1.0
+          },
+          "mae": 34.12966955681854,
+          "rmse": 137.47840759259913
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 10.0
+          },
+          "mae": 34.13124851438322,
+          "rmse": 137.4828699046355
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 100.0
+          },
+          "mae": 34.15012288012079,
+          "rmse": 137.52965622111634
+        },
+        {
+          "model": "ridge",
+          "params": {
+            "alpha": 1000.0
+          },
+          "mae": 34.59647548985024,
+          "rmse": 138.12508538954978
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 7,
+            "l2_regularization": 0.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 24.31603519495636,
+          "rmse": 96.22236882006199
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 7,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 24.363007515785128,
+          "rmse": 98.1958002243334
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 7,
+            "l2_regularization": 100.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 23.742202940250234,
+          "rmse": 95.88255901717596
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 15,
+            "l2_regularization": 0.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 24.38929817756023,
+          "rmse": 100.18419971076118
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 15,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 23.90045108762387,
+          "rmse": 96.20799575267088
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 15,
+            "l2_regularization": 100.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 23.40434246797446,
+          "rmse": 98.72324145915647
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 0.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 23.954042873643083,
+          "rmse": 101.27055121748954
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 23.546936593488326,
+          "rmse": 98.20269978356717
+        },
+        {
+          "model": "boosting",
+          "params": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 100.0,
+            "min_samples_leaf": 30
+          },
+          "mae": 22.660935750083812,
+          "rmse": 97.67098267429094
+        }
+      ],
+      "regression": {
+        "persistence": {
+          "mae": 55.862798937112494,
+          "rmse": 232.59789594007174
+        },
+        "seasonal_median": {
+          "mae": 37.2651904340124,
+          "rmse": 168.3676617588108
+        },
+        "ridge": {
+          "mae": 64.55340676388164,
+          "rmse": 209.94233882037105
+        },
+        "boosting": {
+          "mae": 44.743752053540206,
+          "rmse": 141.9914535024569
+        }
+      },
+      "comparison": {
+        "persistence": {
+          "historical_selection": {
+            "mae": 55.862798937112494,
+            "rmse": 232.59789594007174
+          },
+          "later_selected_fixed_settings": {
+            "mae": 55.862798937112494,
+            "rmse": 232.59789594007174
+          },
+          "mae_change_historical_minus_fixed": 0.0,
+          "rmse_change_historical_minus_fixed": 0.0
+        },
+        "seasonal_median": {
+          "historical_selection": {
+            "mae": 37.2651904340124,
+            "rmse": 168.3676617588108
+          },
+          "later_selected_fixed_settings": {
+            "mae": 37.2651904340124,
+            "rmse": 168.3676617588108
+          },
+          "mae_change_historical_minus_fixed": 0.0,
+          "rmse_change_historical_minus_fixed": 0.0
+        },
+        "ridge": {
+          "historical_selection": {
+            "mae": 64.55340676388164,
+            "rmse": 209.94233882037105
+          },
+          "later_selected_fixed_settings": {
+            "mae": 64.55340676388164,
+            "rmse": 209.94233882037105
+          },
+          "mae_change_historical_minus_fixed": 0.0,
+          "rmse_change_historical_minus_fixed": 0.0
+        },
+        "boosting": {
+          "historical_selection": {
+            "mae": 44.743752053540206,
+            "rmse": 141.9914535024569
+          },
+          "later_selected_fixed_settings": {
+            "mae": 46.26826523167495,
+            "rmse": 148.3623831108563
+          },
+          "mae_change_historical_minus_fixed": -1.5245131781347467,
+          "rmse_change_historical_minus_fixed": -6.370929608399422
+        }
+      }
+    }
+  ],
+  "candidate_grids": {
+    "ridge": [
+      {
+        "alpha": 0.1
+      },
+      {
+        "alpha": 1.0
+      },
+      {
+        "alpha": 10.0
+      },
+      {
+        "alpha": 100.0
+      },
+      {
+        "alpha": 1000.0
+      }
+    ],
+    "boosting": [
+      {
+        "max_leaf_nodes": 7,
+        "l2_regularization": 0.0,
+        "min_samples_leaf": 30
+      },
+      {
+        "max_leaf_nodes": 7,
+        "l2_regularization": 10.0,
+        "min_samples_leaf": 30
+      },
+      {
+        "max_leaf_nodes": 7,
+        "l2_regularization": 100.0,
+        "min_samples_leaf": 30
+      },
+      {
+        "max_leaf_nodes": 15,
+        "l2_regularization": 0.0,
+        "min_samples_leaf": 30
+      },
+      {
+        "max_leaf_nodes": 15,
+        "l2_regularization": 10.0,
+        "min_samples_leaf": 30
+      },
+      {
+        "max_leaf_nodes": 15,
+        "l2_regularization": 100.0,
+        "min_samples_leaf": 30
+      },
+      {
+        "max_leaf_nodes": 31,
+        "l2_regularization": 0.0,
+        "min_samples_leaf": 30
+      },
+      {
+        "max_leaf_nodes": 31,
+        "l2_regularization": 10.0,
+        "min_samples_leaf": 30
+      },
+      {
+        "max_leaf_nodes": 31,
+        "l2_regularization": 100.0,
+        "min_samples_leaf": 30
+      }
+    ]
+  },
+  "pooled_comparison": {
+    "persistence": {
+      "historical_selection": {
+        "mae": 31.167782684233387,
+        "rmse": 167.50281151682708
+      },
+      "later_selected_fixed_settings": {
+        "mae": 31.167782684233387,
+        "rmse": 167.50281151682708
+      },
+      "mae_change_historical_minus_fixed": 0.0,
+      "rmse_change_historical_minus_fixed": 0.0
+    },
+    "seasonal_median": {
+      "historical_selection": {
+        "mae": 23.40276893007094,
+        "rmse": 116.5368190976893
+      },
+      "later_selected_fixed_settings": {
+        "mae": 23.40276893007094,
+        "rmse": 116.5368190976893
+      },
+      "mae_change_historical_minus_fixed": 0.0,
+      "rmse_change_historical_minus_fixed": 0.0
+    },
+    "ridge": {
+      "historical_selection": {
+        "mae": 36.45905911887114,
+        "rmse": 145.50270288197896
+      },
+      "later_selected_fixed_settings": {
+        "mae": 36.45650343302501,
+        "rmse": 145.49825810937583
+      },
+      "mae_change_historical_minus_fixed": 0.0025556858461257548,
+      "rmse_change_historical_minus_fixed": 0.004444772603136471
+    },
+    "boosting": {
+      "historical_selection": {
+        "mae": 28.299791788674842,
+        "rmse": 124.57700536032146
+      },
+      "later_selected_fixed_settings": {
+        "mae": 29.921042632881793,
+        "rmse": 138.0550391702396
+      },
+      "mae_change_historical_minus_fixed": -1.6212508442069513,
+      "rmse_change_historical_minus_fixed": -13.478033809918145
+    }
+  },
+  "provenance": {
+    "git_commit": "a538b2cc2c75dace46aa81005e36c97a0ed9220f",
+    "revision_source": "git",
+    "git_worktree_status": [],
+    "prediction_sha256": "fd1d4d626b94e4dc18f4a237286f55bf5b649f0339406bf79e094551a2118c2e",
+    "fixed_prediction_sha256": "a5e577168eb6f2c3d06ce3d66b92e2708057f6b1b577f76c52be83eb03e88643",
+    "protocol_sha256": "02de0ecf083786f356f727e651f33fad092ba3f0fc505962fcc1ac7b7e29c918",
+    "source_manifest_sha256": "83ed7b714987eff50c90b86a8475f7e3992b466905fd2ace3304797013c5f04a",
+    "frozen_grid_source_sha256": "38ea1b1ff61bd32b596196e302c910fcc60b714b594b94b0a40aa4ed3b9aca1d",
+    "source_sha256": {
+      "historical_selection.py": "2426c1a0d7a442acc948343871bfa9051f45798ceddc45f15fc6f71d4b889e19",
+      "backtest.py": "b72bbcad1573d22dbdaf5c8f8f1dcbcbf37e31a9750e73562d0fd404441d84cf",
+      "data.py": "c3299807af6c2ea192e6c99eb9a70dcd3df586243b4f7e93283cb27fd58d7e36",
+      "experiment.py": "11f3236bc8d15c23c14127d2456754324f8fe6b2ca809cc457dc6c200ccd6a7e"
+    }
+  },
+  "caveat": "Selection labels precede each forecast year, but data design and all outcomes have already been inspected. This is not untouched confirmation or a replacement for the original test."
+}
