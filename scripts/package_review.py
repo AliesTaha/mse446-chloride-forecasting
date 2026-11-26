@@ -36,6 +36,7 @@ REQUIRED = [
     "scripts/reproduce_historical_selection.sh",
     "scripts/audit_prediction_sources.py",
     "scripts/audit_all_history.py",
+    "scripts/audit_saved_models.py",
     "src/chloride/historical_selection.py",
     "src/chloride/verify_historical_selection.py",
     "docs/receipts/historical-selection-summary.json",

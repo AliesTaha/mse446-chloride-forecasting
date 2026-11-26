@@ -78,7 +78,10 @@ def main():
         "models": records,
         "relative_tolerance": 1e-10,
         "absolute_tolerance": 1e-12,
-        "provenance": code_provenance(),
+        "provenance": {
+            **code_provenance(),
+            "evaluation_sha256": sha256_file(root / "evaluation.json"),
+        },
         "scope": "Six trusted locally generated estimator files reloaded after artifact verification; all holdout rows, feature names/order and zero clipping checked. This tests serialization/prediction consistency, not retraining independence or operational readiness.",
     }
     (root / "saved-model-replay.json").write_text(json.dumps(receipt, indent=2) + "\n")

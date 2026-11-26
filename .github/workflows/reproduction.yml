@@ -26,6 +26,8 @@ on:
       - scripts/reproduce_all.sh
       - scripts/audit_physical_sources.py
       - scripts/audit_prediction_sources.py
+      - scripts/audit_saved_models.py
+      - scripts/reproduce.sh
       - scripts/audit_all_history.py
       - scripts/audit_sampling_coverage.py
       - scripts/audit_spatial_uncertainty.py
@@ -55,6 +57,7 @@ jobs:
           path: |
             results/evaluation.json
             results/verification.json
+            results/saved-model-replay.json
             results/source-manifest.json
             results/data-audit.json
             results/report-sources.json

@@ -7,5 +7,6 @@ uv run python -m chloride.data
 cp docs/receipts/frozen-config.json results/frozen-config.json
 uv run python -m chloride.experiment evaluate
 uv run python -m chloride.verify
+uv run python scripts/audit_saved_models.py
 uv run --all-groups python -m chloride.report
 uv run pytest -q
