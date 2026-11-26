@@ -23,6 +23,7 @@ on:
       - scripts/reproduce_weather.sh
       - docs/receipts/weather-*.json
       - docs/source-snapshots/weather/**
+      - src/chloride/download.py
       - src/chloride/data.py
       - src/chloride/experiment.py
       - src/chloride/verify.py
@@ -43,6 +44,7 @@ on:
       - scripts/audit_sampling_coverage.py
       - scripts/audit_spatial_uncertainty.py
       - docs/source-snapshots/physical/**
+      - pyproject.toml
       - uv.lock
 
 permissions:
@@ -66,6 +68,7 @@ jobs:
           retention-days: 14
           if-no-files-found: warn
           path: |
+            results/reproduction-status.txt
             results/evaluation.json
             results/verification.json
             results/saved-model-replay.json
