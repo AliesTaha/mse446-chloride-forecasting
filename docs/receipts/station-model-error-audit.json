@@ -1,0 +1,258 @@
+{
+  "status": "post-inspection diagnostic; original forecasts and settings unchanged",
+  "selection": "Three largest local-Ridge squared errors in 2020; ties by station then date",
+  "forecast_year": 2020,
+  "forecast_rows": 1129,
+  "cases": [
+    {
+      "station": "06008200302",
+      "date": "2020-10-21",
+      "fitting_rows": 115,
+      "target": 165.0,
+      "ridge_station": 9669.605819501923,
+      "ridge_pooled": 2600.3241662397313,
+      "seasonal_median": 327.0,
+      "raw_prediction_replayed": 9669.605819501921,
+      "ridge_intercept": 1139.4495652173912,
+      "feature_ranges_and_terms": {
+        "lag1": {
+          "fitting_min": 56.5,
+          "fitting_max": 18200.0,
+          "forecast_value": 4500.0,
+          "centered_linear_term_mg_l": -76.92499590295935
+        },
+        "lag2": {
+          "fitting_min": 56.5,
+          "fitting_max": 18200.0,
+          "forecast_value": 2520.0,
+          "centered_linear_term_mg_l": -82.26216304936305
+        },
+        "lag3": {
+          "fitting_min": 56.5,
+          "fitting_max": 18200.0,
+          "forecast_value": 1070.0,
+          "centered_linear_term_mg_l": 16.761553810224257
+        },
+        "lag_mean": {
+          "fitting_min": 189.0,
+          "fitting_max": 8246.666666666666,
+          "forecast_value": 2696.6666666666665,
+          "centered_linear_term_mg_l": -255.88790340568895
+        },
+        "lag_std": {
+          "fitting_min": 26.210684844162312,
+          "fitting_max": 9887.99110031962,
+          "forecast_value": 1721.8110620312941,
+          "centered_linear_term_mg_l": 244.26711786819365
+        },
+        "days_since": {
+          "fitting_min": 14.0,
+          "fitting_max": 64.0,
+          "forecast_value": 233.0,
+          "centered_linear_term_mg_l": 9343.248340775981
+        },
+        "month_sin": {
+          "fitting_min": -1.0,
+          "fitting_max": 1.0,
+          "forecast_value": -1.0,
+          "centered_linear_term_mg_l": -688.4675509841863
+        },
+        "month_cos": {
+          "fitting_min": -1.0,
+          "fitting_max": 1.0,
+          "forecast_value": -1.8369701987210297e-16,
+          "centered_linear_term_mg_l": 29.421855172329092
+        }
+      },
+      "outside_fitting_range": [
+        "days_since"
+      ],
+      "independently_reconstructed_history": [
+        {
+          "date": "2020-03-02",
+          "chloride_mg_l": 4500.0
+        },
+        {
+          "date": "2020-01-21",
+          "chloride_mg_l": 2520.0
+        },
+        {
+          "date": "2019-12-11",
+          "chloride_mg_l": 1070.0
+        }
+      ],
+      "share_of_2020_squared_error": 0.6262204881740382,
+      "share_of_all_years_squared_error": 0.29794094046632746
+    },
+    {
+      "station": "06006800102",
+      "date": "2020-10-21",
+      "fitting_rows": 104,
+      "target": 75.6,
+      "ridge_station": 4339.581685075305,
+      "ridge_pooled": 1554.3277929123697,
+      "seasonal_median": 364.0,
+      "raw_prediction_replayed": 4339.581685075307,
+      "ridge_intercept": 861.2923076923075,
+      "feature_ranges_and_terms": {
+        "lag1": {
+          "fitting_min": 44.5,
+          "fitting_max": 5620.0,
+          "forecast_value": 2100.0,
+          "centered_linear_term_mg_l": 251.87635985028527
+        },
+        "lag2": {
+          "fitting_min": 44.5,
+          "fitting_max": 5620.0,
+          "forecast_value": 1770.0,
+          "centered_linear_term_mg_l": -144.29620416194203
+        },
+        "lag3": {
+          "fitting_min": 44.5,
+          "fitting_max": 5620.0,
+          "forecast_value": 1040.0,
+          "centered_linear_term_mg_l": -1.2432562129563756
+        },
+        "lag_mean": {
+          "fitting_min": 136.56666666666666,
+          "fitting_max": 3143.3333333333335,
+          "forecast_value": 1636.6666666666667,
+          "centered_linear_term_mg_l": -1.269081388694167
+        },
+        "lag_std": {
+          "fitting_min": 40.66648907065046,
+          "fitting_max": 2991.774445598019,
+          "forecast_value": 542.4327915358117,
+          "centered_linear_term_mg_l": 1.4689609424083192
+        },
+        "days_since": {
+          "fitting_min": 15.0,
+          "fitting_max": 119.0,
+          "forecast_value": 245.0,
+          "centered_linear_term_mg_l": 3617.945590071318
+        },
+        "month_sin": {
+          "fitting_min": -1.0,
+          "fitting_max": 1.0,
+          "forecast_value": -1.0,
+          "centered_linear_term_mg_l": -308.7561440813655
+        },
+        "month_cos": {
+          "fitting_min": -1.0,
+          "fitting_max": 1.0,
+          "forecast_value": -1.8369701987210297e-16,
+          "centered_linear_term_mg_l": 62.56315236394536
+        }
+      },
+      "outside_fitting_range": [
+        "days_since"
+      ],
+      "independently_reconstructed_history": [
+        {
+          "date": "2020-02-19",
+          "chloride_mg_l": 2100.0
+        },
+        {
+          "date": "2020-01-22",
+          "chloride_mg_l": 1770.0
+        },
+        {
+          "date": "2019-11-27",
+          "chloride_mg_l": 1040.0
+        }
+      ],
+      "share_of_2020_squared_error": 0.12603457844293733,
+      "share_of_all_years_squared_error": 0.05996428022030765
+    },
+    {
+      "station": "06008000602",
+      "date": "2020-10-21",
+      "fitting_rows": 115,
+      "target": 143.0,
+      "ridge_station": 3721.017454807504,
+      "ridge_pooled": 1451.7375347216039,
+      "seasonal_median": 235.0,
+      "raw_prediction_replayed": 3721.0174548075033,
+      "ridge_intercept": 717.4147826086956,
+      "feature_ranges_and_terms": {
+        "lag1": {
+          "fitting_min": 58.8,
+          "fitting_max": 5410.0,
+          "forecast_value": 2450.0,
+          "centered_linear_term_mg_l": 96.16870084727854
+        },
+        "lag2": {
+          "fitting_min": 58.8,
+          "fitting_max": 5410.0,
+          "forecast_value": 1640.0,
+          "centered_linear_term_mg_l": -38.94316374885617
+        },
+        "lag3": {
+          "fitting_min": 58.8,
+          "fitting_max": 5410.0,
+          "forecast_value": 507.0,
+          "centered_linear_term_mg_l": 20.022659787384704
+        },
+        "lag_mean": {
+          "fitting_min": 149.86666666666667,
+          "fitting_max": 3036.6666666666665,
+          "forecast_value": 1532.3333333333333,
+          "centered_linear_term_mg_l": -45.42708399980586
+        },
+        "lag_std": {
+          "fitting_min": 18.929694486000912,
+          "fitting_max": 2788.2297251123337,
+          "forecast_value": 975.9643094567205,
+          "centered_linear_term_mg_l": -38.9928516554634
+        },
+        "days_since": {
+          "fitting_min": 14.0,
+          "fitting_max": 64.0,
+          "forecast_value": 233.0,
+          "centered_linear_term_mg_l": 3401.716691037975
+        },
+        "month_sin": {
+          "fitting_min": -1.0,
+          "fitting_max": 1.0,
+          "forecast_value": -1.0,
+          "centered_linear_term_mg_l": -407.5828258771391
+        },
+        "month_cos": {
+          "fitting_min": -1.0,
+          "fitting_max": 1.0,
+          "forecast_value": -1.8369701987210297e-16,
+          "centered_linear_term_mg_l": 16.640545807434457
+        }
+      },
+      "outside_fitting_range": [
+        "days_since"
+      ],
+      "independently_reconstructed_history": [
+        {
+          "date": "2020-03-02",
+          "chloride_mg_l": 2450.0
+        },
+        {
+          "date": "2020-01-21",
+          "chloride_mg_l": 1640.0
+        },
+        {
+          "date": "2019-12-11",
+          "chloride_mg_l": 507.0
+        }
+      ],
+      "share_of_2020_squared_error": 0.08874501387251317,
+      "share_of_all_years_squared_error": 0.04222278477660647
+    }
+  ],
+  "provenance": {
+    "git_commit": "f63b987f2d9d91a88b34c1edbfa1a61e0f68eca1",
+    "revision_source": "git",
+    "git_worktree_status": [],
+    "prediction_sha256": "1cb8d06426a97c4ee05648fca6a18aea9b7af93b182950cbf7ef060db9e439f6",
+    "summary_sha256": "4845da903af7732add8d0aa7f17fe9008fa5f92dffbf333e5cb9a74404390f40",
+    "source_manifest_sha256": "83ed7b714987eff50c90b86a8475f7e3992b466905fd2ace3304797013c5f04a",
+    "audit_source_sha256": "92370f57506bd8836ccb521f77746e20bf24c13184c69fb990d8abc0c6119732"
+  },
+  "limits": "Selected difficult cases, not representative performance. Independent CSV agreement does not verify laboratory accuracy. Centered linear terms depend on scaling and correlated predictors; they do not establish physical or causal importance. No rows removed or parameters retuned."
+}

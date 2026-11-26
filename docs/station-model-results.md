@@ -22,6 +22,22 @@ Equal-station MAE is 31.539 for pooled Ridge, 21.731 for local Ridge and 19.405 
 
 Of 1,942 station/year groups, local Ridge improves MAE in 1,725, worsens it in 217, and has 0 numerical ties under the prespecified 1e-10 mg/L tolerance. These groups overlap in station identity and must not be treated as independent significance trials. Pooled Ridge clips 219 negative raw outputs to zero; local Ridge clips 86.
 
+## Why a few local forecasts are so large
+
+A post-inspection diagnostic selects the three largest local-Ridge squared errors in 2020. It independently reconstructs their targets and three preceding observations from the raw CSV files, refits the local estimators, and checks that the intercept plus standardized feature terms reproduces each saved prediction.
+
+| Station | Observed chloride | Local prediction | Elapsed days | Fitting elapsed-day range | Elapsed-day linear term |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 06008200302 | 165.0 | 9,669.6 | 233 | 14–64 | +9,343.2 |
+| 06006800102 | 75.6 | 4,339.6 | 245 | 15–119 | +3,617.9 |
+| 06008000602 | 143.0 | 3,721.0 | 233 | 14–64 | +3,401.7 |
+
+All three forecasts are dated October 21, 2020; concentrations and linear terms are in mg/L. Elapsed days is the only predictor outside its individual fitting range in these cases, and its positive term dominates the fitted prediction. The largest case alone contributes **62.6% of 2020 squared error** and **29.8% of squared error across all five years**. This helps explain why improved MAE coexists with worse RMSE.
+
+These are deliberately selected difficult cases, not representative examples. Linear terms depend on the fitted scaling and correlated predictors; they describe the calculation, not causal or physical importance. Univariate ranges also do not measure joint novelty. The analysis establishes neither the cause of the sampling gaps nor laboratory accuracy. No observation is removed and no parameter is retuned. Bounds or nonlinear gap effects would require a separately designed future experiment.
+
+The frozen evidence is `docs/receipts/station-model-error-audit.json`; `scripts/audit_station_model_errors.py` reproduces it as part of the station-model runner.
+
 ## Cohort and interpretation limits
 
 The extra requirement of 24 feature-eligible fitting rows removes 156 forecast visits from the existing 13,814-visit earlier-year cohort. It is applied equally to every comparator. Unlike the original pooled Ridge, neither Ridge variant here receives coordinates. Consequently, compare methods within this experiment; a difference from an older table can also reflect these cohort and feature changes.
@@ -37,5 +53,6 @@ Run `bash scripts/reproduce_station_models.sh`, or use the complete `scripts/rep
 - `results/station-models/predictions.csv`: shared keys/targets, all eight predictors, fitting-row counts, raw and clipped Ridge outputs, and both baselines.
 - `results/station-models/summary.json`: all five folds, eligibility counts, metrics, source revision and checksums.
 - `results/station-models/verification.json`: actual verification status and scope.
+- `results/station-models/error-audit.json`: source-checked replay and linear decomposition of three selected large errors.
 
 The verifier reuses the established feature builder and does not independently refit Ridge. The reproduction command performs the refits. The protocol and tests check chronology, common cohorts, local station isolation, raw-to-clipped consistency and resistance to changed saved evidence. A successful replay establishes computation, not prospective performance or course dataset eligibility.

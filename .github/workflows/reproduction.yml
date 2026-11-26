@@ -9,6 +9,8 @@ on:
       - src/chloride/station_models.py
       - src/chloride/verify_station_models.py
       - scripts/reproduce_station_models.sh
+      - scripts/audit_station_model_errors.py
+      - docs/receipts/station-model-error-audit.json
       - docs/station-model-protocol.md
       - docs/receipts/station-model-summary.json
       - src/chloride/weather_quality.py
@@ -85,6 +87,7 @@ jobs:
             results/historical-selection/predictions.csv
             results/station-models/summary.json
             results/station-models/verification.json
+            results/station-models/error-audit.json
             results/station-models/predictions.csv
             results/weather/summary.json
             results/weather/verification.json

@@ -24,6 +24,8 @@ REQUIRED = [
     "docs/receipts/report-build.json",
     "scripts/reproduce_weather.sh",
     "scripts/reproduce_station_models.sh",
+    "scripts/audit_station_model_errors.py",
+    "docs/receipts/station-model-error-audit.json",
     "src/chloride/station_models.py",
     "src/chloride/verify_station_models.py",
     "docs/station-model-protocol.md",

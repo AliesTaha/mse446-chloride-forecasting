@@ -6,3 +6,4 @@ uv sync --frozen --all-groups --python 3.12
 uv run python -m chloride.download
 uv run python -m chloride.station_models
 uv run python -m chloride.verify_station_models
+uv run python scripts/audit_station_model_errors.py
