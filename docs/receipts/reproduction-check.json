@@ -1,0 +1,11 @@
+{
+  "clean_clone": "/tmp/mse446-chloride-reproduction-20261126",
+  "reused_inputs": "Official raw files copied into clone; downloader verified all committed SHA-256 checksums",
+  "metrics_exact_match": true,
+  "files": {
+    "predictions_primary.csv": "117086fb3533991ecc4dcb2fcced7c553c5cca861cdca8a25a492a16fdcebb00",
+    "predictions_lag30.csv": "48a090392cb5e8a43718db681230e467d61cbce143d4e6294fa66ce9806b080b",
+    "predictions_censor_half.csv": "ddee7ed75853161a260a099a51090d771575e0e8bdd5064101a340f4b370d38c",
+    "validation-importance.csv": "4177c9ccc8ee25c8336bfeb5c4ebe4d896a1da2bc48650d4e1b3dfaa88800aa2"
+  }
+}

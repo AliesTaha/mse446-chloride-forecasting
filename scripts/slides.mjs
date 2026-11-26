@@ -25,7 +25,7 @@ export async function addBatch({presentation,input}) {
    if(d.chart==='mae')opts={categories:['Last value','Season median','Ridge','Boosting'],series:[{name:'MAE (mg/L)',values:[26.532881,22.500462,31.971737,24.575491],fill:'#256460'}],hasLegend:false};
    if(d.chart==='events')opts={categories:['Recall (%)','Precision (%)'],series:[{name:'Season median',values:[68.0614,86.9875],fill:'#256460'},{name:'Boosting',values:[81.8689,78.9509],fill:'#CC743D'}],hasLegend:true};
    if(d.chart==='season')opts={categories:['Winter','Spring','Summer','Autumn'],series:[{name:'Season median',values:[78.6118,17.8374,15.2900,18.8899],fill:'#256460'},{name:'Boosting',values:[103.0037,22.2913,14.2892,16.0949],fill:'#CC743D'}],hasLegend:true};
-   s.charts.add('bar',{...opts,position:{left:75,top:168,width:1110,height:335},dataLabels:{showValue:true,position:'outEnd'},yAxis:{majorGridlines:{style:'solid',fill:'#D8DFDA',width:1}}});
+   s.charts.add('bar',{...opts,position:{left:75,top:168,width:1110,height:335},dataLabels:{showValue:true,position:'outEnd',numberFormatCode:'0.0',textStyle:{fontSize:20,bold:true}},xAxis:{textStyle:{fontSize:20}},legend:{position:'bottom',textStyle:{fontSize:20}},yAxis:{title:d.chart==='events'?'Percent':'MAE (mg/L)',textStyle:{fontSize:18},majorGridlines:{style:'solid',fill:'#D8DFDA',width:1}}});
    text(s,d.body,75,540,1110,120,26);
   }
   s.speakerNotes.text=d.note;
