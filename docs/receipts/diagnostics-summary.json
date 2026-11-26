@@ -1,0 +1,26 @@
+{
+  "status": "descriptive diagnostics after original test inspection",
+  "rows": 10630,
+  "stations": 416,
+  "stations_boosting_lower_mae_than_median": 167,
+  "stations_median_lower_mae_than_boosting": 249,
+  "stations_tied": 0,
+  "top_one_percent_visits": 107,
+  "share_of_boosting_absolute_error_in_top_one_percent": 0.30838843852655157,
+  "selected_trace_stations": [
+    "16018410602",
+    "16018403502",
+    "06008301902",
+    "06008501402"
+  ],
+  "trace_selection": "Largest 2010-2020 eligible-feature counts; lexicographic ID tie-break",
+  "observed_concentration_quantiles": {
+    "0": 1.52,
+    "0.25": 15.3,
+    "0.5": 32.8,
+    "0.75": 70.1,
+    "0.9": 147.0,
+    "0.99": 580.7099999999991,
+    "1.0": 7160.0
+  }
+}

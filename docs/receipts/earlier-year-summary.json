@@ -1,0 +1,392 @@
+{
+  "status": "exploratory; settings selected on later validation years",
+  "folds": [
+    {
+      "fit_end_year": 2015,
+      "forecast_year": 2016,
+      "training_rows": 15758,
+      "forecast_rows": 2854,
+      "eligible_stations": 392,
+      "forecast_stations": 377,
+      "regression": {
+        "persistence": {
+          "mae": 33.11687105816397,
+          "rmse": 231.6044227132923
+        },
+        "seasonal_median": {
+          "mae": 24.958304134548,
+          "rmse": 143.20118675442836
+        },
+        "ridge": {
+          "mae": 37.04398110150106,
+          "rmse": 191.14160964060176
+        },
+        "boosting": {
+          "mae": 30.090258102811408,
+          "rmse": 167.097264910473
+        },
+        "boosting_absolute": {
+          "mae": 27.14803860633255,
+          "rmse": 173.0272497788093
+        },
+        "history_only": {
+          "mae": 33.8583868883863,
+          "rmse": 193.8947694261402
+        },
+        "history_month": {
+          "mae": 29.231353275746173,
+          "rmse": 171.6068224943939
+        },
+        "history_location": {
+          "mae": 32.74903610821708,
+          "rmse": 186.3185072485836
+        },
+        "median_all_history": {
+          "mae": 24.866748423265598,
+          "rmse": 143.09046616881662
+        }
+      },
+      "classifier": {
+        "threshold": 0.5,
+        "events": 385,
+        "true_positive": 297,
+        "false_positive": 57,
+        "false_negative": 88,
+        "precision": 0.8389830508474576,
+        "recall": 0.7714285714285715,
+        "average_precision": 0.8800780778931382,
+        "brier_score": 0.03739644917057228
+      }
+    },
+    {
+      "fit_end_year": 2016,
+      "forecast_year": 2017,
+      "training_rows": 19120,
+      "forecast_rows": 3123,
+      "eligible_stations": 414,
+      "forecast_stations": 395,
+      "regression": {
+        "persistence": {
+          "mae": 26.47873839257124,
+          "rmse": 107.23072860827268
+        },
+        "seasonal_median": {
+          "mae": 18.800368235670827,
+          "rmse": 73.881075821575
+        },
+        "ridge": {
+          "mae": 32.31807867527134,
+          "rmse": 95.68483795636472
+        },
+        "boosting": {
+          "mae": 30.80839301394793,
+          "rmse": 159.57119303958697
+        },
+        "boosting_absolute": {
+          "mae": 22.624671513785085,
+          "rmse": 87.74553286193776
+        },
+        "history_only": {
+          "mae": 28.476708067094783,
+          "rmse": 118.27444083789727
+        },
+        "history_month": {
+          "mae": 31.726456730638642,
+          "rmse": 168.88112540733505
+        },
+        "history_location": {
+          "mae": 27.436188176990257,
+          "rmse": 113.66938926758336
+        },
+        "median_all_history": {
+          "mae": 18.757829010566763,
+          "rmse": 73.85861715609124
+        }
+      },
+      "classifier": {
+        "threshold": 0.5,
+        "events": 347,
+        "true_positive": 282,
+        "false_positive": 92,
+        "false_negative": 65,
+        "precision": 0.7540106951871658,
+        "recall": 0.8126801152737753,
+        "average_precision": 0.8495927165251195,
+        "brier_score": 0.036678476177929346
+      }
+    },
+    {
+      "fit_end_year": 2017,
+      "forecast_year": 2018,
+      "training_rows": 22703,
+      "forecast_rows": 3352,
+      "eligible_stations": 433,
+      "forecast_stations": 415,
+      "regression": {
+        "persistence": {
+          "mae": 28.562142004773268,
+          "rmse": 142.09077711949652
+        },
+        "seasonal_median": {
+          "mae": 22.78366646778043,
+          "rmse": 95.54416069571666
+        },
+        "ridge": {
+          "mae": 32.67834772264676,
+          "rmse": 117.63393077023578
+        },
+        "boosting": {
+          "mae": 29.055963413428202,
+          "rmse": 119.85435166632332
+        },
+        "boosting_absolute": {
+          "mae": 23.67843226794472,
+          "rmse": 108.60669380310524
+        },
+        "history_only": {
+          "mae": 28.76193568318159,
+          "rmse": 132.94358309572831
+        },
+        "history_month": {
+          "mae": 29.706277003949914,
+          "rmse": 128.05596003514896
+        },
+        "history_location": {
+          "mae": 28.219687825338124,
+          "rmse": 130.55373656564933
+        },
+        "median_all_history": {
+          "mae": 22.821449880668258,
+          "rmse": 94.71655940697481
+        }
+      },
+      "classifier": {
+        "threshold": 0.5,
+        "events": 411,
+        "true_positive": 304,
+        "false_positive": 91,
+        "false_negative": 107,
+        "precision": 0.769620253164557,
+        "recall": 0.7396593673965937,
+        "average_precision": 0.8390748703270904,
+        "brier_score": 0.041392699594179704
+      }
+    },
+    {
+      "fit_end_year": 2018,
+      "forecast_year": 2019,
+      "training_rows": 26121,
+      "forecast_rows": 3356,
+      "eligible_stations": 436,
+      "forecast_stations": 418,
+      "regression": {
+        "persistence": {
+          "mae": 28.16856376638856,
+          "rmse": 144.24299297383587
+        },
+        "seasonal_median": {
+          "mae": 22.31765494636472,
+          "rmse": 121.36159879937576
+        },
+        "ridge": {
+          "mae": 34.129510981679644,
+          "rmse": 137.47796365935832
+        },
+        "boosting": {
+          "mae": 24.31603519495636,
+          "rmse": 96.22236882006199
+        },
+        "boosting_absolute": {
+          "mae": 23.426092217864632,
+          "rmse": 131.82856646243346
+        },
+        "history_only": {
+          "mae": 28.34311543348738,
+          "rmse": 129.83102035714057
+        },
+        "history_month": {
+          "mae": 25.478239288352498,
+          "rmse": 103.15970457844482
+        },
+        "history_location": {
+          "mae": 27.23483831679273,
+          "rmse": 122.92134487058617
+        },
+        "median_all_history": {
+          "mae": 22.28915375446961,
+          "rmse": 120.8076389255464
+        }
+      },
+      "classifier": {
+        "threshold": 0.5,
+        "events": 383,
+        "true_positive": 296,
+        "false_positive": 68,
+        "false_negative": 87,
+        "precision": 0.8131868131868132,
+        "recall": 0.7728459530026109,
+        "average_precision": 0.8846324726564588,
+        "brier_score": 0.032345987462975644
+      }
+    },
+    {
+      "fit_end_year": 2019,
+      "forecast_year": 2020,
+      "training_rows": 29535,
+      "forecast_rows": 1129,
+      "eligible_stations": 438,
+      "forecast_stations": 371,
+      "regression": {
+        "persistence": {
+          "mae": 55.862798937112494,
+          "rmse": 232.59789594007174
+        },
+        "seasonal_median": {
+          "mae": 37.2651904340124,
+          "rmse": 168.3676617588108
+        },
+        "ridge": {
+          "mae": 64.55340676388164,
+          "rmse": 209.94233882037105
+        },
+        "boosting": {
+          "mae": 46.26826523167495,
+          "rmse": 148.3623831108563
+        },
+        "boosting_absolute": {
+          "mae": 43.07611158761663,
+          "rmse": 174.6606308716243
+        },
+        "history_only": {
+          "mae": 52.73943762385614,
+          "rmse": 212.45626083528364
+        },
+        "history_month": {
+          "mae": 54.10593812044932,
+          "rmse": 168.590524626299
+        },
+        "history_location": {
+          "mae": 50.57324220091783,
+          "rmse": 204.85131642086108
+        },
+        "median_all_history": {
+          "mae": 37.3682019486271,
+          "rmse": 168.58921069247936
+        }
+      },
+      "classifier": {
+        "threshold": 0.5,
+        "events": 180,
+        "true_positive": 132,
+        "false_positive": 31,
+        "false_negative": 48,
+        "precision": 0.8098159509202454,
+        "recall": 0.7333333333333333,
+        "average_precision": 0.8536498600833146,
+        "brier_score": 0.05238515926714226
+      }
+    }
+  ],
+  "pooled_descriptive_regression": {
+    "persistence": {
+      "mae": 31.167782684233387,
+      "rmse": 167.50281151682708
+    },
+    "seasonal_median": {
+      "mae": 23.40276893007094,
+      "rmse": 116.53681909768927
+    },
+    "ridge": {
+      "mae": 36.45650343302501,
+      "rmse": 145.49825810937583
+    },
+    "boosting": {
+      "mae": 29.921042632881786,
+      "rmse": 138.05503917023958
+    },
+    "boosting_absolute": {
+      "mae": 25.681073675093927,
+      "rmse": 132.30046830705737
+    },
+    "history_only": {
+      "mae": 31.608290455706776,
+      "rmse": 151.66574587362928
+    },
+    "history_month": {
+      "mae": 31.03185336077186,
+      "rmse": 146.35391338268093
+    },
+    "history_location": {
+      "mae": 30.56599581266238,
+      "rmse": 146.04598042825418
+    },
+    "median_all_history": {
+      "mae": 23.384899377443173,
+      "rmse": 116.22750608793213
+    }
+  },
+  "pooled_classifier": {
+    "threshold": 0.5,
+    "events": 1706,
+    "true_positive": 1311,
+    "false_positive": 339,
+    "false_negative": 395,
+    "precision": 0.7945454545454546,
+    "recall": 0.768464243845252,
+    "average_precision": 0.8596390628546428,
+    "brier_score": 0.03820187163852084
+  },
+  "configs": {
+    "ridge": {
+      "alpha": 0.1
+    },
+    "boosting": {
+      "max_leaf_nodes": 7,
+      "l2_regularization": 0.0,
+      "min_samples_leaf": 30
+    }
+  },
+  "features": [
+    "lag1",
+    "lag2",
+    "lag3",
+    "lag_mean",
+    "lag_std",
+    "days_since",
+    "latitude",
+    "longitude",
+    "month_sin",
+    "month_cos"
+  ],
+  "ablations": {
+    "history_only": [
+      "lag1",
+      "lag2",
+      "lag3",
+      "lag_mean",
+      "lag_std",
+      "days_since"
+    ],
+    "history_month": [
+      "lag1",
+      "lag2",
+      "lag3",
+      "lag_mean",
+      "lag_std",
+      "days_since",
+      "month_sin",
+      "month_cos"
+    ],
+    "history_location": [
+      "lag1",
+      "lag2",
+      "lag3",
+      "lag_mean",
+      "lag_std",
+      "days_since",
+      "latitude",
+      "longitude"
+    ]
+  },
+  "caveat": "Overlapping stations across folds; no independence or confirmatory significance claim"
+}

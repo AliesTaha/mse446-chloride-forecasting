@@ -64,3 +64,14 @@ Both ML models optimize squared-error loss while parameter selection uses valida
 Contains information licensed under the Open Government Licence – Ontario. Source: [Ontario PWQMN](https://data.ontario.ca/dataset/provincial-stream-water-quality-monitoring-network). Guideline context: [CCME chloride](https://ccme.ca/en/chemical/28).
 
 AI-assisted implementation, analysis, debugging, and writing. Students must review and understand the work and complete truthful AI disclosures, individual contributions, and the video. No student contributions are inferred, and no assessment has been submitted by this repository workflow.
+
+## Exploratory extensions
+
+The `quality-audit` branch adds explicitly exploratory analyses after the original test results were seen. See `docs/exploratory-protocol.md` for their interpretation and limits.
+
+```bash
+uv run python -m chloride.backtest
+uv run python -m chloride.diagnostics
+```
+
+These write to `results/exploratory/`, preserving the original evaluation. Earlier-year folds independently determine station eligibility from their own fitting history. The fixed estimator settings were selected on later validation years, so this is a descriptive stability check, not a fully nested historical selection experiment. Station traces are selected by training-period coverage, not attractive test outcomes.
