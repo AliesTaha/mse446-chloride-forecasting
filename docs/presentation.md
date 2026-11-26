@@ -23,7 +23,7 @@ To rebuild inside Codex, locate the bundled Node, Node packages, Python and pres
 node results/deck-build/build.mjs <absolute-repository-root> <presentation-skill-directory> <bundled-python> <new-output-name.pptx>
 ```
 
-The finalizer refuses to overwrite an existing final output; supply a new output name for a revision. Render and visually review the revised export before replacing the committed draft. Font choice is Arial, verified available on the authoring host. The file has not been opened in native PowerPoint; Artifact Tool import/render and OOXML/workbook validation are the checks actually performed.
+The builder rejects an existing build directory or final export before writing previews or candidates; supply a new output name for a revision. The finalizer also refuses to overwrite a final output. Temporary chart workbooks stay under ignored `results/`. Render and visually review the revised export before replacing the committed draft. Font choice is Arial, verified available on the authoring host. The file has not been opened in native PowerPoint; Artifact Tool import/render and OOXML/workbook validation are the checks actually performed.
 
 ## Recording structure
 
