@@ -94,6 +94,12 @@ A bootstrap replicate draws two stations with replacement. There are four equall
 
 The code keeps each station's visits together, preserves the pairing of model errors, and divides by the number of visits in that replicate. It does not average station means or resample individual visits as if independent. An analytical regression test checks the 7.5 mg/L point difference, interval endpoints, row-order invariance and invariance to duplicating every visit. The example verifies the weighting logic; it does not remove the real study's spatial-dependence limitation.
 
+### How much does the simulation seed affect that interval?
+
+A later numerical audit specified seeds 446–455 with 2,000 replicates each, plus 100,000 replicates at seed 446, before executing those runs. Every specified interval stayed below zero. Across the ten short runs, lower endpoints ranged from -3.686 to -3.525 mg/L and upper endpoints from -0.682 to -0.557 mg/L. The long run gave [-3.587, -0.621], versus the original [-3.626, -0.566].
+
+This checks simulation variation conditional on the same observed station blocks. It does not add independent observations, repair spatial dependence or justify selecting a favorable seed. The original interval remains the reported primary result. Run `uv run python scripts/audit_bootstrap_monte_carlo.py` after primary reproduction; the protocol and every specified result are saved in `docs/receipts/bootstrap-mc-protocol.json` and `docs/receipts/bootstrap-monte-carlo.json`. This optional diagnostic is not part of the eight-stage runner.
+
 ## Concentration prediction versus event prediction
 
 Thresholding a regression prediction at 120 mg/L produces an event decision. It does not produce a calibrated probability. The dedicated classifier produces a probability-like score, uses a fixed 0.5 decision threshold, and has separate probability metrics. Compare these methods on identical visits and include both missed events and false alarms.

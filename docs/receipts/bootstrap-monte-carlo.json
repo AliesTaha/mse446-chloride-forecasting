@@ -1,0 +1,97 @@
+{
+  "status": "post-inspection Monte Carlo stability audit",
+  "visits": 10630,
+  "stations": 416,
+  "point_difference": -2.075029270432823,
+  "short_runs": [
+    {
+      "seed": 446,
+      "replicates": 2000,
+      "ci95_low": -3.6260341988579854,
+      "ci95_high": -0.5661450555207531
+    },
+    {
+      "seed": 447,
+      "replicates": 2000,
+      "ci95_low": -3.5707656203168883,
+      "ci95_high": -0.6285729281823712
+    },
+    {
+      "seed": 448,
+      "replicates": 2000,
+      "ci95_low": -3.5749602507878,
+      "ci95_high": -0.6815943794291921
+    },
+    {
+      "seed": 449,
+      "replicates": 2000,
+      "ci95_low": -3.6860914699245897,
+      "ci95_high": -0.6012546574729065
+    },
+    {
+      "seed": 450,
+      "replicates": 2000,
+      "ci95_low": -3.5246951492369525,
+      "ci95_high": -0.6218778478706668
+    },
+    {
+      "seed": 451,
+      "replicates": 2000,
+      "ci95_low": -3.6097828550297315,
+      "ci95_high": -0.6289726943038041
+    },
+    {
+      "seed": 452,
+      "replicates": 2000,
+      "ci95_low": -3.552564115674293,
+      "ci95_high": -0.6024480318092427
+    },
+    {
+      "seed": 453,
+      "replicates": 2000,
+      "ci95_low": -3.5993273112145623,
+      "ci95_high": -0.5570273338528965
+    },
+    {
+      "seed": 454,
+      "replicates": 2000,
+      "ci95_low": -3.608701930543886,
+      "ci95_high": -0.6423310828694836
+    },
+    {
+      "seed": 455,
+      "replicates": 2000,
+      "ci95_low": -3.6154465010002257,
+      "ci95_high": -0.6108601754341167
+    }
+  ],
+  "long_run": {
+    "seed": 446,
+    "replicates": 100000,
+    "ci95_low": -3.586950047490869,
+    "ci95_high": -0.6210795514525638
+  },
+  "endpoint_ranges_across_short_runs": {
+    "ci95_low": {
+      "min": -3.6860914699245897,
+      "max": -3.5246951492369525
+    },
+    "ci95_high": {
+      "min": -0.6815943794291921,
+      "max": -0.5570273338528965
+    }
+  },
+  "long_minus_original_endpoints": {
+    "ci95_low": 0.039084151367116515,
+    "ci95_high": -0.054934495931810656
+  },
+  "provenance": {
+    "git_commit": "40ecba9d76b0017d2fd8331bdc3a334ce78815cf",
+    "revision_source": "git",
+    "git_worktree_status": [],
+    "protocol_sha256": "35ad1b9334be283f196f8fe9c80644206b135cf816533ee15c8d5056f9db24af",
+    "predictions_sha256": "117086fb3533991ecc4dcb2fcced7c553c5cca861cdca8a25a492a16fdcebb00",
+    "script_sha256": "2086aea116be157c51ed905341dab3bbb2d7e7cb153cbba216ccc1b91026b120"
+  },
+  "limitations": "Monte Carlo variation conditional on observed station blocks only. More replicates do not fix spatial dependence, selection uncertainty or observational sampling bias."
+}

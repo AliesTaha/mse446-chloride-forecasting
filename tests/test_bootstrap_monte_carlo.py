@@ -23,3 +23,15 @@ def test_batched_draws_preserve_unequal_station_weighting():
     np.testing.assert_array_equal(
         [result["ci95_low"], result["ci95_high"]], np.quantile(values, [0.025, 0.975])
     )
+
+
+def test_batching_matches_full_draw_matrix_for_continuous_ratios():
+    counts = np.arange(1, 32)
+    sums = counts * np.sin(counts) * 13
+    grouped = pd.DataFrame({"sum": sums, "count": counts})
+    draws = np.random.default_rng(451).integers(0, len(counts), size=(2507, len(counts)))
+    values = sums[draws].sum(axis=1) / counts[draws].sum(axis=1)
+    result = audit.interval(grouped, seed=451, replicates=2507)
+    np.testing.assert_array_equal(
+        [result["ci95_low"], result["ci95_high"]], np.quantile(values, [0.025, 0.975])
+    )
