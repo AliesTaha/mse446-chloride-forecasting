@@ -27,7 +27,7 @@ A visit is weather-complete only when every one of the seven dates has both acce
 
 ## Comparison and guardrails
 
-Forecast 2016, 2017, 2018, 2019 and 2020 separately, fitting on all earlier weather-complete primary rows from 2010 onward. Within each fold, retain only pilot stations with at least 24 weather-complete fitting rows. Require at least two stations, 100 fitting rows and a nonempty forecast cohort; otherwise report the fold as insufficient rather than relaxing the thresholds.
+Forecast 2016, 2017, 2018, 2019 and 2020 separately, fitting on all earlier weather-complete primary rows from 2010 onward. Within each fold, retain only pilot stations with at least 24 weather-complete fitting rows. Require at least two fitting stations, 100 fitting rows and at least two forecast stations; otherwise report the fold as insufficient rather than relaxing the thresholds.
 
 Fit three methods on identical fitting rows and evaluate identical forecast rows:
 
@@ -42,3 +42,5 @@ Report each fold's visits/stations and MAE/RMSE for all methods, pooled visit-we
 ## Deliverable scope
 
 If feasible, save reproducible acquisition, feature generation, fitting, prediction and verification code, tests with hand-calculable windows and leakage/missingness cases, pinned receipts and a concise results note. A failed coverage gate is a reportable feasibility result. Keep the primary results and existing ten-minute presentation intact until evidence warrants a clearly labeled supplementary revision. Streamflow remains outside this experiment because nearest-gauge distance does not establish river connectivity.
+
+Implementation clarification before fitting: the two-station minimum applies to both fitting and forecast cohorts; folds with fewer forecast stations are reported as insufficient. This makes the original station-count gate explicit without selecting from model results.
