@@ -58,7 +58,7 @@ from sklearn.linear_model import Ridge
 x = np.array([[-1.0], [1.0]])
 y = x[:, 0]
 one = Ridge(alpha=1.0).fit(x, y)
-duplicated = Ridge(alpha=1.0).fit(np.column_stack([y, y]), y)
+duplicated = Ridge(alpha=1.0).fit(np.column_stack([x[:, 0], x[:, 0]]), y)
 print("One predictor at x=1:", one.predict([[1.0]])[0])
 print("Duplicated predictor at x=1:", duplicated.predict([[1.0, 1.0]])[0])
 # Approximately 0.666667 and 0.8, respectively.
