@@ -88,4 +88,16 @@ if __name__ == "__main__":
     output = Path("results/weather/source-quality.json")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(receipt, indent=2) + "\n")
-    print(json.dumps(receipt, indent=2))
+    print("\nWeather source quality (accepted daily values under the fixed rules)")
+    print(
+        f"{'Climate ID':<12} {'Daily rows':>10} {'Precip OK':>10} {'Temp OK':>9} {'Visits':>8} {'Complete windows':>17}"
+    )
+    for source in receipt["climate_sources"]:
+        print(
+            f"{source['climate_id']:<12} {source['daily_records']:>10,} "
+            f"{source['fields']['precipitation']['accepted']:>10,} "
+            f"{source['fields']['temperature']['accepted']:>9,} "
+            f"{source['matched_visits']:>8,} {source['complete_weather_windows']:>17,}"
+        )
+    print("Complete windows need both variables; missing weather is not zero rain.")
+    print(f"All flags, weekday coverage and provenance: {output}", flush=True)

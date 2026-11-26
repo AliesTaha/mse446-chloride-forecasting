@@ -57,7 +57,22 @@ def main():
         raise ValueError("Sampling coverage differs from reference: " + "; ".join(differences))
     output = Path("results/exploratory/sampling-coverage.json")
     output.write_text(json.dumps(receipt, indent=2) + "\n")
-    print(json.dumps(receipt, indent=2))
+    for field, title in [
+        ("primary_feature_cohort", "Primary feature cohort (fitting and forecast years)"),
+        ("earlier_backtest_cohort", "Earlier-year forecast cohort"),
+    ]:
+        print(f"\n{title}")
+        print(
+            f"{'Year':<6} {'Visits':>8} {'Stations':>9} {'DJF':>7} {'MAM':>7} {'JJA':>7} {'SON':>7}"
+        )
+        for row in receipt[field]:
+            seasons = row["season_visits"]
+            print(
+                f"{row['year']:<6} {row['visits']:>8,} {row['stations']:>9,} "
+                + " ".join(f"{seasons[season]:>7,}" for season in ("DJF", "MAM", "JJA", "SON"))
+            )
+    print("Observed retained visits only; these counts do not explain why sampling changed.")
+    print(f"Full counts, fractions and provenance: {output}", flush=True)
 
 
 if __name__ == "__main__":
