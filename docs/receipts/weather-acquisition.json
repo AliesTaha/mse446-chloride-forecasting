@@ -1,0 +1,272 @@
+{
+  "status": "acquired; no weather models fitted",
+  "selection": [
+    {
+      "station": "01010800102",
+      "training_rows": 89,
+      "latitude": 48.35863464,
+      "longitude": -89.28760749,
+      "climate_id": "604S003",
+      "distance_km": 2.3252422195887816,
+      "within_25_km": true
+    },
+    {
+      "station": "16018410602",
+      "training_rows": 83,
+      "latitude": 43.12609589,
+      "longitude": -80.38370323,
+      "climate_id": "6147188",
+      "distance_km": 26.327136775213475,
+      "within_25_km": false
+    },
+    {
+      "station": "16018403502",
+      "training_rows": 77,
+      "latitude": 42.90026526,
+      "longitude": -79.61984636,
+      "climate_id": "6139449",
+      "distance_km": 24.465994013805663,
+      "within_25_km": true
+    },
+    {
+      "station": "06010400102",
+      "training_rows": 68,
+      "latitude": 43.83918989,
+      "longitude": -79.03983861,
+      "climate_id": "6155878",
+      "distance_km": 16.838142807904653,
+      "within_25_km": true
+    },
+    {
+      "station": "06008000602",
+      "training_rows": 67,
+      "latitude": 43.60505564,
+      "longitude": -79.55975311,
+      "climate_id": "6158350",
+      "distance_km": 14.567757258029781,
+      "within_25_km": true
+    },
+    {
+      "station": "06008200302",
+      "training_rows": 67,
+      "latitude": 43.62847489,
+      "longitude": -79.49287136,
+      "climate_id": "6158350",
+      "distance_km": 8.59493334248427,
+      "within_25_km": true
+    },
+    {
+      "station": "06008301902",
+      "training_rows": 67,
+      "latitude": 43.65143464,
+      "longitude": -79.49132861,
+      "climate_id": "6158350",
+      "distance_km": 7.539658604913624,
+      "within_25_km": true
+    },
+    {
+      "station": "06008501402",
+      "training_rows": 67,
+      "latitude": 43.68847164,
+      "longitude": -79.36213573,
+      "climate_id": "6158350",
+      "distance_km": 3.89244331470591,
+      "within_25_km": true
+    },
+    {
+      "station": "06009701102",
+      "training_rows": 67,
+      "latitude": 43.81085851,
+      "longitude": -79.15978098,
+      "climate_id": "615S001",
+      "distance_km": 24.95805784571207,
+      "within_25_km": true
+    },
+    {
+      "station": "06007600302",
+      "training_rows": 62,
+      "latitude": 43.64721276,
+      "longitude": -79.85627811,
+      "climate_id": "6152695",
+      "distance_km": 2.0089485145977677,
+      "within_25_km": true
+    },
+    {
+      "station": "06007600402",
+      "training_rows": 62,
+      "latitude": 43.64635939,
+      "longitude": -79.86622286,
+      "climate_id": "6152695",
+      "distance_km": 1.258928704500963,
+      "within_25_km": true
+    },
+    {
+      "station": "06007600602",
+      "training_rows": 62,
+      "latitude": 43.90965439,
+      "longitude": -80.06325348,
+      "climate_id": "6142400",
+      "distance_km": 28.93560749412546,
+      "within_25_km": false
+    },
+    {
+      "station": "06007600802",
+      "training_rows": 62,
+      "latitude": 43.62923289,
+      "longitude": -80.01039811,
+      "climate_id": "6152695",
+      "distance_km": 10.628550896399968,
+      "within_25_km": true
+    },
+    {
+      "station": "06007601502",
+      "training_rows": 62,
+      "latitude": 43.78373676,
+      "longitude": -80.03480098,
+      "climate_id": "6152695",
+      "distance_km": 20.29527279504202,
+      "within_25_km": true
+    },
+    {
+      "station": "06007601802",
+      "training_rows": 62,
+      "latitude": 43.85620614,
+      "longitude": -80.04821261,
+      "climate_id": "6142400",
+      "distance_km": 26.36350501558767,
+      "within_25_km": false
+    },
+    {
+      "station": "06007602202",
+      "training_rows": 62,
+      "latitude": 43.63747426,
+      "longitude": -79.88616561,
+      "climate_id": "6152695",
+      "distance_km": 0.6292500108564191,
+      "within_25_km": true
+    },
+    {
+      "station": "06007602302",
+      "training_rows": 62,
+      "latitude": 43.88846164,
+      "longitude": -80.06330648,
+      "climate_id": "6142400",
+      "distance_km": 27.40693168693889,
+      "within_25_km": false
+    },
+    {
+      "station": "06007605202",
+      "training_rows": 62,
+      "latitude": 43.80982126,
+      "longitude": -79.92764911,
+      "climate_id": "6152695",
+      "distance_km": 19.28036507783211,
+      "within_25_km": true
+    },
+    {
+      "station": "06006800102",
+      "training_rows": 61,
+      "latitude": 43.51593351,
+      "longitude": -79.61543248,
+      "climate_id": "6155750",
+      "distance_km": 6.025163379950554,
+      "within_25_km": true
+    },
+    {
+      "station": "06007600502",
+      "training_rows": 60,
+      "latitude": 43.62759439,
+      "longitude": -80.02209311,
+      "climate_id": "6152695",
+      "distance_km": 11.584675679916707,
+      "within_25_km": true
+    }
+  ],
+  "sources": [
+    {
+      "climate_id": "604S003",
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&limit=10000&CLIMATE_IDENTIFIER=604S003&datetime=2009-12-24%2F2020-12-31",
+      "retrieved_utc": "2026-11-26T20:15:25.564472+00:00",
+      "sha256": "e1a2d360bb7c26efd599309922a28321f57cc20c70c275c339d32a7515bab5c9",
+      "file": "604S003.json.gz",
+      "bytes": 3923048,
+      "rows": 4026,
+      "accepted_precipitation": 1190,
+      "accepted_temperature": 0
+    },
+    {
+      "climate_id": "6139449",
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&limit=10000&CLIMATE_IDENTIFIER=6139449&datetime=2009-12-24%2F2020-12-31",
+      "retrieved_utc": "2026-11-26T20:15:26.737778+00:00",
+      "sha256": "286240726a6e1ae256c6d0887d5db73600f427d115cf7e4c4980a624b33f0a8d",
+      "file": "6139449.json.gz",
+      "bytes": 3844074,
+      "rows": 4026,
+      "accepted_precipitation": 3712,
+      "accepted_temperature": 3910
+    },
+    {
+      "climate_id": "6152695",
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&limit=10000&CLIMATE_IDENTIFIER=6152695&datetime=2009-12-24%2F2020-12-31",
+      "retrieved_utc": "2026-11-26T20:15:27.920979+00:00",
+      "sha256": "837192213ac53ecb26aea19e68feb2cf88ead24c3168595f5cf319c0f704de3f",
+      "file": "6152695.json.gz",
+      "bytes": 3830894,
+      "rows": 4026,
+      "accepted_precipitation": 2282,
+      "accepted_temperature": 2281
+    },
+    {
+      "climate_id": "6155750",
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&limit=10000&CLIMATE_IDENTIFIER=6155750&datetime=2009-12-24%2F2020-12-31",
+      "retrieved_utc": "2026-11-26T20:15:29.253165+00:00",
+      "sha256": "0e7c4cbf26642abfdf99e46b23cff72358638c8f52baac0cf3e237d2f5917d34",
+      "file": "6155750.json.gz",
+      "bytes": 3734413,
+      "rows": 4026,
+      "accepted_precipitation": 3704,
+      "accepted_temperature": 3980
+    },
+    {
+      "climate_id": "6155878",
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&limit=10000&CLIMATE_IDENTIFIER=6155878&datetime=2009-12-24%2F2020-12-31",
+      "retrieved_utc": "2026-11-26T20:15:30.757157+00:00",
+      "sha256": "b82276b1572e12ff7cc904c7fea5d89337163c1054448edeac46f5fb9ed40055",
+      "file": "6155878.json.gz",
+      "bytes": 3822570,
+      "rows": 4026,
+      "accepted_precipitation": 3442,
+      "accepted_temperature": 3441
+    },
+    {
+      "climate_id": "6158350",
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&limit=10000&CLIMATE_IDENTIFIER=6158350&datetime=2009-12-24%2F2020-12-31",
+      "retrieved_utc": "2026-11-26T20:15:32.021849+00:00",
+      "sha256": "c10ac5ac2c08916eb17521b15b3c7db8842c49757500ee6a42655c78850650d5",
+      "file": "6158350.json.gz",
+      "bytes": 3811726,
+      "rows": 4026,
+      "accepted_precipitation": 1074,
+      "accepted_temperature": 0
+    },
+    {
+      "climate_id": "615S001",
+      "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&limit=10000&CLIMATE_IDENTIFIER=615S001&datetime=2009-12-24%2F2020-12-31",
+      "retrieved_utc": "2026-11-26T20:15:33.467855+00:00",
+      "sha256": "526e64f56334856c0acbefddc10de58aeaed3261640417257f81b55947f854ed",
+      "file": "615S001.json.gz",
+      "bytes": 3815352,
+      "rows": 4026,
+      "accepted_precipitation": 3527,
+      "accepted_temperature": 3893
+    }
+  ],
+  "inventory_sha256": "8dca2fe4758c71ee93a7abd199191de5098aaead496912a379959aa4eb504c43",
+  "feature_sha256": "537912b564f2323703ce6aef994ac55a46d524f1895e2639fda248e92322e4c8",
+  "protocol_sha256": "af0e837cd07c3088313cfe45d79b358335394411d4e47d78e186bba9eab96c93",
+  "provenance": {
+    "git_commit": "222801d62baf65d29aeecb094dbda7a5e698abd1",
+    "revision_source": "git",
+    "git_worktree_status": []
+  }
+}
