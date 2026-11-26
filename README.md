@@ -1,16 +1,66 @@
-# Ontario stream chloride forecasting
+# Forecasting chloride in Ontario streams
 
-MSE 446 Group 7 project. Retrospective next-visit forecasts at established PWQMN stations.
+A reproducible MSE 446 Group 7 project using official Ontario PWQMN records from 2010–2025. The study forecasts the concentration at a planned visit to an established station from past measurements, location, and season.
 
-## Status
-Implementation in progress. No experimental findings claimed yet.
+## Main result
 
-## Development
-Requires uv and Python 3.12. Run `uv sync` and `uv run pytest`.
-Raw public data and generated artifacts are excluded from Git. Source URLs and checksums will be recorded by the download pipeline.
+On 10,630 held-out visits at 416 stations (2023–2025), the station-season median achieved **22.50 mg/L MAE**, compared with **24.58 mg/L** for histogram gradient boosting. The proposed 5% improvement hypothesis was **not supported**. Boosting had lower RMSE and higher recall above 120 mg/L, with more false alarms. See the generated technical report for uncertainty, sensitivity analyses, and limitations.
 
-## Scope
-Train 2010–2020, validate 2021–2022, refit through 2022, test 2023–2025. Compare last observation, station-season median, Ridge, and histogram gradient boosting. All decisions must be frozen before inspecting test performance.
+## Reproduce
 
-## Academic provenance
-AI-assisted implementation and writing. Students must review and understand the work and provide accurate tool disclosures and individual contribution statements. No student contributions are inferred from generated code.
+Install [uv](https://docs.astral.sh/uv/) and run:
+
+```bash
+git clone https://github.com/AliesTaha/mse446-chloride-forecasting.git
+cd mse446-chloride-forecasting
+bash scripts/reproduce.sh
+```
+
+The repository is private; cloning requires access. The script installs pinned Python 3.12 dependencies, downloads approximately 190 MB of official data, verifies source checksums, builds features, evaluates the **committed frozen settings**, creates the report/figures, and runs tests. It does not retune on test data. Allow several minutes; actual duration depends on network and CPU.
+
+If Ontario revises a source file, checksum verification stops the run. Obtain the original snapshot or explicitly version a new study; do not silently bypass the check and call it an exact reproduction. No raw data are committed. No credentials are needed for public Ontario downloads.
+
+### Commands by stage
+
+```bash
+uv sync --frozen --all-groups --python 3.12
+uv run python -m chloride.download
+uv run python -m chloride.data
+# Historical selection command; not needed for frozen reproduction:
+uv run python -m chloride.experiment select
+# Reproduction uses the original selected configuration:
+cp docs/receipts/frozen-config.json results/frozen-config.json
+uv run python -m chloride.experiment evaluate
+uv run --all-groups python -m chloride.report
+uv run pytest -q
+uv run ruff check src tests
+```
+
+## Repository layout
+
+- `src/chloride/download.py`: source retrieval, atomic downloads, checksums.
+- `src/chloride/data.py`: schema normalization, quality rules, duplicate resolution, past-only features.
+- `src/chloride/experiment.py`: validation search, frozen refit/evaluation, paired station bootstrap, threshold metrics.
+- `src/chloride/report.py`: reproducible figures and PDF technical report.
+- `tests/`: leakage, availability, eligibility, duplicate-quality, baseline, and metric checks.
+- `docs/experiment-plan.md`: design and disclosed correctness correction.
+- `docs/receipts/`: input hashes, frozen validation settings, audit, final aggregate results.
+- `docs/video-script.md`: timed draft for the team's recording.
+- `docs/team-review.md`: remaining human review and submission requirements.
+- `data/`, `results/`: ignored raw data and generated outputs.
+
+## Outputs
+
+`results/technical-report.pdf`, `results/evaluation.json`, test predictions for three scenarios, fitted ML models, validation trials/importance, year/station coverage, and figures. Joblib files are local artifacts; load only trusted model files. The presentation is editable in the linked Spaces deck (see `docs/presentation.md`). Generated report and slides are drafts for team review.
+
+## Design
+
+Original training years: 2010–2020. Validation: 2021–2022. Refit through 2022; test: 2023–2025. Eligibility is fixed from training history (24 valid observations). Predictors use three strictly earlier observations. The final models are not updated during test years; earlier test measurements may supply later predictors. The 30-day sensitivity also delays training-label availability at refit.
+
+Both ML models optimize squared-error loss while parameter selection uses validation MAE. No test-driven tuning was performed. Thresholded regression is not a separate classifier. This is a retrospective study, not a deployed environmental warning system.
+
+## Attribution and academic provenance
+
+Contains information licensed under the Open Government Licence – Ontario. Source: [Ontario PWQMN](https://data.ontario.ca/dataset/provincial-stream-water-quality-monitoring-network). Guideline context: [CCME chloride](https://ccme.ca/en/chemical/28).
+
+AI-assisted implementation, analysis, debugging, and writing. Students must review and understand the work and complete truthful AI disclosures, individual contributions, and the video. No student contributions are inferred, and no assessment has been submitted by this repository workflow.
