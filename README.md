@@ -51,7 +51,7 @@ uv run ruff check src tests
 
 ## Outputs
 
-`results/technical-report.pdf`, `results/evaluation.json`, test predictions for three scenarios, fitted ML models, validation trials/importance, year/station coverage, and figures. Joblib files are local artifacts; load only trusted model files. The presentation is editable in the linked Spaces deck (see `docs/presentation.md`). Generated report and slides are drafts for team review.
+`results/technical-report.pdf`, `results/evaluation.json`, test predictions for three scenarios, fitted ML models, validation trials/importance, year/station coverage, and figures. Joblib files are local artifacts; load only trusted model files. The current editable presentation is `deliverables/chloride-slides-draft.pptx` (see `docs/presentation.md`). The older cloud deck is not synchronized. Generated report and slides are drafts for team review.
 
 ## Design
 

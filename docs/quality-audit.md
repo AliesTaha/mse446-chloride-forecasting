@@ -19,9 +19,9 @@ The initial deliverable is a working first draft, not the completion standard fo
 | Software quality | Clear API, explicit configuration, typed public interfaces, useful errors, modular tests | Input contracts and resolved estimator manifest added; broader interface review pending |
 | Reproduction | Source hashes, clean environment, one command, automated numeric comparison | Fresh clone at 1882c5c downloaded all seven sources and passed full primary reproduction, numerical verification and 35 tests |
 | CI | Unit tests plus miniature offline end-to-end pipeline/report generation | 35 passing tests including offline dual-schema pipeline and report rendering with changed metric fixtures |
-| Reporting | All figures/tables generated from one result source; no stale hardcoded findings | Report counts and exploratory figures now derive from result inputs with a source-hash manifest; script and slides refresh remains |
-| Slides | Editable charts, readable rendering, source notes, sufficient method/code detail | 13 slides rendered; code walkthrough and full script notes can improve |
-| Teaching handoff | Team can explain data flow, assumptions, metrics, negative result and limitations | Worked code walkthrough and oral-defense questions committed; final slide/script refresh pending |
+| Reporting | All figures/tables generated from one result source; no stale hardcoded findings | Report and slide charts derive from saved outputs; script refreshed; source hashes and PPTX content checks recorded |
+| Slides | Editable charts, readable rendering, source notes, sufficient method/code detail | 17-slide local PPTX: 13 main plus 4 optional appendices; six editable charts, actual code excerpt and narration notes; rendered and validated |
+| Teaching handoff | Team can explain data flow, assumptions, metrics, negative result and limitations | Worked walkthrough, oral-defense questions and updated timed narration committed; group rehearsal still required |
 | Repository | Private, scoped files, clean history, appropriate dependency declarations, no bulky data | Private repository; direct joblib/threadpoolctl dependencies declared; incremental audit commits pushed |
 | User-owned work | Contributions, AI reflection, video, course submission remain truthful and user-owned | Clearly reserved for group |
 
@@ -115,3 +115,11 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - All scientific receipt fields passed comparison for primary, lag30, censor-half and both common-cohort views. Primary feature bytes, all three prediction CSVs and validation-importance bytes match the existing results exactly. The compact receipt records hashes, command, commit and limitations.
 - GitHub CI for the same code commit passed. This is same-host macOS full-data reproduction plus Linux offline CI, not full-data cross-platform equivalence. Exploratory fits are not rerun by the primary script.
 - Re-read the saved official course instructions and added a requirement-by-requirement checklist. Actual video recording/access, actual contributions and AI reflection remain group-owned. Slide/script consistency and final handoff remain unfinished; no claim of full goal completion.
+
+### Pass 9: presentation and narration refresh
+
+- Existing Spaces connection was unavailable; reconnect attempts returned an authorization/task error and the prior Artifact Session was closed. Used the presentation skill's local PowerPoint fallback. The old cloud deck is explicitly marked stale, not claimed updated.
+- Prepared 13 main slides plus four optional appendices. Refreshed the narration (1,033 technical words) with an actual indexing-code explanation, original findings, sensitivities and exploratory results. The group-owned disclosure/contribution section remains intentionally incomplete.
+- Slide numbers and six charts derive from saved evidence, with input hashes. Charts use six-decimal presentation values and one-decimal display labels. Embedded editable workbook snapshots preserve these literal values; no source workbook formulas are claimed.
+- Inspected all 17 slides. Final exported PPTX reimported and rendered identically pixel-for-pixel to the reviewed authoring renders. Package, geometry, font and native-chart/workbook checks pass; all 17 titles/source notes, 13 narration notes and six native chart data sets match the content specification. Native PowerPoint opening was not tested.
+- Committed the small reviewed PPTX in deliverables so it is available from a clone. Added exact fallback status, editing/build instructions, and artifact checks. Group rehearsal, final handoff packaging and the broader audit remain in scope.

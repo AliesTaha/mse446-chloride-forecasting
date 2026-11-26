@@ -8,9 +8,9 @@ The instructions describe three grading dimensions, without numeric subweights: 
 
 | Requirement | Current evidence | Remaining action |
 |---|---|---|
-| Ten-minute video or accessible video link | Timed narration draft in `docs/video-script.md` | Refresh narration for final slides, rehearse, record, verify actual duration and evaluator access |
+| Ten-minute video or accessible video link | Timed narration draft in `docs/video-script.md` | Narration refreshed for 13 main slides; rehearse, record, verify actual duration and evaluator access |
 | Every team member visibly participates | `docs/team-review.md` states this requirement | Group records visible, audible participation; no video has been produced or checked |
-| Copy of slides actually used | Editable Spaces deck identified in `docs/presentation.md`; source in `scripts/slides.mjs` | Update stale future-work statements and extension summary, render review, complete group-owned sections, export the exact recorded deck |
+| Copy of slides actually used | Reviewed local PPTX in `deliverables/`; data-derived source and narration documented in `docs/presentation.md` | Content refreshed and rendered; group completes its section and uses the exact reviewed deck for recording |
 | Commented code and reproducibility instructions | `src/chloride/`, `README.md`, `scripts/reproduce.sh`, pinned `uv.lock`, checksum manifest, tests and CI | Complete final clean-clone verification and team code review; package the reviewed revision |
 | Breakdown of each member's work, separate PDF or slide ending | Completion instructions in `docs/team-review.md` | Group supplies truthful actual contributions; no member's implementation contribution is asserted |
 | Generative-AI disclosure and reflection for each tool | Explicit draft status and AI-assistance statement in report; completion checklist | Group describes actual tools, uses and effectiveness in the final video/slides; proposal disclosure alone is insufficient |

@@ -9,7 +9,7 @@ The computed experiment and generated materials are drafts for the group to revi
 - Complete your own truthful contribution breakdown. Do not describe generated implementation as a member's independent work.
 - Complete AI-use disclosure/reflection, including the actual assistance used for code, experimental design, debugging, report, slides, and script. The proposal disclosure does not cover this automatically.
 - Rehearse the script, verify all values against results/evaluation.json, and record all members visibly participating in the 10-minute video.
-- Export the editable presentation from its viewer as PPTX if needed. Add completed contribution and AI-reflection content before recording and submitting.
+- Use `deliverables/chloride-slides-draft.pptx`, the current reviewed fallback; the older cloud deck is not synchronized. Add completed contribution and AI-reflection content before recording and submitting.
 - Check evaluator access to the video and include slides, commented code, instructions, and contributions in the final submission.
 
 No member contributions or claims of independent authorship have been fabricated. Speaking parts may be assigned separately from actual contribution credits.
