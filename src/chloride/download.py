@@ -2,6 +2,8 @@
 
 import hashlib
 import json
+import os
+import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -31,7 +33,10 @@ def ensure_resource(resource: dict, root: Path) -> dict:
                 f"Cached source checksum mismatch: {filename}; inspect or replace the cache explicitly"
             )
     else:
-        partial = destination.with_suffix(destination.suffix + ".partial")
+        with tempfile.NamedTemporaryFile(
+            dir=root, prefix=f".{filename}.", suffix=".partial", delete=False
+        ) as temporary:
+            partial = Path(temporary.name)
         try:
             with requests.get(resource["url"], stream=True, timeout=120) as response:
                 response.raise_for_status()
@@ -42,7 +47,18 @@ def ensure_resource(resource: dict, root: Path) -> dict:
                 raise ValueError(
                     f"Official source changed: {filename}; refusing to use a different snapshot"
                 )
-            partial.replace(destination)
+            if partial.stat().st_size != resource["bytes"]:
+                raise ValueError(f"Source byte count disagrees with manifest: {filename}")
+            try:
+                # An atomic hard link publishes a complete file without replacing
+                # another process's cache entry. Both paths are on the same disk.
+                os.link(partial, destination)
+            except FileExistsError:
+                if sha256_file(destination) != resource["sha256"]:
+                    raise ValueError(
+                        f"Concurrent cache checksum mismatch: {filename}; "
+                        "leaving the existing file untouched"
+                    ) from None
         finally:
             partial.unlink(missing_ok=True)
     if destination.stat().st_size != resource["bytes"]:
