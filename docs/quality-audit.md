@@ -18,8 +18,8 @@ The initial deliverable is a working first draft, not the completion standard fo
 | Further analysis | Training-only temporal backtests, feature ablation, error distribution and station heterogeneity | Five earlier-year folds, loss and feature ablations, classifier comparisons and station/error diagnostics implemented |
 | Software quality | Clear API, explicit configuration, typed public interfaces, useful errors, modular tests | Input contracts and resolved estimator manifest added; broader interface review pending |
 | Reproduction | Source hashes, clean environment, one command, automated numeric comparison | Automated scientific-field verifier passes; clean-clone replay after all audit changes pending |
-| CI | Unit tests plus miniature offline end-to-end pipeline/report generation | 34 passing tests including offline dual-schema end-to-end pipeline; report-generation CI test pending |
-| Reporting | All figures/tables generated from one result source; no stale hardcoded findings | Report/script/slides contain hardcoded values |
+| CI | Unit tests plus miniature offline end-to-end pipeline/report generation | 35 passing tests including offline dual-schema pipeline and report rendering with changed metric fixtures |
+| Reporting | All figures/tables generated from one result source; no stale hardcoded findings | Report counts and exploratory figures now derive from result inputs with a source-hash manifest; script and slides refresh remains |
 | Slides | Editable charts, readable rendering, source notes, sufficient method/code detail | 13 slides rendered; code walkthrough and full script notes can improve |
 | Teaching handoff | Team can explain data flow, assumptions, metrics, negative result and limitations | Worked code walkthrough and oral-defense questions committed; final slide/script refresh pending |
 | Repository | Private, scoped files, clean history, appropriate dependency declarations, no bulky data | Private repository; direct joblib/threadpoolctl dependencies declared; incremental audit commits pushed |
@@ -100,3 +100,11 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - Nearby hydrometric gauges exist for the training cohort, but geographic distance does not prove river connectivity or historical coverage. The nearest overlapping climate candidate for the pilot had precipitation on only 164 of 365 daily rows in 2019. Missing days cannot be treated as zero.
 - Documented a source-backed plan for hydrologic matching, completeness, quality flags, antecedent windows and publication-time assumptions in `docs/physical-driver-feasibility.md`. No physical features were added to the original fitted models and no accuracy claim is made.
 - Refreshed the acceptance ledger to distinguish implemented safeguards from remaining report, slides, rubric and clean-reproduction work. The extended goal remains active.
+
+### Pass 7: report consistency and render validation
+
+- Corrected stale statements that the dedicated classifier had not been trained. Preserved the original 2023-2025 comparison and labeled the three extension appendices as exploratory, including the later-selected-setting limitation.
+- Primary seasonal and event counts now come from saved numeric outputs. Earlier-year comparisons, ablations, classifier decisions, station heterogeneity and physical-source feasibility derive from committed receipts, explicitly distinguished from fresh primary outputs.
+- Added six report figures in total, including earlier-year stability and same-cohort missed-event/false-alarm comparisons. Added a source-hash manifest identifying all nine numeric inputs.
+- Added a PDF-generation test that deliberately changes event counts and confirms the prose updates. CI now installs the report group. All 35 tests pass.
+- Rendered and visually inspected all eight report pages, then rechecked the changed chart pages after adding the exploratory figures. No clipping or overlap observed. Presentation/script refresh, final rubric reconciliation and fresh clean-checkout reproduction remain pending.

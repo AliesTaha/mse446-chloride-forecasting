@@ -1,5 +1,6 @@
 """Produce figures and an evidence-backed PDF report from saved experiment results."""
 
+import hashlib
 import json
 from html import escape
 from pathlib import Path
@@ -22,7 +23,6 @@ from reportlab.platypus import (
     TableStyle,
 )
 
-OUT = Path("results")
 LABELS = {
     "persistence": "Last observation",
     "seasonal_median": "Station-season median",
@@ -31,13 +31,164 @@ LABELS = {
 }
 
 
-def build():
-    result = json.loads((OUT / "evaluation.json").read_text())
-    frozen = json.loads((OUT / "frozen-config.json").read_text())
-    audit = json.loads((OUT / "data-audit.json").read_text())["primary"]
+def exploratory_sections(receipts: Path) -> list[tuple[str, list[str]]]:
+    """Narrate committed extension receipts without implying a fresh rerun."""
+    earlier = json.loads((receipts / "earlier-year-summary.json").read_text())
+    diagnostic = json.loads((receipts / "diagnostics-summary.json").read_text())
+    physical = json.loads((receipts / "physical-source-summary.json").read_text())
+    pooled = earlier["pooled_descriptive_regression"]
+    decisions = earlier["pooled_event_comparison"]
+    classifier = decisions["classifier"]
+    regression = decisions["boosting"]
+    baseline = decisions["seasonal_median"]
+    folds = earlier["folds"]
+    wins = sum(
+        f["regression"]["seasonal_median"]["mae"] < f["regression"]["boosting"]["mae"]
+        and f["regression"]["seasonal_median"]["mae"] < f["regression"]["boosting_absolute"]["mae"]
+        for f in folds
+    )
+    fold_detail = "; ".join(
+        f"{f['forecast_year']}: {f['forecast_rows']:,} visits at {f['forecast_stations']} stations"
+        for f in folds
+    )
+    pilot = physical["pilot"]
+    return [
+        (
+            "Appendix A: exploratory temporal comparisons",
+            [
+                (
+                    "These analyses were specified after the original test outcomes had been inspected. "
+                    "They preserve the original frozen result. Settings selected on 2021-2022 validation "
+                    "are reused in earlier years, so this is a descriptive stability analysis, not a "
+                    "nested historical model-selection simulation or independent confirmation."
+                ),
+                (
+                    f"Expanding fitting windows ending 2015-2019 forecast the following year. Each fold "
+                    f"derives its own station eligibility from the fitting history and uses past-only "
+                    f"features. The cohorts are {fold_detail}. Stations recur across folds; pooled "
+                    f"scores are visit-weighted summaries, not averages of independent trials."
+                ),
+                (
+                    f"Across {classifier['visits']:,} visits, seasonal-median MAE was "
+                    f"{pooled['seasonal_median']['mae']:.2f} mg/L; squared-error boosting "
+                    f"{pooled['boosting']['mae']:.2f}; absolute-error boosting "
+                    f"{pooled['boosting_absolute']['mae']:.2f}. The median had lower MAE than both "
+                    f"boosting variants in {wins} of {len(folds)} folds. Changing the loss improved "
+                    f"boosting's pooled MAE but did not establish an advantage over this baseline."
+                ),
+                (
+                    f"Fixed squared-error feature ablations gave MAE "
+                    f"{pooled['history_only']['mae']:.2f} for history only, "
+                    f"{pooled['history_month']['mae']:.2f} for history plus month, and "
+                    f"{pooled['history_location']['mae']:.2f} for history plus location. "
+                    f"These are descriptive comparisons with unchanged structural settings. "
+                    f"Using every valid fitting visit for the median, including initial visits without "
+                    f"three lags, gave MAE {pooled['median_all_history']['mae']:.2f}. The original "
+                    f"baseline definition and reported result are retained."
+                ),
+                (
+                    "Reproduce with python -m chloride.backtest after primary data preparation. "
+                    "This appendix reads the committed earlier-year-summary.json receipt; the default "
+                    "primary reproduction does not silently rerun or reselect exploratory models."
+                ),
+            ],
+        ),
+        (
+            "Appendix B: classifier and station diagnostics",
+            [
+                (
+                    f"On the same {classifier['visits']:,} earlier-year visits with "
+                    f"{classifier['events']:,} events, the dedicated classifier at probability >=0.5 "
+                    f"detected {classifier['true_positive']:,} exceedances, missed "
+                    f"{classifier['false_negative']:,}, and raised {classifier['false_positive']:,} "
+                    f"false alarms. Precision was {classifier['precision']:.1%}; recall "
+                    f"{classifier['recall']:.1%}. The threshold was fixed, not selected on these outcomes."
+                ),
+                (
+                    f"Thresholding squared-error regression above 120 mg/L detected "
+                    f"{regression['true_positive']:,}, missed {regression['false_negative']:,}, and "
+                    f"raised {regression['false_positive']:,} false alarms. Relative to regression, "
+                    f"the classifier changed detections by "
+                    f"{classifier['true_positive'] - regression['true_positive']:+,} and false alarms "
+                    f"by {classifier['false_positive'] - regression['false_positive']:+,}. The median "
+                    f"baseline detected {baseline['true_positive']:,} with "
+                    f"{baseline['false_positive']:,} false alarms. No method dominates every cost tradeoff."
+                ),
+                (
+                    "These same-cohort comparisons address the TA's classifier suggestion. Comparing "
+                    "their raw precision or recall directly with the primary 2023-2025 values would "
+                    "confound model choice with the observation period and event prevalence."
+                ),
+                (
+                    f"Separate descriptive diagnostics on the original test set found lower "
+                    f"station-level boosting MAE at "
+                    f"{diagnostic['stations_boosting_lower_mae_than_median']} stations and lower "
+                    f"median-baseline MAE at {diagnostic['stations_median_lower_mae_than_boosting']}, "
+                    f"with {diagnostic['stations_tied']} ties. The largest "
+                    f"{diagnostic['top_one_percent_visits']} boosting absolute errors accounted for "
+                    f"{diagnostic['share_of_boosting_absolute_error_in_top_one_percent']:.2%} of its "
+                    f"total absolute error. This concentration is not a justification for deleting "
+                    f"extreme outcomes after seeing their errors."
+                ),
+                (
+                    "Station traces are selected by training coverage, not attractive test performance. "
+                    "Diagnostics also export error by year, month, season and time since the prior "
+                    "reading. Reproduce with python -m chloride.diagnostics. The committed diagnostic "
+                    "receipt supplies the figures in this paragraph."
+                ),
+            ],
+        ),
+        (
+            "Appendix C: physical-driver feasibility",
+            [
+                (
+                    "Official ECCC GeoMet inventories and daily observations were queried separately "
+                    "from the prediction experiment. Geographic proximity is an inventory check; it "
+                    "does not prove that a flow gauge represents the same connected river reach."
+                ),
+                (
+                    f"The inventory contained {physical['ontario_flow_inventory']:,} Ontario flow "
+                    f"stations, including discontinued stations. Of "
+                    f"{physical['stations_with_coordinates']} eligible PWQMN sites with coordinates, "
+                    f"{physical['flow_proximity_only']['within_10_km']} had a gauge within 10 km. "
+                    f"Among {physical['ontario_climate_inventory']:,} climate stations, "
+                    f"{physical['climate_daily_span_overlaps_2010_2025']} had daily date spans "
+                    f"overlapping some of 2010-2025. Date-span overlap is not continuous coverage."
+                ),
+                (
+                    f"The training-coverage-selected pilot was PWQMN {pilot['pwqmn_station']}. Its "
+                    f"nearest inventory flow candidate ({pilot['flow_candidate']}) had "
+                    f"{pilot['nonnull_discharge']} non-null daily discharge values in {pilot['year']}. "
+                    f"Its nearest overlapping climate candidate ({pilot['climate_candidate']}) "
+                    f"had total precipitation on only {pilot['nonnull_total_precipitation']} of "
+                    f"{pilot['climate_daily_rows']} daily rows. Missing values must not become dry days."
+                ),
+                (
+                    "A defensible extension needs reviewed river connectivity, drainage-area context, "
+                    "quality-flag handling, minimum daily coverage, and antecedent aggregation windows "
+                    "ending before the forecast date. Final revised archives do not establish historical "
+                    "publication time. No physical covariates were fitted and no improvement is claimed."
+                ),
+                (
+                    "Source: https://api.weather.gc.ca/collections and official documentation at "
+                    "https://eccc-msc.github.io/open-data/msc-geomet/ogc_api_en/ . Exact query URLs, "
+                    "response checksums and retrieval times are recorded in physical-source-summary.json. "
+                    "See docs/physical-driver-feasibility.md and scripts/audit_physical_sources.py. "
+                    "This optional live-source audit can change as upstream archives are revised."
+                ),
+            ],
+        ),
+    ]
+
+
+def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
+    """Render current primary results and explicitly identified extension receipts."""
+    result = json.loads((root / "evaluation.json").read_text())
+    frozen = json.loads((root / "frozen-config.json").read_text())
+    audit = json.loads((root / "data-audit.json").read_text())["primary"]
     primary = result["primary"]
     metrics = primary["metrics"]
-    out = OUT / "figures"
+    out = root / "figures"
     out.mkdir(exist_ok=True)
     plt.rcParams.update(
         {
@@ -56,12 +207,15 @@ def build():
         color=["#829A97", "#173D3B", "#829A97", "#CC743D"],
     )
     ax.bar_label(bars, fmt="%.2f", padding=5)
-    ax.set(xlabel="Test MAE (mg/L); lower is better", xlim=(0, 38))
+    ax.set(
+        xlabel="Test MAE (mg/L); lower is better",
+        xlim=(0, max(metrics[n]["mae"] for n in names) * 1.2),
+    )
     ax.invert_yaxis()
     fig.tight_layout()
     fig.savefig(out / "mae.png", dpi=180)
     plt.close(fig)
-    seasonal = pd.read_csv(OUT / "seasonal-errors.csv")
+    seasonal = pd.read_csv(root / "seasonal-errors.csv")
     fig, ax = plt.subplots(figsize=(8, 4))
     for model, color in [("seasonal_median", "#173D3B"), ("boosting", "#CC743D")]:
         d = seasonal[seasonal.model.eq(model)].set_index("season").loc[["DJF", "MAM", "JJA", "SON"]]
@@ -71,14 +225,14 @@ def build():
     fig.tight_layout()
     fig.savefig(out / "seasonal.png", dpi=180)
     plt.close(fig)
-    imp = pd.read_csv(OUT / "validation-importance.csv").head(6).iloc[::-1]
+    imp = pd.read_csv(root / "validation-importance.csv").head(6).iloc[::-1]
     fig, ax = plt.subplots(figsize=(8, 4))
     ax.barh(imp.feature, imp.mae_increase, xerr=imp["std"], color="#173D3B")
     ax.set(xlabel="Validation MAE increase after permutation (mg/L)")
     fig.tight_layout()
     fig.savefig(out / "importance.png", dpi=180)
     plt.close(fig)
-    pred = pd.read_csv(OUT / "predictions_primary.csv")
+    pred = pd.read_csv(root / "predictions_primary.csv")
     fig, ax = plt.subplots(figsize=(6, 5))
     ax.scatter(pred.target, pred.boosting, s=5, alpha=0.15, color="#173D3B", rasterized=True)
     maximum = max(pred.target.max(), pred.boosting.max())
@@ -93,8 +247,65 @@ def build():
     fig.tight_layout()
     fig.savefig(out / "predictions.png", dpi=180)
     plt.close(fig)
+    earlier = json.loads((receipts / "earlier-year-summary.json").read_text())
+    fig, ax = plt.subplots(figsize=(8, 4))
+    for model, label, color in [
+        ("seasonal_median", "Station-season median", "#173D3B"),
+        ("boosting", "Squared-error boosting", "#CC743D"),
+        ("boosting_absolute", "Absolute-error boosting", "#829A97"),
+    ]:
+        ax.plot(
+            [f["forecast_year"] for f in earlier["folds"]],
+            [f["regression"][model]["mae"] for f in earlier["folds"]],
+            label=label,
+            color=color,
+            marker="o",
+        )
+    ax.set(
+        xlabel="Forecast year (exploratory)",
+        ylabel="MAE (mg/L)",
+        xticks=[f["forecast_year"] for f in earlier["folds"]],
+    )
+    ax.legend(fontsize=9)
+    fig.tight_layout()
+    fig.savefig(out / "earlier-years.png", dpi=180)
+    plt.close(fig)
+    decisions = earlier["pooled_event_comparison"]
+    event_models = ["seasonal_median", "boosting", "classifier"]
+    fig, ax = plt.subplots(figsize=(8, 4))
+    positions = range(len(event_models))
+    ax.barh(
+        [p - 0.18 for p in positions],
+        [decisions[m]["false_negative"] for m in event_models],
+        height=0.34,
+        label="Missed exceedances",
+        color="#CC743D",
+    )
+    ax.barh(
+        [p + 0.18 for p in positions],
+        [decisions[m]["false_positive"] for m in event_models],
+        height=0.34,
+        label="False alarms",
+        color="#173D3B",
+    )
+    ax.set(
+        yticks=list(positions),
+        yticklabels=["Seasonal median", "Squared-error regression", "Dedicated classifier"],
+        xlabel="Count on identical 2016-2020 visits (exploratory)",
+    )
+    ax.invert_yaxis()
+    ax.legend(fontsize=9, loc="lower right")
+    fig.tight_layout()
+    fig.savefig(out / "event-tradeoff.png", dpi=180)
+    plt.close(fig)
     interval = primary["paired_station_intervals"]["seasonal_median"]
     common = result["censor_half_common"]["sensitivity"]["metrics"]["boosting"]["mae"]
+    boost = metrics["boosting"]
+    median = metrics["seasonal_median"]
+    seasonal_index = seasonal.set_index(["season", "model"])
+    winter_boost = seasonal_index.loc[("DJF", "boosting")]
+    winter_median = seasonal_index.loc[("DJF", "seasonal_median")]
+    summer_boost = seasonal_index.loc[("JJA", "boosting")]
     sections = [
         (
             "Question and main finding",
@@ -119,7 +330,7 @@ def build():
                 "Ten shared predictors were used for the ML models: three previous valid chloride values, their mean, sample standard deviation (ddof=1), elapsed days since the latest available measurement, latitude, longitude, and sine/cosine month encodings. A single pooled model was fit across stations. Station ID is not an ML feature; the historical median baseline is explicitly station-specific.",
                 "The feature builder uses sorted station dates and searchsorted to find strictly earlier observations. Previous test-period measurements can become features for later predictions, but models remain fixed. Current-visit chemistry and future observations are unavailable. Unit tests poison future targets to verify this separation.",
                 "The two baselines are last observation and a station-season median with station-median fallback. Medians are computed from eligible fitting rows, so the initial visits that lack three lags are not included in those baseline estimates. Ridge uses median imputation and standardization fitted only on training data. Boosting uses training-only median imputation and no scaling.",
-                f"Validation MAE selected Ridge alpha={frozen['configs']['ridge']['alpha']} and boosting settings {frozen['configs']['boosting']}. Boosting uses 200 iterations, learning rate 0.08, squared-error loss, seed 446, and disabled internal early stopping. Both ML estimators optimize squared-error objectives; tuning is by validation MAE. Negative predictions are clipped to zero. A future study could predeclare absolute-error training, but this project does not retune after inspecting test results.",
+                f"Validation MAE selected Ridge alpha={frozen['configs']['ridge']['alpha']} and boosting settings {frozen['configs']['boosting']}. Boosting uses 200 iterations, learning rate 0.08, squared-error loss, seed 446, and disabled internal early stopping. Both ML estimators optimize squared-error objectives; tuning is by validation MAE. Negative predictions are clipped to zero. The original frozen comparison is retained. Absolute-error training is examined separately in the exploratory appendix; it does not replace the primary result.",
                 "Code map: download.py verifies official sources and checksums; data.py normalizes schemas and builds past-only predictors; experiment.py separates validation selection from frozen evaluation; report.py builds this report and figures. scripts/reproduce.sh rebuilds the analysis from the committed configuration.",
             ],
         ),
@@ -128,23 +339,23 @@ def build():
             [
                 "The uncertainty procedure resamples entire stations with replacement, preserving paired predictions and within-station temporal dependence. Each replicate recomputes the visit-weighted mean error difference. There are 2,000 replicates with seed 446. Spatial dependence between stations is not modeled, and these are conditional intervals for this fitted comparison rather than uncertainty over all possible model-selection procedures.",
                 f"Boosting had lower RMSE ({metrics['boosting']['rmse']:.2f} mg/L) than the station-season median ({metrics['seasonal_median']['rmse']:.2f}), despite higher MAE. Equal-station macro MAE also favored the median ({metrics['seasonal_median']['macro_station_mae']:.2f} versus {metrics['boosting']['macro_station_mae']:.2f}). Different metrics therefore support different priorities.",
-                "Winter is the hardest observed season: boosting winter MAE was 103.00 mg/L versus 78.61 for the median. Only 908 test visits occurred in winter, compared with 3,568 in summer. Errors are conditional on observed visits; irregular sampling can miss short-lived peaks. Seasonal comparisons are descriptive, not causal evidence about road salt.",
+                f"Winter boosting MAE was {winter_boost['mae']:.2f} mg/L versus {winter_median['mae']:.2f} for the median. There were {int(winter_boost['n']):,} test visits in winter, compared with {int(summer_boost['n']):,} in summer. Errors are conditional on observed visits; irregular sampling can miss short-lived peaks. Seasonal comparisons are descriptive, not causal evidence about road salt.",
                 "Permutation importance was computed on validation data, with eight shuffles per feature. The recent-history mean and latest value were the largest associations. Correlated lag variables make individual rankings hard to interpret; importance does not identify causes.",
             ],
         ),
         (
             "High-concentration detection and sensitivity",
             [
-                "The secondary analysis thresholds regression predictions strictly above 120 mg/L, the CCME long-term freshwater chloride guideline. A single exceedance does not establish prolonged exposure or ecological harm. No separate classifier was trained.",
-                f"There were 1,434 test exceedances. Boosting detected 1,174 (recall {metrics['boosting']['recall_above_120']:.1%}) and raised 313 false alarms (precision {metrics['boosting']['precision_above_120']:.1%}). The median detected 976 (recall {metrics['seasonal_median']['recall_above_120']:.1%}) with 146 false alarms (precision {metrics['seasonal_median']['precision_above_120']:.1%}). Boosting found 198 additional exceedances at the cost of 167 additional false alarms; a monitoring decision requires an explicit cost tradeoff.",
-                f"With a 30-day delay before measurements become available, boosting MAE was {result['lag30']['metrics']['boosting']['mae']:.2f} mg/L on the same 10,630 test visits. Training labels were also restricted to those available at the start-of-2023 refit cutoff. The primary assumption of immediate availability is therefore material.",
+                "The secondary analysis thresholds regression predictions strictly above 120 mg/L, the CCME long-term freshwater chloride guideline. A single exceedance does not establish prolonged exposure or ecological harm. The original test comparison uses regression only; a dedicated classifier is evaluated separately on earlier years in the exploratory appendix.",
+                f"There were {boost['actual_exceedances']:,} test exceedances. Boosting detected {boost['true_positive']:,} (recall {boost['recall_above_120']:.1%}) and raised {boost['false_positive']:,} false alarms (precision {boost['precision_above_120']:.1%}). The median detected {median['true_positive']:,} (recall {median['recall_above_120']:.1%}) with {median['false_positive']:,} false alarms (precision {median['precision_above_120']:.1%}). The difference is {boost['true_positive'] - median['true_positive']:+,} detections and {boost['false_positive'] - median['false_positive']:+,} false alarms for boosting; a monitoring decision requires an explicit cost tradeoff.",
+                f"With a 30-day delay before measurements become available, boosting MAE was {result['lag30']['metrics']['boosting']['mae']:.2f} mg/L on {result['lag30']['rows']:,} test visits. Training labels were also restricted to those available at the start-of-2023 refit cutoff. The primary assumption of immediate availability is therefore material.",
                 f"The half-limit substitution scenario included {result['censor_half']['rows']:,} test visits. Boosting MAE was {result['censor_half']['metrics']['boosting']['mae']:.2f}; on the shared uncensored primary visits it was {common:.2f}. This scenario uses half the explicit detection limit, or half a legacy reported bound, for below-limit/trace records. These are hypothetical substituted labels, not recovered concentrations. The main conclusion did not reverse.",
             ],
         ),
         (
             "Limitations, feedback, and conclusions",
             [
-                "The TA asked about variability, pooled versus per-station models, omitted physical drivers, and a separate exceedance classifier. Variability is now explicitly sample standard deviation; ML models are pooled; the baseline uses station-specific medians. Rainfall, streamflow, upstream connectivity, and transport physics are not represented. A dedicated classifier and physical covariates remain future work, consistent with the proposal scope.",
+                "The TA asked about variability, pooled versus per-station models, omitted physical drivers, and a separate exceedance classifier. Variability is now explicitly sample standard deviation; ML models are pooled; the baseline uses station-specific medians. Rainfall, streamflow, upstream connectivity, and transport physics are not represented. The exploratory appendix addresses a dedicated classifier and documents physical-source feasibility. Physical covariates are not included in any fitted model.",
                 "Other limitations include missing laboratory-release timestamps, possible changes in methods or station location, quality-based exclusion, sparse winter observations, and restriction to established stations. The study cannot estimate performance at previously unmonitored sites. Public availability does not by itself settle course dataset-policy eligibility; the group should retain any instructor clarification.",
                 "For minimizing average absolute concentration error in this cohort, the station-season median is the strongest tested choice. Boosting offers a different tradeoff: smaller squared-error loss and higher exceedance recall, with more false alarms. The main lesson is to compare against domain-relevant historical baselines and align the metric with the monitoring decision.",
                 "This document and its code were prepared with AI assistance. The group must review the work, supply its truthful contribution breakdown and complete AI-use disclosure/reflection, and record the required video with every member visible. No individual student contributions are asserted here.",
@@ -160,8 +371,41 @@ def build():
             ],
         ),
     ]
+    sections.extend(exploratory_sections(receipts))
+    source_paths = [
+        root / name
+        for name in [
+            "evaluation.json",
+            "frozen-config.json",
+            "data-audit.json",
+            "seasonal-errors.csv",
+            "validation-importance.csv",
+            "predictions_primary.csv",
+        ]
+    ] + [
+        receipts / name
+        for name in [
+            "earlier-year-summary.json",
+            "diagnostics-summary.json",
+            "physical-source-summary.json",
+        ]
+    ]
+    (root / "report-sources.json").write_text(
+        json.dumps(
+            {
+                "primary": "current generated results",
+                "extensions": "committed exploratory receipts, not rerun by report generation",
+                "inputs": [
+                    {"path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+                    for path in source_paths
+                ],
+            },
+            indent=2,
+        )
+        + "\n"
+    )
     # Keep prose alongside numeric receipts for audit and editing.
-    (OUT / "report-content.json").write_text(json.dumps(sections, indent=2))
+    (root / "report-content.json").write_text(json.dumps(sections, indent=2))
     styles = getSampleStyleSheet()
     styles["BodyText"].fontSize = 10
     styles["BodyText"].leading = 15
@@ -172,7 +416,7 @@ def build():
         Spacer(1, 18),
     ]
     for i, (heading, paras) in enumerate(sections):
-        if i in (3, 4, 6):
+        if i in (3, 4, 6, 7, 8, 9):
             story.append(PageBreak())
         story.append(Paragraph(heading, styles["Heading1"]))
         for para in paras:
@@ -209,6 +453,11 @@ def build():
                     Image(str(out / "importance.png"), width=5.4 * inch, height=2.7 * inch),
                 ]
             )
+        if i == 6:
+            story.append(Image(str(out / "predictions.png"), width=5.4 * inch, height=4.5 * inch))
+        if i in (7, 8):
+            name = "earlier-years.png" if i == 7 else "event-tradeoff.png"
+            story.append(Image(str(out / name), width=5.4 * inch, height=2.7 * inch))
 
     def footer(canvas, doc):
         canvas.setFont("Helvetica", 8)
@@ -218,11 +467,13 @@ def build():
         canvas.drawRightString(565, 25, str(doc.page))
 
     SimpleDocTemplate(
-        str(OUT / "technical-report.pdf"),
+        str(root / "technical-report.pdf"),
         rightMargin=45,
         leftMargin=45,
         topMargin=42,
         bottomMargin=42,
+        title="Forecasting chloride in Ontario streams",
+        author="MSE 446 Group 7 - AI-assisted draft for team review",
     ).build(story, onFirstPage=footer, onLaterPages=footer)
     print("Generated technical-report.pdf, report-content.json, and figures")
 

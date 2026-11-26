@@ -32,7 +32,7 @@ uv run python -m chloride.experiment select
 cp docs/receipts/frozen-config.json results/frozen-config.json
 uv run python -m chloride.experiment evaluate
 uv run --all-groups python -m chloride.report
-uv run pytest -q
+uv run --all-groups pytest -q
 uv run ruff check src tests
 ```
 
@@ -75,3 +75,9 @@ uv run python -m chloride.diagnostics
 ```
 
 These write to `results/exploratory/`, preserving the original evaluation. Earlier-year folds independently determine station eligibility from their own fitting history. The fixed estimator settings were selected on later validation years, so this is a descriptive stability check, not a fully nested historical selection experiment. Station traces are selected by training-period coverage, not attractive test outcomes.
+
+### Report evidence and extension scope
+
+The generated eight-page report includes the original frozen comparison plus three explicitly exploratory appendices: earlier-year model/loss/feature comparisons, same-cohort classification and station diagnostics, and physical-driver source feasibility. Primary tables and event counts are derived from current result files; extension numbers and figures use the committed aggregate receipts. `results/report-sources.json` records the SHA-256 of every numeric input to the report. Building the report does not rerun the extensions.
+
+The report smoke test renders a temporary PDF from fixtures and changes selected metrics to check that the narrative updates, rather than retaining hardcoded event counts. Install the report dependency group when running the full test suite (`uv sync --frozen --all-groups --python 3.12`).
