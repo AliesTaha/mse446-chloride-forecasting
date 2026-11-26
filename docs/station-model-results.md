@@ -36,7 +36,7 @@ All three forecasts are dated October 21, 2020; concentrations and linear terms 
 
 These are deliberately selected difficult cases, not representative examples. Linear terms depend on the fitted scaling and correlated predictors; they describe the calculation, not causal or physical importance. Univariate ranges also do not measure joint novelty. The analysis establishes neither the cause of the sampling gaps nor laboratory accuracy. No observation is removed and no parameter is retuned. Bounds or nonlinear gap effects would require a separately designed future experiment.
 
-The frozen evidence is `docs/receipts/station-model-error-audit.json`; `scripts/audit_station_model_errors.py` reproduces it as part of the station-model runner.
+The same diagnostic passed a fresh Linux replay, with all scientific fields matching the reference under the original tolerances (`docs/receipts/station-model-error-linux.json`). The frozen evidence is `docs/receipts/station-model-error-audit.json`; `scripts/audit_station_model_errors.py` reproduces it as part of the station-model runner.
 
 ## Cohort and interpretation limits
 
