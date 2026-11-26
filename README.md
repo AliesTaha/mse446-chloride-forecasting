@@ -84,7 +84,7 @@ The full exploratory command has also passed on a fresh Linux runner and a clean
 
 ### Report evidence and extension scope
 
-The generated eight-page report includes the original frozen comparison plus three explicitly exploratory appendices: earlier-year model/loss/feature comparisons, same-cohort classification and station diagnostics, and physical-driver source feasibility. Primary tables and event counts are derived from current result files; extension numbers and figures use the committed aggregate receipts. `results/report-sources.json` records the SHA-256 of every numeric input to the report. Building the report does not rerun the extensions.
+The generated nine-page report includes the original frozen comparison plus four explicitly exploratory appendices: earlier-year model/loss/feature comparisons, same-cohort classification and station diagnostics, physical-driver source feasibility, and historical selection/source verification. Primary tables and event counts are derived from current result files; extension numbers and figures use the committed aggregate receipts. `results/report-sources.json` records the SHA-256 of every numeric input to the report. Building the report does not rerun the extensions.
 
 The report smoke test renders a temporary PDF from fixtures and changes selected metrics to check that the narrative updates, rather than retaining hardcoded event counts. Install the report dependency group when running the full test suite (`uv sync --frozen --all-groups --python 3.12`).
 
@@ -99,3 +99,7 @@ The primary pipeline has also passed a fresh public-download reproduction on a G
 `scripts/package_review.py --output results/review/project-review.zip` exports a clean committed revision, excluding local data, generated results, environments and Git internals. Run it with `uv run python`. The ZIP includes the reviewed slides/report, source, tests, pinned dependencies, instructions and compact physical-audit response snapshots. It remains a draft until the group's own disclosure, contributions and video are completed.
 
 Git expands `SOURCE_REVISION` during archive creation. An extracted run records that revision with `revision_source: archive-marker` and `git_worktree_status: null`; it does not claim an unmodified Git checkout. Source-file hashes describe the actual code executed. Plain copies without a valid marker report an unavailable revision rather than failing or borrowing an unrelated parent repository's commit. The package command checks contents, but successful packaging alone is not evidence that the extracted code runs.
+
+### Earlier-only historical parameter selection
+
+After the primary and exploratory commands, run `bash scripts/reproduce_historical_selection.sh`. This separately selects settings using only the year before each 2016–2020 forecast, then refits on all earlier eligible history. It preserves the original study and requires identical outer cohorts to the fixed-setting comparison. The 70 candidate fits and 13,814 forecasts reproduced on fresh Linux with unchanged numeric tolerances. See [results and interpretation](docs/historical-selection-results.md) and `docs/receipts/historical-selection-reproduction.json`.

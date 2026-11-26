@@ -220,3 +220,9 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 
 - Fresh Linux workflow 45883160311 at 2cbaef3 passed all primary/exploratory/physical reproduction steps and the new source reconciliation. Downloaded its detailed source audit and independently compared every scientific field with the local receipt; all agree within the unchanged tolerances. All 59 tests passed in the workflow.
 - Recorded a separate earlier-only hyperparameter-selection protocol before execution. It addresses the later-selected settings in the earlier-year exploratory backtests. The extension remains unexecuted at this checkpoint and cannot be presented as a new result or untouched confirmation.
+
+### Pass 25: earlier-only model selection and report evidence
+
+- Executed the previously committed protocol: 70 inner candidate fits across five chronological folds, retaining exactly 13,814 earlier-year forecasts. Pooled boosting MAE improves from 29.92 to 28.30 mg/L; the seasonal median remains lower in every fold and at 23.40 pooled. Original primary results remain unchanged.
+- Added selection-grid, chronology, winner and cohort checks, including a test that changing the last outer outcomes cannot change selection or predictions. Fresh Linux workflow 45884092746 at 0ac08aa reproduced all pipelines; downloaded historical outputs independently pass the local verifier with unchanged tolerances.
+- Added Appendix D to the report, with receipt-bound figures and prose for selection timing and independent source reconciliation. Reviewed all nine rendered pages and the new appendix at full size. Updated the reviewed PDF; the presentation remains its accurately labeled fixed-setting comparison. The older review ZIP predates this extension.

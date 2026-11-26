@@ -52,6 +52,13 @@ def exploratory_sections(receipts: Path) -> list[tuple[str, list[str]]]:
         for f in folds
     )
     pilot = physical["pilot"]
+    historical = json.loads((receipts / "historical-selection-summary.json").read_text())
+    traced = json.loads((receipts / "prediction-source-audit.json").read_text())
+    historical_scores = historical["pooled_comparison"]
+    historical_wins = sum(
+        fold["regression"]["seasonal_median"]["mae"] < fold["regression"]["boosting"]["mae"]
+        for fold in historical["folds"]
+    )
     return [
         (
             "Appendix A: exploratory temporal comparisons",
@@ -174,7 +181,48 @@ def exploratory_sections(receipts: Path) -> list[tuple[str, list[str]]]:
                     "https://eccc-msc.github.io/open-data/msc-geomet/ogc_api_en/ . Exact query URLs, "
                     "response checksums and retrieval times are recorded in physical-source-summary.json. "
                     "See docs/physical-driver-feasibility.md and scripts/audit_physical_sources.py. "
-                    "This optional live-source audit can change as upstream archives are revised."
+                    "Pinned response snapshots permit offline replay; fresh live inventories may differ."
+                ),
+            ],
+        ),
+        (
+            "Appendix D: selection timing and source verification",
+            [
+                (
+                    "A later exploratory audit selects hyperparameters separately before each "
+                    "2016-2020 forecast year. For example, the 2016 fold fits candidates through "
+                    "2014, validates in 2015, then refits the selected settings through 2015. "
+                    "Inner and outer eligibility are derived from their respective fitting histories. "
+                    "The original grid contributes 70 inner candidate fits across five folds."
+                ),
+                (
+                    f"On the same {historical['forecast_rows']:,} visits, earlier-only selection "
+                    f"gave boosting MAE {historical_scores['boosting']['historical_selection']['mae']:.2f} mg/L "
+                    f"versus {historical_scores['boosting']['later_selected_fixed_settings']['mae']:.2f} "
+                    f"with later-selected fixed settings. The median's MAE was "
+                    f"{historical_scores['seasonal_median']['historical_selection']['mae']:.2f}; it remained "
+                    f"lower in {historical_wins} of {len(historical['folds'])} years. Selection timing "
+                    f"matters, but this comparison does not overturn the baseline advantage."
+                ),
+                (
+                    "This fixes the parameter-selection timing within each fold. The data, features "
+                    "and candidate grid were designed with later knowledge, and all outcomes were "
+                    "already inspected. It is still retrospective exploration, not untouched "
+                    "confirmation. The original 2023-2025 hypothesis and result are unchanged."
+                ),
+                (
+                    f"Separately, an independent CSV reader reconciled all {traced['targets_reconciled']:,} "
+                    f"primary test targets with raw source records and reconstructed history for "
+                    f"the {traced['extreme_cases_traced']} largest boosting errors. Those visits contain "
+                    f"{traced['largest_twelve_share_of_absolute_error']:.2%} of absolute loss and "
+                    f"{traced['largest_twelve_share_of_squared_error']:.2%} of squared loss. No parsing "
+                    f"discrepancy was found; laboratory accuracy remains unverified. No rows were removed."
+                ),
+                (
+                    "Reproduce after the primary and exploratory pipelines with "
+                    "bash scripts/reproduce_historical_selection.sh. The raw-record audit is "
+                    "scripts/audit_prediction_sources.py. This page reads their committed receipts; "
+                    "report generation does not refit models or rerun the audit."
                 ),
             ],
         ),
@@ -298,6 +346,40 @@ def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
     fig.tight_layout()
     fig.savefig(out / "event-tradeoff.png", dpi=180)
     plt.close(fig)
+    historical = json.loads((receipts / "historical-selection-summary.json").read_text())
+    fig, ax = plt.subplots(figsize=(8, 4))
+    years = [fold["forecast_year"] for fold in historical["folds"]]
+    for values, label, color in [
+        (
+            [fold["regression"]["seasonal_median"]["mae"] for fold in historical["folds"]],
+            "Station-season median",
+            "#173D3B",
+        ),
+        (
+            [
+                fold["comparison"]["boosting"]["later_selected_fixed_settings"]["mae"]
+                for fold in historical["folds"]
+            ],
+            "Boosting: later-selected settings",
+            "#829A97",
+        ),
+        (
+            [fold["regression"]["boosting"]["mae"] for fold in historical["folds"]],
+            "Boosting: earlier-only selection",
+            "#CC743D",
+        ),
+    ]:
+        ax.plot(years, values, label=label, color=color, marker="o")
+    ax.set(
+        xlabel="Forecast year (retrospective exploration)",
+        ylabel="MAE (mg/L)",
+        xticks=years,
+        ylim=(0, None),
+    )
+    ax.legend(fontsize=9)
+    fig.tight_layout()
+    fig.savefig(out / "historical-selection.png", dpi=180)
+    plt.close(fig)
     interval = primary["paired_station_intervals"]["seasonal_median"]
     common = result["censor_half_common"]["sensitivity"]["metrics"]["boosting"]["mae"]
     boost = metrics["boosting"]
@@ -388,6 +470,8 @@ def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
             "earlier-year-summary.json",
             "diagnostics-summary.json",
             "physical-source-summary.json",
+            "historical-selection-summary.json",
+            "prediction-source-audit.json",
         ]
     ]
     (root / "report-sources.json").write_text(
@@ -416,7 +500,7 @@ def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
         Spacer(1, 18),
     ]
     for i, (heading, paras) in enumerate(sections):
-        if i in (3, 4, 6, 7, 8, 9):
+        if i in (3, 4, 6, 7, 8, 9, 10):
             story.append(PageBreak())
         story.append(Paragraph(heading, styles["Heading1"]))
         for para in paras:
@@ -455,6 +539,10 @@ def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
             )
         if i == 6:
             story.append(Image(str(out / "predictions.png"), width=5.4 * inch, height=4.5 * inch))
+        if i == 10:
+            story.append(
+                Image(str(out / "historical-selection.png"), width=5.4 * inch, height=2.7 * inch)
+            )
         if i in (7, 8):
             name = "earlier-years.png" if i == 7 else "event-tradeoff.png"
             story.append(Image(str(out / name), width=5.4 * inch, height=2.7 * inch))

@@ -30,18 +30,33 @@ def test_report_renders_and_reads_changed_metrics(tmp_path):
     metrics.update(actual_exceedances=2000, true_positive=1500, false_positive=400)
     metrics.update(recall_above_120=0.75, precision_above_120=1500 / 1900)
     path.write_text(json.dumps(result))
-    build(root=tmp_path, receipts=RECEIPTS)
+    local_receipts = tmp_path / "receipts"
+    local_receipts.mkdir()
+    for name in [
+        "earlier-year-summary.json",
+        "diagnostics-summary.json",
+        "physical-source-summary.json",
+        "historical-selection-summary.json",
+        "prediction-source-audit.json",
+    ]:
+        shutil.copyfile(RECEIPTS / name, local_receipts / name)
+    historical_path = local_receipts / "historical-selection-summary.json"
+    historical = json.loads(historical_path.read_text())
+    historical["pooled_comparison"]["boosting"]["historical_selection"]["mae"] = 99.25
+    historical_path.write_text(json.dumps(historical))
+    build(root=tmp_path, receipts=local_receipts)
     assert (tmp_path / "technical-report.pdf").read_bytes().startswith(b"%PDF-")
     sections = json.loads((tmp_path / "report-content.json").read_text())
     text = "\n".join(p for _, paragraphs in sections for p in paragraphs)
+    assert "boosting MAE 99.25 mg/L" in text
     assert "2,000 test exceedances" in text
     assert "detected 1,500" in text
     assert "raised 400 false alarms" in text
     assert "No separate classifier was trained" not in text
     assert "not a nested historical model-selection simulation" in text
-    assert len([heading for heading, _ in sections if heading.startswith("Appendix")]) == 3
+    assert len([heading for heading, _ in sections if heading.startswith("Appendix")]) == 4
     sources = json.loads((tmp_path / "report-sources.json").read_text())
-    assert len(sources["inputs"]) == 9
+    assert len(sources["inputs"]) == 11
     assert all(len(source["sha256"]) == 64 for source in sources["inputs"])
     assert all(
         (tmp_path / "figures" / f"{name}.png").exists()

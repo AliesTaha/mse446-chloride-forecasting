@@ -23,7 +23,7 @@ The supplementary technical report is requested by the user, but is not listed a
 |---|---|---|
 | Specific problem or hypothesis | Proposal-aligned next-visit target, >=5% MAE hypothesis and paired station interval | Final narration states target, established-station scope and unsupported hypothesis accurately |
 | Data, methods and illustrated code explanation | Data audit, `docs/code-walkthrough.md`, report methods and figures, module boundaries | Video shows and explains the schema adapters, past-only feature construction, temporal split, model fitting and evaluation |
-| For each presented experiment: purpose, corresponding code, illustration and insight | Primary result and sensitivity sections; exploratory protocol; three report appendices | Select only experiments that can be explained clearly in ten minutes; identify code paths and distinguish exploratory analyses |
+| For each presented experiment: purpose, corresponding code, illustration and insight | Primary result and sensitivity sections; exploratory protocol; four report appendices | Select only experiments that can be explained clearly in ten minutes; identify code paths and distinguish exploratory analyses |
 | Conclusions about the problem and ML; future directions | Baseline advantage, MAE/RMSE/event tradeoff, availability and hydrology limitations | Conclude from measured results without claiming operational readiness, causation or universal model superiority |
 | AI disclosure and reflection | Group completion section reserved | Actual final content covers every tool used and effectiveness/limitations; group confirms accuracy |
 
