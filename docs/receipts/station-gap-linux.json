@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "run_url": "https://github.com/AliesTaha/mse446-chloride-forecasting/actions/runs/45898133140",
+  "revision": "693ad72f60060ce08dac0f39ad5e88b257a8db3f",
+  "forecast_rows": 13658,
+  "exactly_matching_columns": [
+    "station",
+    "date",
+    "year",
+    "season",
+    "target",
+    "days_since",
+    "fitting_gap_min",
+    "fitting_gap_max",
+    "gap_group"
+  ],
+  "maximum_absolute_other_numeric_difference": 1.546140993013978e-11,
+  "relative_tolerance": 1e-10,
+  "absolute_tolerance": 1e-12,
+  "linux_summary_sha256": "fccc679249c6467b295c773a5f72aeed5ab15e546869c1480a40deafb75f269f",
+  "linux_rows_sha256": "0503aba5e3c4dc2a08c8609aa249f04d7c487888539124a6ebeb69e4b215a4d1",
+  "reference_sha256": "cc840be105f8448ae1fe101c63186a3a32eef2485837a0a7777f838fad9ecb20",
+  "scope": "Fresh Linux full-data run passed; all scientific summary fields agree with the committed reference. Every row was aligned by station/date: group assignments, training gap bounds, target and listed metadata match exactly; remaining numeric columns match under original tolerances. This is computation verification, not independent confirmation of the exploratory association."
+}
