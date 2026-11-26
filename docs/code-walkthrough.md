@@ -20,6 +20,8 @@ Suppose a station has earlier valid readings of 10, 20, and 30 mg/L, collected o
 
 The April measurement is never included in these features. Under the 30-day delay scenario, the March 1 reading is available by April 1. A March 20 reading would not yet be available, even if it appears earlier in the file. The feature builder finds eligible historical dates rather than relying on row order.
 
+For a source-backed example with real predictions and a reproducible inspection command, see [One real visit](worked-visit.md). It includes a negative Ridge output before clipping and reconstructs the seasonal baseline.
+
 ## Follow the pipeline
 
 1. `download.py`: read the pinned official resource manifest. Check a cached file's SHA-256 or download to a temporary file and verify it before publishing it. A changed source is an error, not an invitation to silently replace the study data.

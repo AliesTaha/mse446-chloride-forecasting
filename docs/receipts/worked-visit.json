@@ -1,0 +1,144 @@
+{
+  "selection": "First primary held-out row after sorting station then date; chosen for teaching, not representative performance",
+  "station": "01010400202",
+  "date": "2023-05-17",
+  "target": 3.46,
+  "source_sha256": {
+    "PWQMN_March22_2021-2024.csv": "ba47814c86e6bea1b64417383a41b8c1908a888632b86ae8545c0eb15531ac99"
+  },
+  "target_records": {
+    "target": 3.46,
+    "selected_records": [
+      {
+        "source": "PWQMN_March22_2021-2024.csv",
+        "source_record": 287569,
+        "reported_value": 3.46,
+        "units": "mg/L",
+        "method": "E3016",
+        "qualifiers": [
+          "",
+          ""
+        ],
+        "verified_repeat": false
+      }
+    ],
+    "lower_priority_records": 0
+  },
+  "history": [
+    {
+      "date": "2022-10-25",
+      "target": 6.54,
+      "selected_records": [
+        {
+          "source": "PWQMN_March22_2021-2024.csv",
+          "source_record": 234309,
+          "reported_value": 6.54,
+          "units": "mg/L",
+          "method": "E3016",
+          "qualifiers": [
+            "",
+            ""
+          ],
+          "verified_repeat": false
+        }
+      ],
+      "lower_priority_records": 0
+    },
+    {
+      "date": "2022-09-20",
+      "target": 6.41,
+      "selected_records": [
+        {
+          "source": "PWQMN_March22_2021-2024.csv",
+          "source_record": 215108,
+          "reported_value": 6.41,
+          "units": "mg/L",
+          "method": "E3016",
+          "qualifiers": [
+            "",
+            ""
+          ],
+          "verified_repeat": false
+        }
+      ],
+      "lower_priority_records": 0
+    },
+    {
+      "date": "2022-08-17",
+      "target": 6.24,
+      "selected_records": [
+        {
+          "source": "PWQMN_March22_2021-2024.csv",
+          "source_record": 200776,
+          "reported_value": 6.24,
+          "units": "mg/L",
+          "method": "E3016",
+          "qualifiers": [
+            "",
+            ""
+          ],
+          "verified_repeat": false
+        }
+      ],
+      "lower_priority_records": 0
+    }
+  ],
+  "features": {
+    "lag1": 6.54,
+    "lag2": 6.41,
+    "lag3": 6.24,
+    "lag_mean": 6.396666666666666,
+    "lag_std": 0.15044378795195668,
+    "days_since": 204.0,
+    "latitude": 48.48247952,
+    "longitude": -89.18801899,
+    "month_sin": 0.8660254037844387,
+    "month_cos": -0.49999999999999983
+  },
+  "season": "MAM",
+  "seasonal_baseline_training_rows": 18,
+  "seasonal_baseline_sorted_values": [
+    2.5,
+    2.8,
+    2.83,
+    3.0,
+    3.0,
+    3.1,
+    3.4,
+    4.0,
+    4.2,
+    4.2,
+    4.3,
+    4.41,
+    4.6,
+    5.1,
+    5.35,
+    5.5,
+    8.2,
+    9.0
+  ],
+  "predictions": {
+    "persistence": 6.54,
+    "seasonal_median": 4.2,
+    "ridge": 0.0,
+    "boosting": 8.423361402776345
+  },
+  "absolute_errors": {
+    "persistence": 3.08,
+    "seasonal_median": 0.7400000000000002,
+    "ridge": 3.46,
+    "boosting": 4.9633614027763455
+  },
+  "raw_ridge_before_clipping": -6.239567213860795,
+  "input_sha256": {
+    "features_primary.parquet": "537912b564f2323703ce6aef994ac55a46d524f1895e2639fda248e92322e4c8",
+    "predictions_primary.csv": "117086fb3533991ecc4dcb2fcced7c553c5cca861cdca8a25a492a16fdcebb00",
+    "primary_ridge.joblib": "32d1364e8e8ec4015fdebc46618485029f1cc1c4430e864d1ab7ab007473e13c"
+  },
+  "provenance": {
+    "git_commit": "60d99869915d19f147fcde4103efd7593d83885e",
+    "revision_source": "git",
+    "git_worktree_status": []
+  },
+  "scope": "One teaching visit reconciled to pinned source records and generated features; not evidence of typical performance or causal model explanation."
+}
