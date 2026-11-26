@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "revision": "5b5bc49317e2768fde25a751cc9dfd4a8f52a848",
+  "command": "bash scripts/reproduce_all.sh",
+  "archive": "results/review/mse446-review-5b5bc49.zip",
+  "archive_sha256": "9f784dd1e83bc7e71cc229c0736c6b86ac67922f8e29137be361f2b64ce58a50",
+  "archive_bytes": 1848506,
+  "local_execution": {
+    "extracted_root": "/var/folders/cl/qyg89mfj7330rvlh8rqk9lhr0000gn/T/mse446-current-review-yfjkgc_u/mse446-chloride-forecasting",
+    "source_mode": "copied verified raw cache; new Python environment outside Git",
+    "log_sha256": "b2dd42dac8ffc0dd013488a57f21514e09c0f5a055987fc08c64737b9103d2d5",
+    "source_revision": {
+      "git_commit": "5b5bc49317e2768fde25a751cc9dfd4a8f52a848",
+      "revision_source": "archive-marker",
+      "git_worktree_status": null,
+      "source_sha256": {
+        "PWQMN_2010_2018a.csv": "432c20f1f2dca17711a30f9cf65139c1d72f13288a44cf07b6e5e7a61c44cdfe",
+        "PWQMN_2019-2021Marn.csv": "befc9da868ade3a659f19ab5cf11b5e1bc563fa442f70066dab87251d4ee2584",
+        "PWQMN_March22_2021-2024.csv": "ba47814c86e6bea1b64417383a41b8c1908a888632b86ae8545c0eb15531ac99",
+        "PWQMN_2025.csv": "2a6cb2875f2079786d853ea62315152c236e90c4db1be97cf9f1104183614cde",
+        "PWQMN-Stations.csv": "950f3e0b2b33b5c2ef31c2ebd43a93f58dd9a8ae289ad1ae5a4c9e5d7d751e54"
+      },
+      "feature_sha256": "537912b564f2323703ce6aef994ac55a46d524f1895e2639fda248e92322e4c8",
+      "audit_code_sha256": "7fd0df17a47467c5872447d3b818424c9651f9e9308c34d1b4feb0daecb6f576"
+    }
+  },
+  "linux_workflow": "https://github.com/AliesTaha/mse446-chloride-forecasting/actions/runs/45889029365",
+  "linux_source_mode": "fresh public downloads",
+  "independent_predictor_rows_reconciled": 48168,
+  "independent_scientific_differences": [],
+  "limits": "Verifies technical replay and packaged slide content. Group-owned reflection, contributions, recording and submission remain incomplete. The later weather pilot protocol is not included in this pinned archive."
+}
