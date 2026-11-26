@@ -5,6 +5,8 @@ import hashlib
 import json
 import platform
 import subprocess
+from importlib.metadata import version
+from numbers import Integral
 from pathlib import Path
 
 import joblib
@@ -36,6 +38,29 @@ def make_model(name, params):
             random_state=SEED, early_stopping=False, max_iter=200, learning_rate=0.08, **params
         ),
     )
+
+
+def estimator_manifest(configs: dict) -> dict:
+    """Record resolved defaults for every preprocessing and estimator step."""
+    manifest = {}
+    for name in ("ridge", "boosting"):
+        pipeline = make_model(name, configs[name])
+        manifest[name] = [
+            {
+                "step": step,
+                "class": type(estimator).__name__,
+                "parameters": {
+                    key: (
+                        {"float_sentinel": "NaN"}
+                        if isinstance(value, float) and np.isnan(value)
+                        else value
+                    )
+                    for key, value in estimator.get_params(deep=False).items()
+                },
+            }
+            for step, estimator in pipeline.steps
+        ]
+    return manifest
 
 
 def median_predict(train, target):
@@ -142,8 +167,32 @@ def validation_importance(train, val, configs):
     )
 
 
+def validate_predictions(pred: pd.DataFrame, models: list[str]) -> None:
+    """Reject silent row loss and undefined metric inputs before computing results."""
+    required = {"station", "target", *models}
+    missing = required.difference(pred.columns)
+    if missing:
+        raise ValueError(f"Missing prediction columns: {sorted(missing)}")
+    if pred.empty:
+        raise ValueError("Cannot evaluate an empty prediction cohort")
+    if pred.station.isna().any():
+        raise ValueError("Every prediction must have a station identifier")
+    numeric = pred[["target", *models]].to_numpy(dtype=float)
+    if not np.isfinite(numeric).all() or (numeric < 0).any():
+        raise ValueError("Targets and predictions must be finite nonnegative concentrations")
+    if "date" in pred and pred.duplicated(["station", "date"]).any():
+        raise ValueError("Prediction cohort contains duplicate station/date visits")
+
+
 def cluster_interval(pred, comparator, n_boot=2000):
     """Resample whole stations; preserve paired errors and within-station dependence."""
+    validate_predictions(pred, [comparator, "boosting"])
+    if isinstance(n_boot, bool) or not isinstance(n_boot, Integral):
+        raise TypeError("n_boot must be an integer of at least two")
+    if n_boot < 2:
+        raise ValueError("n_boot must be at least two")
+    if pred.station.nunique() < 2:
+        raise ValueError("Station-cluster uncertainty requires at least two stations")
     temp = pred.assign(
         delta=np.abs(pred[comparator] - pred.target) - np.abs(pred.boosting - pred.target)
     )
@@ -162,6 +211,7 @@ def cluster_interval(pred, comparator, n_boot=2000):
 
 
 def summarize(pred):
+    validate_predictions(pred, ["persistence", "seasonal_median", "ridge", "boosting"])
     metrics = {}
     for name in ["persistence", "seasonal_median", "ridge", "boosting"]:
         y, p = pred.target.to_numpy(), pred[name].to_numpy()
@@ -188,7 +238,9 @@ def summarize(pred):
     intervals = {
         name: cluster_interval(pred, name) for name in ["persistence", "seasonal_median", "ridge"]
     }
-    improvement = 1 - metrics["boosting"]["mae"] / metrics[strongest]["mae"]
+    baseline_mae = metrics[strongest]["mae"]
+    # Relative improvement has no meaningful denominator when a comparator is perfect.
+    improvement = (1 - metrics["boosting"]["mae"] / baseline_mae) if baseline_mae > 0 else None
     return {
         "rows": len(pred),
         "stations": pred.station.nunique(),
@@ -196,7 +248,9 @@ def summarize(pred):
         "strongest_test_comparator": strongest,
         "boosting_relative_mae_improvement": improvement,
         "paired_station_intervals": intervals,
-        "hypothesis_supported": bool(improvement >= 0.05 and intervals[strongest]["ci95_low"] > 0),
+        "hypothesis_supported": bool(
+            improvement is not None and improvement >= 0.05 and intervals[strongest]["ci95_low"] > 0
+        ),
     }
 
 
@@ -237,12 +291,25 @@ def evaluate():
         }
     results["provenance"] = {
         "python": platform.python_version(),
+        "packages": {
+            name: version(name) for name in ["numpy", "pandas", "scikit-learn", "scipy", "pyarrow"]
+        },
+        "estimators": estimator_manifest(frozen["configs"]),
+        "feature_order": FEATURES,
+        "prediction_postprocessing": "Clip negative concentrations to zero",
+        "bootstrap": {
+            "unit": "station",
+            "replicates": 2000,
+            "seed": SEED,
+            "interval": "percentile",
+            "estimand": "visit-weighted paired MAE difference",
+        },
         "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "frozen_config_sha256": hashlib.sha256(
             (OUT / "frozen-config.json").read_bytes()
         ).hexdigest(),
     }
-    (OUT / "evaluation.json").write_text(json.dumps(results, indent=2))
+    (OUT / "evaluation.json").write_text(json.dumps(results, indent=2, allow_nan=False))
     seasonal = []
     for season, group in primary.groupby("season"):
         for model in ["persistence", "seasonal_median", "ridge", "boosting"]:

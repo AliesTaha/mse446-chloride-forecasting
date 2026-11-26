@@ -41,3 +41,71 @@ def test_unknown_model_name_fails_instead_of_training_another_algorithm():
 
     with pytest.raises(ValueError, match="Unknown model"):
         make_model("ridgge", {"alpha": 1})
+
+
+def metric_fixture():
+    return pd.DataFrame(
+        {
+            "station": ["a", "a", "b", "b"],
+            "target": [0.0, 120.0, 121.0, 10.0],
+            "persistence": [0.0, 120.0, 121.0, 10.0],
+            "seasonal_median": [0.0, 120.0, 121.0, 10.0],
+            "ridge": [0.0, 120.0, 121.0, 10.0],
+            "boosting": [0.0, 120.0, 121.0, 10.0],
+        }
+    )
+
+
+def test_perfect_baseline_has_no_defined_relative_improvement():
+    import json
+
+    result = summarize(metric_fixture())
+    assert result["boosting_relative_mae_improvement"] is None
+    assert not result["hypothesis_supported"]
+    assert result["metrics"]["boosting"]["actual_exceedances"] == 1  # strictly above 120
+    json.dumps(result, allow_nan=False)
+
+
+def test_empty_nonfinite_and_missing_station_inputs_are_rejected():
+    import pytest
+
+    with pytest.raises(ValueError, match="empty"):
+        summarize(metric_fixture().iloc[:0])
+    for bad in [np.nan, np.inf, -1.0]:
+        frame = metric_fixture()
+        frame.loc[0, "boosting"] = bad
+        with pytest.raises(ValueError, match="finite nonnegative"):
+            summarize(frame)
+    frame = metric_fixture()
+    frame.loc[0, "station"] = None
+    with pytest.raises(ValueError, match="station identifier"):
+        summarize(frame)
+
+
+def test_bootstrap_needs_multiple_stations_and_valid_replicates():
+    import pytest
+
+    with pytest.raises(ValueError, match="two stations"):
+        cluster_interval(metric_fixture().iloc[:2], "ridge")
+    for count in [0, 1, -1]:
+        with pytest.raises(ValueError, match="at least two"):
+            cluster_interval(metric_fixture(), "ridge", count)
+
+
+def test_no_events_reports_undefined_recall_without_nan():
+    frame = metric_fixture()
+    frame["target"] = 1.0
+    result = summarize(frame)
+    assert result["metrics"]["boosting"]["recall_above_120"] is None
+
+
+def test_resolved_estimator_manifest_records_scientific_defaults():
+    import json
+
+    from chloride.experiment import estimator_manifest
+
+    record = estimator_manifest({"ridge": {"alpha": 0.1}, "boosting": {"max_leaf_nodes": 7}})
+    assert record["boosting"][-1]["parameters"]["early_stopping"] is False
+    assert record["boosting"][-1]["parameters"]["loss"] == "squared_error"
+    assert record["ridge"][0]["parameters"]["strategy"] == "median"
+    json.dumps(record, allow_nan=False)

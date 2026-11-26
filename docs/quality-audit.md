@@ -67,3 +67,12 @@ The 16-hour goal remains active. This pass is progress, not a completion claim.
 - The suite now contains 18 passing tests. Existing clean-clone and reported test results are historical evidence; the expanded pipeline still needs its own end-to-end reproduction check after the broader audit changes are complete.
 
 Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontario catalogue, identified by the committed source-manifest checksum. Trace substitutions remain a hypothetical sensitivity analysis, not claims to recover true concentrations.
+
+### Pass 3: statistical contracts and reproducibility assertions
+
+- Evaluation now rejects empty cohorts, missing station identifiers, nonfinite/negative predictions, duplicate station/date keys, invalid bootstrap counts, and cluster intervals based on fewer than two stations.
+- A perfect comparator yields an undefined relative improvement (`null`) and cannot support the improvement hypothesis. Precision/recall remain explicitly undefined when their denominators are zero. JSON output rejects nonfinite numbers.
+- Added a resolved estimator manifest, including preprocessing parameters, loss, early stopping, seeds, package versions, feature order, clipping policy, and bootstrap settings. The imputer's NaN sentinel is represented explicitly in standards-compliant JSON.
+- Recomputed descriptive metrics from all three saved prediction files and compared every metric and hypothesis result with the committed reference; all agree to rounding tolerance.
+- Added `python -m chloride.verify`, which compares all scientific fields in the committed evaluation receipt with explicit tolerances and fails on missing or changed values. Environment/code provenance is intentionally excluded from numeric identity checks. The reproduction script now runs this assertion automatically.
+- These additions protect the original comparison; they are not evidence that a new exploratory method has been independently validated.
