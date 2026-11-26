@@ -73,3 +73,30 @@ def test_strategy_comparison_requires_identical_visits_and_targets():
     altered.loc[0, "target"] = 999
     with pytest.raises(ValueError, match="targets differ"):
         compare_same_cohort(frame, altered)
+
+
+@pytest.mark.parametrize("corruption", ["chronology", "winner", "missing_candidate"])
+def test_selection_receipt_rejects_inconsistent_decisions(corruption):
+    import json
+    from pathlib import Path
+
+    from chloride.verify_historical_selection import verify_selections
+
+    receipt = json.loads(
+        (
+            Path(__file__).resolve().parents[1] / "docs/receipts/historical-selection-summary.json"
+        ).read_text()
+    )
+    verify_selections(receipt)
+    fold = receipt["folds"][0]
+    if corruption == "chronology":
+        fold["inner_validation_year"] = fold["forecast_year"]
+        message = "Invalid selection chronology"
+    elif corruption == "winner":
+        fold["selected_configs"]["ridge"] = {"alpha": 1000.0}
+        message = "not the validation MAE minimum"
+    else:
+        fold["inner_trials"].pop()
+        message = "Incomplete or reordered"
+    with pytest.raises(ValueError, match=message):
+        verify_selections(receipt)
