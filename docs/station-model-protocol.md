@@ -20,7 +20,7 @@ All four methods must predict exactly the same `(station, date, target)` rows wi
 
 ## Outputs and interpretation
 
-Save every forecast and the common eight-feature order under `results/station-models/`. Report each year's sample/station counts, fitting counts, MAE, RMSE, equal-station MAE and clipped-prediction counts. Report pooled descriptive scores from all saved predictions and the number of station/year groups where local Ridge improves, ties or worsens MAE versus pooled Ridge. Stations recur across years; neither folds nor station/year groups are independent trials.
+Save every forecast and the common eight-feature order under `results/station-models/`. Report each year's sample/station counts, fitting counts, MAE, RMSE, equal-station MAE and clipped-prediction counts. Report pooled descriptive scores from all saved predictions and the number of station/year groups where local Ridge improves, ties or worsens MAE versus pooled Ridge. Paired station/year MAE differences within 1e-10 mg/L are counted as numerical ties, not practical equivalence. Stations recur across years; neither folds nor station/year groups are independent trials.
 
 Verify chronological separation, station eligibility, exact common forecast keys/targets, finite nonnegative predictions, baseline reconstruction and every saved metric. Preserve a committed reference only after the first clean execution, and compare subsequent replays with the ordinary numeric tolerances. Cross-station isolation and forecast-target perturbation require small meaningful tests before running the real fits.
 
