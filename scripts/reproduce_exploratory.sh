@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 uv sync --frozen --all-groups --python 3.12
 uv run python -m chloride.download
 uv run python -m chloride.verify
+uv run python scripts/audit_primary_baseline.py
 uv run python -m chloride.backtest
 uv run python -m chloride.diagnostics
 uv run python -m chloride.verify_exploratory

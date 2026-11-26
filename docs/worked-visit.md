@@ -76,3 +76,19 @@ PY
 ```
 
 For source-level reconciliation across the entire cohort, use `scripts/audit_all_history.py` through the full reproduction command. The snippet above is a reading aid, not a replacement for that independent audit.
+
+## When the seasonal fallback is actually used
+
+The same station, **01010400202**, is visited on **December 12, 2023**. December belongs to DJF. There are no feature-eligible DJF fitting rows for that station through 2022, so the baseline uses its overall station median. It does not borrow another station's winter data or use the 2023 observation.
+
+There are **77 fitting targets** across the available seasons. Sorting them puts **4.90 mg/L** at position 39, the middle observation. The resulting forecast is 4.90 against a measured 7.44, giving an absolute error of **2.54 mg/L**. This is the first fallback after sorting by station and date, not an example selected for favorable error. The complete sorted fitting values are in `docs/receipts/primary-baseline-audit.json`.
+
+An independent calendar mapping and Python's standard-library `statistics.median` exactly reproduce all **10,630** saved primary baseline predictions. The station-median fallback is used on **45 visits at 33 stations**, all in DJF. Those counts describe this frozen dataset, not a rule that only winter can require fallback.
+
+Reproduce the audit after the primary run:
+
+```bash
+uv run python scripts/audit_primary_baseline.py
+```
+
+It first verifies the primary artifact hashes and results, then checks every saved season and baseline value using the feature-eligible fitting rows. It writes `results/primary-baseline-audit.json`, including every fallback key and this example's fitting values. This is independent baseline arithmetic on verified features; raw-source reconstruction is a separate audit. The full exploratory runner includes both.
