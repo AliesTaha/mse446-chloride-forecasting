@@ -162,3 +162,9 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - Loaded all six trusted local saved estimators after validating the 15-artifact manifest. Each restored pipeline includes preprocessing and the expected feature order. Every clipped prediction equals its recorded CSV value exactly: 10,630 rows per primary and lag30 model and 10,714 per censor-half model. No fitting was performed.
 - Bound the replay receipt to the evaluation and artifact hashes, with the original model-training revision distinguished from this later audit. Extended the offline pipeline integration test to exercise serialization, inference and missing-coordinate imputation.
 - This verifies saved-model portability within the tested environment, not real-time data availability or operational deployment validity.
+
+### Pass 16: live proposal alignment
+
+- Read the current group proposal through Google Docs and compared its original commitments against code and evidence. No live document edits were made. Recorded the cyclic calendar encoding, feature-eligible baseline fitting population, delayed-label correction and explicit exploratory extensions.
+- Confirmed that the current proposal does not mention Kaggle and does retain the eligibility-confirmation caveat. Its historical topic-exploration AI disclosure does not describe the later project assistance; final disclosure remains group-owned.
+- Updated the requirements checklist to reflect completed clean-checkout and archive verification rather than leaving those checks incorrectly marked pending.

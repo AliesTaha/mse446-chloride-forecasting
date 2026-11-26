@@ -1,0 +1,34 @@
+# Proposal-to-implementation review
+
+Read-only cross-check of the live **Group7_Chloride_Proposal** on November 26, 2026:
+https://docs.google.com/document/d/11y2-_-RJNgMRRY3cr_Y7CXJnOkhd2Kf5R3coeNd3M74
+
+The proposal was not edited during this review. Its current text contains no occurrence of “Kaggle.” It explicitly says that official-source downloading does not establish dataset eligibility and that instructor confirmation will be sought. Those are separate claims; absence of the word does not imply approval.
+
+## Original commitments
+
+| Proposal commitment | Implementation and evidence |
+|---|---|
+| Next monitored visit at established Ontario stations; concentration in mg/L | One station/date target; no claim about unseen stations or continuously observed peaks |
+| 2010–2025 PWQMN, coordinates and quality dictionaries | Seven official-source resources pinned by checksum in the source manifest |
+| At least 24 valid training observations and three earlier visits | Eligibility uses 2010–2020 only; past-only feature construction is tested |
+| Three lags, mean, variability, elapsed time, location and planned month/season | Ten shared ML inputs; variability means sample standard deviation; calendar information uses cyclic month sine/cosine. Season is used for the baseline and reporting, not an additional independent ML column |
+| Exclusions and retained observations by station and year | Data audit and detailed ledgers are generated; censoring is excluded in the primary analysis and tested with half-limit substitution |
+| Persistence, station-season median, Ridge and histogram boosting | All four predict identical visits within each evaluation scenario |
+| Training-only imputation and Ridge scaling | Saved pipelines include preprocessing; restored estimators reproduce saved predictions exactly |
+| Train through 2020, validate 2021–2022, refit through 2022, test 2023–2025 | Frozen configuration and chronological partitions; earlier test observations may inform later features without model refitting |
+| At least 5% lower MAE plus station-bootstrap interval excluding zero | Original hypothesis retained and reported as unsupported; no replacement hypothesis selected from test outcomes |
+| MAE, RMSE, equal-station MAE, seasonal errors and >120 mg/L event metrics | Saved evaluation, seasonal tables and report; a single exceedance is not described as chronic exposure |
+| Validation permutation importance | Computed on validation data; interpreted as predictive association, not causation |
+| Thirty-day results-availability sensitivity | Delays historical features and the final training-label cutoff; the latter was a disclosed post-evaluation correctness repair |
+| Commented code, instructions, slides, video, contributions and AI reflection | Code, instructions, report, slides and script prepared; actual video, contributions and reflection remain for the group |
+
+## Choices and extensions that must remain explicit
+
+The primary seasonal median is fitted on feature-eligible training visits. It therefore omits initial visits without three historical observations. The proposal did not specify this detail. The code walkthrough discloses it, and an exploratory earlier-year comparison also fits the median using all available historical visits. The frozen primary result has not been silently replaced.
+
+The primary proposal excludes weather integration, deep learning and unseen-station forecasting. The physical-driver work is a source-coverage feasibility audit, not a fitted weather experiment. The dedicated classifier, absolute-loss boosting, feature ablations and earlier-year folds are exploratory extensions after primary test inspection. Later-selected settings in those folds prevent treating them as an independent nested confirmation.
+
+The proposal's AI disclosure says that ChatGPT supported topic explorations. That historical sentence is insufficient to describe the code, experiments, debugging and artifact drafting performed since then. The group must supply an accurate final disclosure and reflection. No historical proposal disclosure or member contribution statement was changed here.
+
+The proposal lists planned milestone dates, not evidence that a milestone happened on that date. Repository commits and execution receipts are the record of actual work.
