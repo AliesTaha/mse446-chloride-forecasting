@@ -107,3 +107,41 @@ def test_artifact_verifier_recomputes_claims_even_when_hash_is_updated(serialize
     evaluation["provenance"]["artifact_sha256"][path.name] = sha256_file(path)
     with pytest.raises(ValueError, match="Predictions disagree with run summary"):
         verify_artifacts(root, evaluation)
+
+
+@pytest.mark.parametrize("bad_date", ["2026-01-01", "2022-12-31", "not-a-date", ""])
+def test_primary_verifier_rejects_invalid_holdout_dates_even_with_matching_metrics(
+    serialized_run, bad_date
+):
+    import pandas as pd
+
+    from chloride.download import sha256_file
+    from chloride.verify import verify_artifacts
+
+    root, evaluation = serialized_run
+    # Alter every scenario identically so common-cohort joins and all numeric
+    # summaries still match. Refreshed hashes alone must not legitimize the date.
+    for scenario in ["primary", "lag30", "censor_half"]:
+        path = root / f"predictions_{scenario}.csv"
+        frame = pd.read_csv(path, dtype={"station": str})
+        frame.loc[0, "date"] = bad_date
+        frame.to_csv(path, index=False)
+        evaluation["provenance"]["artifact_sha256"][path.name] = sha256_file(path)
+    with pytest.raises(ValueError, match="2023-2025 holdout dates"):
+        verify_artifacts(root, evaluation)
+
+
+def test_primary_verifier_rejects_year_date_disagreement(serialized_run):
+    import pandas as pd
+
+    from chloride.download import sha256_file
+    from chloride.verify import verify_artifacts
+
+    root, evaluation = serialized_run
+    path = root / "predictions_primary.csv"
+    frame = pd.read_csv(path, dtype={"station": str})
+    frame["year"] = 2024  # dates are in 2023; metrics cannot detect this discrepancy
+    frame.to_csv(path, index=False)
+    evaluation["provenance"]["artifact_sha256"][path.name] = sha256_file(path)
+    with pytest.raises(ValueError, match="year disagrees with date"):
+        verify_artifacts(root, evaluation)

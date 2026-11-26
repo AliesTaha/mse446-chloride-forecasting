@@ -76,10 +76,20 @@ def verify_artifacts(results: Path, evaluation: dict) -> dict:
             raise ValueError(f"Run artifact checksum mismatch: {name}")
     forecasts = {
         scenario: pd.read_csv(
-            results / f"predictions_{scenario}.csv", dtype={"station": str}, parse_dates=["date"]
+            results / f"predictions_{scenario}.csv", dtype={"station": str, "date": str}
         )
         for scenario in ["primary", "lag30", "censor_half"]
     }
+    for scenario, pred in forecasts.items():
+        # Metrics alone cannot distinguish a correct holdout from the same numeric
+        # rows mislabeled with training or future dates. Parse explicitly: read_csv
+        # may leave an invalid date column as strings rather than raising an error.
+        dates = pd.to_datetime(pred["date"], format="%Y-%m-%d", errors="coerce")
+        if dates.isna().any() or not dates.between("2023-01-01", "2025-12-31").all():
+            raise ValueError(f"{scenario}: predictions require valid 2023-2025 holdout dates")
+        if "year" in pred and not pred["year"].eq(dates.dt.year).all():
+            raise ValueError(f"{scenario}: recorded prediction year disagrees with date")
+        pred["date"] = dates
     recomputed = {scenario: summarize(pred) for scenario, pred in forecasts.items()}
     for scenario in ["lag30", "censor_half"]:
         primary, other = forecasts["primary"], forecasts[scenario]
