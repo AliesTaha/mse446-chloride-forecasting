@@ -20,7 +20,7 @@ bash scripts/reproduce.sh
 
 The repository is private; cloning requires access. A prepared review ZIP can instead be extracted and run with the same command from its project folder; it does not require a `.git` directory. The script installs pinned Python 3.12 dependencies, downloads approximately 190 MB of official data, verifies source checksums, builds features, evaluates the **committed frozen settings**, creates the report/figures, and runs tests. It does not retune on test data. Allow several minutes; actual duration depends on network and CPU.
 
-If Ontario revises a source file, checksum verification stops the run. Obtain the original snapshot or explicitly version a new study; do not silently bypass the check and call it an exact reproduction. No raw data are committed. No credentials are needed for public Ontario downloads.
+If Ontario revises a source file, checksum verification stops the run. Obtain the original snapshot or explicitly version a new study; do not silently bypass the check and call it an exact reproduction. No bulk PWQMN modeling data are committed. Four compact, compressed public API responses are included for the separate physical-source feasibility audit. No credentials are needed for public Ontario downloads.
 
 ### Commands by stage
 
@@ -94,6 +94,6 @@ The primary pipeline has also passed a fresh public-download reproduction on a G
 
 ### Source archive and revision tracking
 
-`scripts/package_review.py --output results/review/project-review.zip` exports a clean committed revision, excluding local data, generated results, environments and Git internals. Run it with `uv run python`. The ZIP includes the reviewed slides/report, source, tests, pinned dependencies and instructions. It remains a draft until the group's own disclosure, contributions and video are completed.
+`scripts/package_review.py --output results/review/project-review.zip` exports a clean committed revision, excluding local data, generated results, environments and Git internals. Run it with `uv run python`. The ZIP includes the reviewed slides/report, source, tests, pinned dependencies, instructions and compact physical-audit response snapshots. It remains a draft until the group's own disclosure, contributions and video are completed.
 
 Git expands `SOURCE_REVISION` during archive creation. An extracted run records that revision with `revision_source: archive-marker` and `git_worktree_status: null`; it does not claim an unmodified Git checkout. Source-file hashes describe the actual code executed. Plain copies without a valid marker report an unavailable revision rather than failing or borrowing an unrelated parent repository's commit. The package command checks contents, but successful packaging alone is not evidence that the extracted code runs.

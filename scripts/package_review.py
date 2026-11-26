@@ -1,4 +1,4 @@
-"""Export the committed project as a source ZIP, without data or local environments."""
+"""Export the committed project as a source ZIP, without bulk model data or local environments."""
 
 import argparse
 import hashlib
@@ -43,6 +43,12 @@ def package(output: Path) -> dict:
             "uv.lock",
             "pyproject.toml",
             "scripts/reproduce.sh",
+            "scripts/reproduce_exploratory.sh",
+            "scripts/audit_physical_sources.py",
+            "docs/source-snapshots/physical/flow-stations.json.gz",
+            "docs/source-snapshots/physical/climate-stations.json.gz",
+            "docs/source-snapshots/physical/pilot-flow-2019.json.gz",
+            "docs/source-snapshots/physical/pilot-climate-2019.json.gz",
             "src/chloride/provenance.py",
             "docs/receipts/frozen-config.json",
             "docs/receipts/source-manifest.json",

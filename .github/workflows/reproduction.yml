@@ -13,6 +13,8 @@ on:
       - src/chloride/diagnostics.py
       - src/chloride/verify_exploratory.py
       - scripts/reproduce_exploratory.sh
+      - scripts/audit_physical_sources.py
+      - docs/source-snapshots/physical/**
       - uv.lock
 
 permissions:
@@ -30,6 +32,7 @@ jobs:
       # No data cache: this gate tests official retrieval on a fresh Linux runner.
       - run: bash scripts/reproduce.sh
       - run: bash scripts/reproduce_exploratory.sh
+      - run: uv run python scripts/audit_physical_sources.py --snapshot-dir docs/source-snapshots/physical --output results/physical-source-replay
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -49,3 +52,6 @@ jobs:
             results/exploratory/verification.json
             results/exploratory/earlier-year-predictions.csv
             results/exploratory/classifier-pr-curve.csv
+            results/physical-source-replay/summary.json
+            results/physical-source-replay/flow-proximity-only.csv
+            results/physical-source-replay/climate-proximity-only.csv

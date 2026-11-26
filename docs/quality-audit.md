@@ -181,3 +181,9 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - Downloaded the Linux artifacts and independently reran the exploratory verifier. All five folds, 13,814 forecasts, fold/pooled regression and event metrics, precision-recall curve and diagnostic summary match the fixed scientific references.
 - Cross-platform CSV bytes differ. Column-by-column comparison finds only Ridge roundoff (maximum 1.59e-11 mg/L) and 14 classifier probabilities (maximum 6.94e-18), with corresponding curve thresholds. All columns agree within the pre-existing relative/absolute tolerances; event decisions and reported conclusions are unchanged. No tolerance was relaxed.
 - The durable receipt records both acquisition paths, clean source provenance, hashes and numeric discrepancies. This run does not reproduce the physical-source feasibility audit or visually inspect the Linux PDF.
+
+### Pass 19: physical-source snapshot replay
+
+- Found that the feasibility audit's exact API responses existed only in ignored local results. Included four original public responses as approximately 257 kB of deterministic gzip snapshots, retaining original request URLs, retrieval times and decompressed checksums. No bulk PWQMN data were added.
+- Added offline replay with exact query/response/count checks, pagination rejection and the frozen primary-feature hash. It recomputes station proximity, training-selected pilot and non-null daily coverage, then compares all fields with the original scientific receipt. Live querying remains available and is labeled separately.
+- Local replay passes with all original findings unchanged; all 50 tests pass. Tests cover query drift, altered response bytes, pagination, count mismatches and great-circle distance. The Linux snapshot replay is newly added to the full workflow and is still pending.
