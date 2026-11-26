@@ -1,6 +1,6 @@
 # Understanding and explaining the project
 
-This guide is for the group to read alongside the code and generated results. It does not substitute for running the pipeline or checking the claims. Speaking assignments and actual contributions are separate.
+This guide is for the group to read alongside the code and generated results. Use [the experiment map](experiment-map.md) to locate each comparison and its population. It does not substitute for running the pipeline or checking the claims. Speaking assignments and actual contributions are separate.
 
 ## The prediction task
 
@@ -38,7 +38,7 @@ For a source-backed example with real predictions and a reproducible inspection 
 
 Persistence asks whether a new model can improve on simply repeating the latest measurement. The seasonal median asks whether long-run station-specific seasonality already provides a strong forecast. A median is a natural comparator for absolute error: in a fixed sample, a median minimizes the sum of absolute deviations.
 
-The seasonal baseline has station-specific information that the pooled ML models only represent indirectly through coordinates and historical values. This is a meaningful design difference, not proof that every ML approach is inferior. A model with explicit station effects could be a future comparison. The original study tests these implementations and features, not all possible algorithms.
+The seasonal baseline has station-specific information that the pooled ML models only represent indirectly through coordinates and historical values. This is a meaningful design difference, not proof that every ML approach is inferior. The later local-Ridge supplement tests one station-specific alternative on a different, explicitly matched earlier-year cohort; it is described below. The original study tests these implementations and features, not all possible algorithms.
 
 The original median is fitted on rows that already have sufficient history for the feature matrix. A separate exploratory sensitivity permits all valid historical visits. This distinction is disclosed instead of silently changing the original comparator after seeing its performance.
 
@@ -140,6 +140,7 @@ Each model-fitting stage prints a small error table. MAE and RMSE are both in mg
 - `results/evaluation.json`: frozen primary test and its two sensitivities, including shared-cohort comparisons and paired station intervals.
 - `results/exploratory/earlier-year-summary.json`: fixed-setting earlier-year models, ablations and event decisions.
 - `results/historical-selection/summary.json`: earlier-only parameter selection, every candidate trial, selected settings and comparison with the fixed-setting forecasts.
+- `results/station-models/summary.json`: matched pooled/local Ridge comparisons and fitting-history gates.
 - `results/weather/summary.json`: the restricted complete-case pilot, yearly coverage gates and weather-minus-history differences.
 
 A printed table indicates that a fit reached scoring. The full runner must still exit successfully after its verification commands. For a skipped weather fold, read its coverage status; a skipped fit has no measured error and must not be treated as a zero-error result.
