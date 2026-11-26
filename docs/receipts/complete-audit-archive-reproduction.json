@@ -1,0 +1,151 @@
+{
+  "status": "passed",
+  "archive": {
+    "status": "packaged; extracted execution must be verified separately",
+    "revision": "10a62cd94bb48d0b8f945a4c7c35710a760f2641",
+    "archive": "results/review/mse446-review-complete-audit.zip",
+    "members": 110,
+    "bytes": 973916,
+    "sha256": "171dd61920954d43ca25195219111ae0e4d1248668d93ff9e444f0dd061f1ca9",
+    "group_work_pending": [
+      "AI reflection",
+      "actual contributions",
+      "rehearsal",
+      "video",
+      "submission"
+    ]
+  },
+  "extracted_execution": {
+    "root": "/var/folders/cl/qyg89mfj7330rvlh8rqk9lhr0000gn/T/mse446-final-audit-2_pl57m7/mse446-chloride-forecasting",
+    "acquisition": "Verified local raw cache copied; isolated extracted archive and new environment",
+    "commands": [
+      {
+        "command": [
+          "bash",
+          "scripts/reproduce.sh"
+        ],
+        "returncode": 0,
+        "log": "/var/folders/cl/qyg89mfj7330rvlh8rqk9lhr0000gn/T/mse446-final-audit-2_pl57m7/stage-1.log"
+      },
+      {
+        "command": [
+          "bash",
+          "scripts/reproduce_exploratory.sh"
+        ],
+        "returncode": 0,
+        "log": "/var/folders/cl/qyg89mfj7330rvlh8rqk9lhr0000gn/T/mse446-final-audit-2_pl57m7/stage-2.log"
+      },
+      {
+        "command": [
+          "bash",
+          "scripts/reproduce_historical_selection.sh"
+        ],
+        "returncode": 0,
+        "log": "/var/folders/cl/qyg89mfj7330rvlh8rqk9lhr0000gn/T/mse446-final-audit-2_pl57m7/stage-3.log"
+      },
+      {
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "scripts/audit_physical_sources.py",
+          "--snapshot-dir",
+          "docs/source-snapshots/physical",
+          "--output",
+          "results/physical-source-replay"
+        ],
+        "returncode": 0,
+        "log": "/var/folders/cl/qyg89mfj7330rvlh8rqk9lhr0000gn/T/mse446-final-audit-2_pl57m7/stage-4.log"
+      }
+    ]
+  },
+  "git_directory_present": false,
+  "tests_passed": 65,
+  "primary": {
+    "status": "passed",
+    "reference": "docs/receipts/evaluation.json",
+    "scenarios": [
+      "primary",
+      "lag30",
+      "censor_half",
+      "lag30_common",
+      "censor_half_common"
+    ],
+    "relative_tolerance": 1e-10,
+    "absolute_tolerance": 1e-12,
+    "scope": "All scientific fields in the committed evaluation receipt; provenance excluded",
+    "artifact_verification": {
+      "hashed_files": 15,
+      "recomputed_scenarios": [
+        "primary",
+        "lag30",
+        "censor_half",
+        "lag30_common",
+        "censor_half_common"
+      ]
+    },
+    "summary_only": false
+  },
+  "exploratory": {
+    "status": "passed",
+    "forecast_rows": 13814,
+    "folds": 5,
+    "relative_tolerance": 1e-10,
+    "absolute_tolerance": 1e-12,
+    "artifact_sha256": {
+      "earlier-year-predictions.csv": "a5e577168eb6f2c3d06ce3d66b92e2708057f6b1b577f76c52be83eb03e88643",
+      "classifier-pr-curve.csv": "f9e67faadf8d601d31d67c87451d6887aed70ce252cd0db58cf872eae93c0102"
+    },
+    "reference_sha256": {
+      "earlier-year-summary.json": "bd8441e574098b52592189fc214ed86ad0efad87746e1a00e30d7c46660b8552",
+      "diagnostics-summary.json": "cbd7e27d588cdc1bdafaf0d4de258d28f3d76a173241c762048ae057c92f85f9"
+    },
+    "scope": "Backtest hashes, all forecast metrics and PR curve recomputed from CSV; both scientific summaries compared with committed references. Diagnostics input integrity is established by the preceding primary verifier, not this function."
+  },
+  "historical_selection": {
+    "status": "passed",
+    "forecast_rows": 13814,
+    "folds": 5,
+    "inner_candidate_fits": 70,
+    "relative_tolerance": 1e-10,
+    "absolute_tolerance": 1e-12,
+    "reference_sha256": "3cac3e7b029a99decfe396945c3e3bdf03ac1414b763a0b4c3196ef877a89d1f",
+    "prediction_sha256": "fd1d4d626b94e4dc18f4a237286f55bf5b649f0339406bf79e094551a2118c2e",
+    "scope": "Fixed-comparison input and prediction hashes, recorded selection chronology and MAE winners, complete candidate grids, all outer cohort/metric comparisons and frozen scientific reference. Does not independently refit inner candidates or make the study confirmatory."
+  },
+  "physical_provenance": {
+    "git_commit": "10a62cd94bb48d0b8f945a4c7c35710a760f2641",
+    "revision_source": "archive-marker",
+    "git_worktree_status": null,
+    "audit_code_sha256": "63676dc021c158faeae56230f7cfb5c24fd990b4a3d92f61e31dc81a5eeb0b14",
+    "mode": "verified snapshot replay",
+    "feature_sha256": "537912b564f2323703ce6aef994ac55a46d524f1895e2639fda248e92322e4c8",
+    "reference_sha256": "a6698258570ee5f5713463c0a86e843d84b366126d7d8f2ffa5e623068baa4a2",
+    "proximity_sha256": {
+      "flow-proximity-only.csv": "7d67a46c8a8bfd49b78429057df7c533b34ced92af37385b68f324631d40b7e6",
+      "climate-proximity-only.csv": "8018f349f42acab4f6cb90b557bb570c30ebff3aaaf8c5d22e48d6e24a180116"
+    }
+  },
+  "source_targets_reconciled": 10630,
+  "slides": {
+    "status": "passed",
+    "slides": 17,
+    "main_narration_notes": 14,
+    "source_notes": 17,
+    "native_chart_data_sets": 7,
+    "pptx_sha256": "754fef8d322144ef94e490e5e99e278f69fa82759c1e8c673f28482a9484fd67",
+    "specification_sha256": "008d976beb7acbb8ea5df6828624340b5bfd1c61f8357349222936ba1919c440",
+    "scope": "Slide count, titles, body/code text, source notes, exact narration text and chart labels/numeric caches and zero-based bar axes; package/layout/workbook checks are separate."
+  },
+  "report": {
+    "pages": 9,
+    "text_comparison": "Identical to reviewed PDF except the single expected source revision/provenance field; report content verified, newly generated PDF not separately visually reviewed."
+  },
+  "logs_sha256": {
+    "stage-1.log": "0a2aadd4669655c2a9940dac45a0d421b0bca4cc899b41dc3de928f2ec23df66",
+    "stage-2.log": "b5efef4098c09ba6a9a0ae393928a2db5f68ec63b2e0419fab3d543a92c9010e",
+    "stage-3.log": "e2df96afc8da846078f3947c9df4e82d9a8d777143ffc26b417dbfc9086a19f1",
+    "stage-4.log": "50417fb0ca8ad264a50a06713a567097d15fa9d24f9131a5839edca227fc1e4f"
+  },
+  "limitations": "Cached official raw data, no fresh download claimed. Physical replay uses pinned responses. Group reflection, contributions, rehearsal, video and submission remain outstanding."
+}

@@ -29,6 +29,8 @@ The April measurement is never included in these features. Under the 30-day dela
 5. `experiment.py`: compute errors, exceedance decisions, seasonal breakdowns, and paired station-bootstrap differences. The uncertainty unit is a station, not a visit.
 6. `verify.py`: check artifact hashes, recompute scientific summaries from saved predictions, and compare with the committed receipt. Code and environment provenance can change; scientific outputs must match within the stated tolerance. `provenance.py` distinguishes a checkout from an exported archive and records when revision information is unavailable.
 7. `report.py`: build the report and figures. `backtest.py` and `diagnostics.py` write the exploratory extensions separately.
+8. `historical_selection.py`: select settings separately using each forecast year's immediately preceding validation year. `verify_historical_selection.py` checks the recorded grids, winners, chronology, cohorts and metrics against the reference. This extension preserves the original experiment.
+9. `scripts/audit_prediction_sources.py`: independently read the source CSVs, reconcile every primary target, and reconstruct the historical features behind the twelve largest boosting errors. This checks the data transformation; it cannot certify the laboratory measurements.
 
 ## Why these baselines?
 
@@ -78,3 +80,13 @@ If any answer is unclear, trace one station through the exported data and inspec
 ## Why the calendar values are fixed
 
 Sine and cosine encode month around a circle. The original experiment calculated twelve values, one per month. A Linux reproduction differed from macOS by one floating-point rounding unit for a few entries, even though all source data and every other feature were identical. The code now uses those twelve original values as a fixed lookup. This preserves the frozen data bytes and original experiment on both architectures; it is not an outcome-driven feature change. The near-zero entries are retained intentionally rather than rounded after test inspection.
+
+## Two different earlier-year comparisons
+
+The original exploratory backtest holds settings fixed at the choices selected using 2021–2022. A 2016 prediction therefore uses a model fitted to earlier observations but a parameter choice informed by later years. That is useful for describing how a fixed configuration behaves across periods; it is not a historically deployable selection procedure.
+
+The additional selection audit changes that one choice. For a 2016 forecast, it fits candidate models through 2014, chooses the lowest validation MAE on 2015 visits, and refits the winning settings through 2015 before predicting 2016. Each fitting window determines its own eligible stations. A station newly eligible at outer refit can enter the outer cohort even if it was not eligible for inner model selection; selection evaluates pooled settings, not a separate setting for each station.
+
+Both comparisons must contain the same outer station/date/target rows. Otherwise a lower error could simply reflect an easier evaluation population. The code checks that identity before comparing metrics. Earlier-only selection improves pooled boosting MAE from 29.92 to 28.30 mg/L, while the median remains at 23.40. These are retrospective descriptive results: earlier-only fitting does not undo the later knowledge used to design the features and candidate grid.
+
+For rehearsal, explain why changing the last forecast target cannot change a selected configuration or that visit's prediction. Then explain the distinct case of an earlier forecast target: once observed, it may legitimately become a historical feature for a later visit. Neither case permits refitting the frozen estimator during the forecast year.
