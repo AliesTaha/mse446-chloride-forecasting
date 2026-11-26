@@ -1,6 +1,7 @@
 """Verify semantic integrity of the committed deck without an authoring runtime."""
 
 import importlib.util
+import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
@@ -57,4 +58,36 @@ def test_deck_verifier_rejects_extra_slide(tmp_path):
             target.writestr(name, source.read(name))
         target.writestr("ppt/slides/slide19.xml", source.read("ppt/slides/slide1.xml"))
     with pytest.raises(ValueError, match="slide count differs"):
+        module.verify(output, SPECIFICATION)
+
+
+@pytest.mark.parametrize("mutation", ["swap", "duplicate", "omit", "unresolved"])
+def test_deck_verifier_checks_actual_playback_order(tmp_path, mutation):
+    output = tmp_path / "order.pptx"
+    with zipfile.ZipFile(DECK) as source, zipfile.ZipFile(output, "w") as target:
+        for name in source.namelist():
+            data = source.read(name)
+            if name == "ppt/presentation.xml":
+                tree = ET.fromstring(data)
+                entries = tree.find("p:sldIdLst", module.NS)
+                relationship = f"{{{module.NS['r']}}}id"
+                first, second = entries[0].get(relationship), entries[1].get(relationship)
+                if mutation == "swap":
+                    entries[0].set(relationship, second)
+                    entries[1].set(relationship, first)
+                elif mutation == "duplicate":
+                    entries[1].set(relationship, first)
+                elif mutation == "omit":
+                    entries.remove(entries[0])
+                else:
+                    entries[0].set(relationship, "missing-relationship")
+                data = ET.tostring(tree)
+            target.writestr(name, data)
+    message = {
+        "swap": "Slide 1 title mismatch",
+        "duplicate": "exactly once",
+        "omit": "exactly once",
+        "unresolved": "relationship missing",
+    }[mutation]
+    with pytest.raises(ValueError, match=message):
         module.verify(output, SPECIFICATION)

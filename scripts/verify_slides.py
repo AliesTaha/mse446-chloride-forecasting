@@ -10,6 +10,7 @@ import zipfile
 from pathlib import Path
 
 NS = {
+    "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
     "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
     "c": "http://schemas.openxmlformats.org/drawingml/2006/chart",
     "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
@@ -33,8 +34,33 @@ def verify(pptx: Path, specification: Path):
             len(actual_slides) == len(content["slides"]),
             "PPTX slide count differs from specification",
         )
-        for index, slide in enumerate(content["slides"], 1):
-            slide_path = f"ppt/slides/slide{index}.xml"
+        # Slide filenames do not determine playback order. Follow the presentation's
+        # relationship IDs, then verify each displayed position against the script.
+        presentation = ET.fromstring(package.read("ppt/presentation.xml"))
+        presentation_rels = ET.fromstring(package.read("ppt/_rels/presentation.xml.rels"))
+        slide_targets = {
+            rel.get("Id"): rel.get("Target")
+            for rel in presentation_rels
+            if rel.get("Type", "").endswith("/slide") and rel.get("TargetMode") != "External"
+        }
+        ordered_paths = []
+        for entry in presentation.findall("p:sldIdLst/p:sldId", NS):
+            target = slide_targets.get(entry.get(f"{{{NS['r']}}}id"))
+            require(bool(target), "Presentation slide relationship missing or external")
+            ordered_paths.append(
+                target.lstrip("/")
+                if target.startswith("/")
+                else posixpath.normpath(posixpath.join("ppt", target))
+            )
+        require(
+            len(ordered_paths) == len(actual_slides)
+            and len(set(ordered_paths)) == len(ordered_paths)
+            and set(ordered_paths) == set(actual_slides),
+            "Presentation slide order must reference every packaged slide exactly once",
+        )
+        for index, (slide, slide_path) in enumerate(
+            zip(content["slides"], ordered_paths, strict=True), 1
+        ):
             tree = ET.fromstring(package.read(slide_path))
             text = " ".join(n.text or "" for n in tree.findall(".//a:t", NS))
             normalized_text = " ".join(text.split())
@@ -44,7 +70,10 @@ def verify(pptx: Path, specification: Path):
                         " ".join(slide[field].split()) in normalized_text,
                         f"Slide {index} {field} mismatch",
                     )
-            rels = ET.fromstring(package.read(f"ppt/slides/_rels/slide{index}.xml.rels"))
+            rels_path = posixpath.join(
+                posixpath.dirname(slide_path), "_rels", posixpath.basename(slide_path) + ".rels"
+            )
+            rels = ET.fromstring(package.read(rels_path))
             targets = {r.get("Id"): r.get("Target") for r in rels}
 
             def resolve(target, base=slide_path):
@@ -116,7 +145,7 @@ def verify(pptx: Path, specification: Path):
         "native_chart_data_sets": chart_count,
         "pptx_sha256": hashlib.sha256(pptx.read_bytes()).hexdigest(),
         "specification_sha256": hashlib.sha256(specification.read_bytes()).hexdigest(),
-        "scope": "Slide count, titles, body/code text, source notes, exact narration text and chart labels/numeric caches and zero-based bar axes; package/layout/workbook checks are separate.",
+        "scope": "Displayed slide order/count, titles, body/code text, source notes, exact narration text and chart labels/numeric caches and zero-based bar axes; package/layout/workbook checks are separate.",
     }
 
 

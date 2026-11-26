@@ -1,6 +1,6 @@
 # Ten-minute video script — draft for group rehearsal
 
-Slides 1–14 are the main presentation. Slides 15–17 are optional supporting material, not extra narration within the ten-minute target. The times below are a rehearsal plan, not a measured recording. Allow the last minute for the group's own AI reflection and contribution summary. All members must appear visibly and speak; assign speaking parts yourselves. Speaking assignments do not establish project contributions.
+Slides 1–14 are the main presentation. Slides 15–18 are optional supporting material, not extra narration within the ten-minute target. The times below are a rehearsal plan, not a measured recording. Allow the last minute for the group's own AI reflection and contribution summary. All members must appear visibly and speak; assign speaking parts yourselves. Speaking assignments do not establish project contributions.
 
 Read the code walkthrough before recording. The first-person narration below is a script for presenting the group project, not a claim that any member independently wrote AI-assisted code. Complete the disclosure accurately and only describe checks the group has actually performed.
 
