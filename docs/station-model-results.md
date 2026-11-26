@@ -1,0 +1,41 @@
+# Station-specific versus pooled Ridge: exploratory results
+
+The first clean run at revision `16e5479f65ed9e74f8420c81b829d36692b9ed40` followed the [committed protocol](station-model-protocol.md). It compared the same eight history/calendar predictors and the same rows for pooled Ridge, station-specific Ridge, persistence and the seasonal median. The source snapshot, common cohorts, features, baselines, raw/clipped outputs and metrics passed reconstruction. Fresh Linux replay is a separate check.
+
+Across **13,658 visits at 422 stations**, local Ridge achieved MAE **26.514 mg/L**, versus **36.861** for pooled Ridge, a 28.1% decrease. The seasonal median remained lower at **23.413**. These are descriptive results from already inspected years, not a replacement for the original hypothesis test.
+
+| Forecast year | Common visits | Stations | Median MAE | Pooled Ridge MAE | Local Ridge MAE |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2016 | 2,818 | 369 | 24.850 | 37.294 | 27.992 |
+| 2017 | 3,063 | 385 | 18.529 | 32.720 | 22.776 |
+| 2018 | 3,312 | 406 | 22.978 | 33.182 | 23.141 |
+| 2019 | 3,336 | 411 | 22.427 | 34.444 | 22.179 |
+| 2020 | 1,129 | 371 | 37.265 | 64.945 | 55.678 |
+
+All errors in this table are in mg/L. Local Ridge has lower MAE than pooled Ridge in each of the five years; the median beats local Ridge in four of five years. The slight local advantage over the median in 2019 is reported alongside every other year.
+
+## MAE improvement does not imply improvement on every metric
+
+Pooled Ridge RMSE is **146.278 mg/L**, compared with **148.996** for local Ridge. The median is lower at **117.091**. Local models improve average absolute error while some large misses remain influential; in 2020 their RMSE is 357.457 mg/L. Do not report a universal performance improvement from the MAE result.
+
+Equal-station MAE is 31.539 for pooled Ridge, 21.731 for local Ridge and 19.405 for the median. This gives each represented station equal weight after combining its visits across years; it is not the same as averaging the five fold metrics.
+
+Of 1,942 station/year groups, local Ridge improves MAE in 1,725, worsens it in 217, and has 0 numerical ties under the prespecified 1e-10 mg/L tolerance. These groups overlap in station identity and must not be treated as independent significance trials. Pooled Ridge clips 219 negative raw outputs to zero; local Ridge clips 86.
+
+## Cohort and interpretation limits
+
+The extra requirement of 24 feature-eligible fitting rows removes 156 forecast visits from the existing 13,814-visit earlier-year cohort. It is applied equally to every comparator. Unlike the original pooled Ridge, neither Ridge variant here receives coordinates. Consequently, compare methods within this experiment; a difference from an older table can also reflect these cohort and feature changes.
+
+Separate station pipelines adapt both scaling and coefficients to local fitting history. Both use the fixed original alpha of 0.1. That does not make their effective penalty per observation equal, nor establish that either is optimally tuned. The result supports considering station-specific predictive structure in this setting; it does not prove that physical heterogeneity caused the error difference. No flow, catchment connectivity, transport equation or hierarchical pooling is modeled.
+
+The forecast years and candidate design were inspected before this extension was proposed. No new untouched confirmation or hypothesis is claimed. Original 2023–2025 results remain frozen, and this supplement is not added to the timed main presentation.
+
+## Reproduce and inspect
+
+Run `bash scripts/reproduce_station_models.sh`, or use the complete `scripts/reproduce_all.sh` pipeline. The standalone command checks the official source snapshot, refits all models, reconstructs the declared evidence and compares it with `docs/receipts/station-model-summary.json`.
+
+- `results/station-models/predictions.csv`: shared keys/targets, all eight predictors, fitting-row counts, raw and clipped Ridge outputs, and both baselines.
+- `results/station-models/summary.json`: all five folds, eligibility counts, metrics, source revision and checksums.
+- `results/station-models/verification.json`: actual verification status and scope.
+
+The verifier reuses the established feature builder and does not independently refit Ridge. The reproduction command performs the refits. The protocol and tests check chronology, common cohorts, local station isolation, raw-to-clipped consistency and resistance to changed saved evidence. A successful replay establishes computation, not prospective performance or course dataset eligibility.

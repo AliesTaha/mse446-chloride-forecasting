@@ -147,3 +147,23 @@ def test_reconstruction_rejects_inconsistent_saved_evidence(five_fold_evidence, 
         pred.loc[0, "year"] = 2020
     with pytest.raises(ValueError):
         verify_predictions(summary, pred, original)
+
+
+def test_station_year_counts_keep_years_separate_and_define_numeric_ties():
+    from chloride.station_models import station_year_comparison
+
+    predictions = pd.DataFrame(
+        {
+            "station": ["A", "A", "A", "B"],
+            "year": [2016, 2016, 2017, 2016],
+            "target": [0.0, 0.0, 0.0, 0.0],
+            "ridge_pooled": [0.0, 10.0, 3.0, 1.0],
+            "ridge_station": [4.0, 4.0, 3.0 + 5e-11, 3.0],
+        }
+    )
+    result = station_year_comparison(predictions)
+    # A/2016: mean errors 4 versus 5; A/2017: numeric tie; B/2016: 3 versus 1.
+    assert result["groups"] == 3
+    assert result["local_lower_mae"] == 1
+    assert result["local_higher_mae"] == 1
+    assert result["tied_within_tolerance"] == 1

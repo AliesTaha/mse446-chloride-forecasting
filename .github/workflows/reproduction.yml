@@ -6,6 +6,11 @@ on:
     branches: [quality-audit]
     paths:
       - .github/workflows/reproduction.yml
+      - src/chloride/station_models.py
+      - src/chloride/verify_station_models.py
+      - scripts/reproduce_station_models.sh
+      - docs/station-model-protocol.md
+      - docs/receipts/station-model-summary.json
       - src/chloride/weather_quality.py
       - src/chloride/weather_data.py
       - src/chloride/weather_experiment.py
@@ -78,6 +83,9 @@ jobs:
             results/historical-selection/summary.json
             results/historical-selection/verification.json
             results/historical-selection/predictions.csv
+            results/station-models/summary.json
+            results/station-models/verification.json
+            results/station-models/predictions.csv
             results/weather/summary.json
             results/weather/verification.json
             results/weather/predictions.csv
