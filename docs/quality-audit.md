@@ -294,3 +294,10 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - Verified that GitHub still opened the original `main` draft by default. Set `quality-audit` as the default branch and checked both GitHub metadata and the remote HEAD symbolic reference. The repository remains PRIVATE; no branch history was deleted or rewritten.
 - Found and corrected stale text in `deliverables/README.md`: the current deck has 14 main slides and three appendices, the group section is slide 14, and the report has nine pages. Added the PDF slide preview to that local index. Checked the actual slide-14 XML title against the current specification.
 - Searched current user-facing Markdown for the obsolete counts and group-slide instructions; no other current occurrences remained. Historical audit entries retain their dated descriptions. This documentation repair prevents the group from editing the conclusion slide by following outdated directions.
+
+### Pass 37: validated package publication and failure cleanup
+
+- Found that the exporter wrote the final ZIP before validating required contents and could overwrite an existing JSON receipt. Refactored it to stage the ZIP and receipt in a temporary destination-side directory, validate first, then publish complete files without replacement.
+- If receipt publication fails, only the newly linked ZIP is rolled back; a concurrently created receipt is preserved. Normal error paths clean up staging files. This does not claim a two-file transaction across abrupt process termination.
+- Four real-miniature-Git tests cover successful publication/hash matching, refusal to replace an existing artifact, missing-required-file failure without a final ZIP, and a simulated receipt collision. Tests skip when Git is unavailable; scientific archive reproduction remains independent of Git installation.
+- All 81 tests, lint and formatting checks pass. Scientific data, model calculations and delivered report/slide contents are unchanged.

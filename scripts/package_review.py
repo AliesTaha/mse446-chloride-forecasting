@@ -1,73 +1,53 @@
-"""Export the committed project as a source ZIP, without bulk model data or local environments."""
+"""Export a validated source ZIP without publishing incomplete review packages."""
 
 import argparse
 import hashlib
 import json
+import os
 import subprocess
+import tempfile
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "mse446-chloride-forecasting/"
 
+REQUIRED = [
+    "SOURCE_REVISION",
+    "README.md",
+    "uv.lock",
+    "pyproject.toml",
+    "scripts/reproduce.sh",
+    "scripts/reproduce_all.sh",
+    "scripts/audit_sampling_coverage.py",
+    "docs/receipts/sampling-coverage.json",
+    "scripts/reproduce_exploratory.sh",
+    "scripts/reproduce_historical_selection.sh",
+    "scripts/audit_prediction_sources.py",
+    "scripts/audit_all_history.py",
+    "src/chloride/historical_selection.py",
+    "src/chloride/verify_historical_selection.py",
+    "docs/receipts/historical-selection-summary.json",
+    "docs/receipts/prediction-source-audit.json",
+    "docs/start-here.md",
+    "scripts/audit_physical_sources.py",
+    "docs/source-snapshots/physical/flow-stations.json.gz",
+    "docs/source-snapshots/physical/climate-stations.json.gz",
+    "docs/source-snapshots/physical/pilot-flow-2019.json.gz",
+    "docs/source-snapshots/physical/pilot-climate-2019.json.gz",
+    "src/chloride/provenance.py",
+    "docs/receipts/frozen-config.json",
+    "docs/receipts/source-manifest.json",
+    "docs/video-script.md",
+    "deliverables/chloride-slides-draft.pptx",
+    "deliverables/technical-report-draft.pdf",
+]
 
-def package(output: Path) -> dict:
-    status = subprocess.check_output(["git", "-C", str(ROOT), "status", "--porcelain"], text=True)
-    if status:
-        raise ValueError("Commit or resolve worktree changes before packaging a review revision")
-    revision = subprocess.check_output(
-        ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True
-    ).strip()
-    if output.exists():
-        raise FileExistsError(f"Refusing to replace an existing review archive: {output}")
-    output.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(
-        [
-            "git",
-            "-C",
-            str(ROOT),
-            "archive",
-            "--format=zip",
-            f"--prefix={PREFIX}",
-            "-o",
-            str(output.resolve()),
-            revision,
-        ],
-        check=True,
-    )
-    with zipfile.ZipFile(output) as archive:
+
+def inspect_archive(path: Path, revision: str) -> int:
+    with zipfile.ZipFile(path) as archive:
         names = archive.namelist()
-        required = [
-            "SOURCE_REVISION",
-            "README.md",
-            "uv.lock",
-            "pyproject.toml",
-            "scripts/reproduce.sh",
-            "scripts/reproduce_all.sh",
-            "scripts/audit_sampling_coverage.py",
-            "docs/receipts/sampling-coverage.json",
-            "scripts/reproduce_exploratory.sh",
-            "scripts/reproduce_historical_selection.sh",
-            "scripts/audit_prediction_sources.py",
-            "scripts/audit_all_history.py",
-            "src/chloride/historical_selection.py",
-            "src/chloride/verify_historical_selection.py",
-            "docs/receipts/historical-selection-summary.json",
-            "docs/receipts/prediction-source-audit.json",
-            "docs/start-here.md",
-            "scripts/audit_physical_sources.py",
-            "docs/source-snapshots/physical/flow-stations.json.gz",
-            "docs/source-snapshots/physical/climate-stations.json.gz",
-            "docs/source-snapshots/physical/pilot-flow-2019.json.gz",
-            "docs/source-snapshots/physical/pilot-climate-2019.json.gz",
-            "src/chloride/provenance.py",
-            "docs/receipts/frozen-config.json",
-            "docs/receipts/source-manifest.json",
-            "docs/video-script.md",
-            "deliverables/chloride-slides-draft.pptx",
-            "deliverables/technical-report-draft.pdf",
-        ]
-        missing = [name for name in required if PREFIX + name not in names]
+        missing = [name for name in REQUIRED if PREFIX + name not in names]
         if missing:
             raise ValueError(f"Archive is missing required review files: {missing}")
         if archive.read(PREFIX + "SOURCE_REVISION").decode().strip() != revision:
@@ -77,22 +57,69 @@ def package(output: Path) -> dict:
             raise ValueError(
                 "Archive contains a local environment, raw data, results or Git internals"
             )
-    receipt = {
-        "status": "packaged; extracted execution must be verified separately",
-        "revision": revision,
-        "archive": str(output),
-        "members": len(names),
-        "bytes": output.stat().st_size,
-        "sha256": hashlib.sha256(output.read_bytes()).hexdigest(),
-        "group_work_pending": [
-            "AI reflection",
-            "actual contributions",
-            "rehearsal",
-            "video",
-            "submission",
-        ],
-    }
-    output.with_suffix(".json").write_text(json.dumps(receipt, indent=2) + "\n")
+    return len(names)
+
+
+def package(output: Path) -> dict:
+    status = subprocess.check_output(["git", "-C", str(ROOT), "status", "--porcelain"], text=True)
+    if status:
+        raise ValueError("Commit or resolve worktree changes before packaging a review revision")
+    revision = subprocess.check_output(
+        ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True
+    ).strip()
+    receipt_path = output.with_suffix(".json")
+    if output == receipt_path:
+        raise ValueError("Archive and receipt paths must differ; use a .zip output")
+    for path in (output, receipt_path):
+        if path.exists() or path.is_symlink():
+            raise FileExistsError(f"Refusing to replace an existing review artifact: {path}")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    # Stage on the destination filesystem. Neither final filename is exposed
+    # until the ZIP passes every content check and its receipt is ready.
+    with tempfile.TemporaryDirectory(prefix=".review-package-", dir=output.parent) as temporary:
+        candidate = Path(temporary) / "review.zip"
+        subprocess.run(
+            [
+                "git",
+                "-C",
+                str(ROOT),
+                "archive",
+                "--format=zip",
+                f"--prefix={PREFIX}",
+                "-o",
+                str(candidate.resolve()),
+                revision,
+            ],
+            check=True,
+        )
+        members = inspect_archive(candidate, revision)
+        receipt = {
+            "status": "packaged; extracted execution must be verified separately",
+            "revision": revision,
+            "archive": str(output),
+            "members": members,
+            "bytes": candidate.stat().st_size,
+            "sha256": hashlib.sha256(candidate.read_bytes()).hexdigest(),
+            "group_work_pending": [
+                "AI reflection",
+                "actual contributions",
+                "rehearsal",
+                "video",
+                "submission",
+            ],
+        }
+        candidate_receipt = Path(temporary) / "review.json"
+        candidate_receipt.write_text(json.dumps(receipt, indent=2) + "\n")
+        # Hard-link publication is atomic and refuses a concurrently created
+        # destination, unlike replace(). Both supported platforms allow it.
+        os.link(candidate, output)
+        try:
+            os.link(candidate_receipt, receipt_path)
+        except OSError:
+            # Roll back only our own ZIP if receipt publication fails.
+            if output.exists() and os.path.samefile(candidate, output):
+                output.unlink()
+            raise
     return receipt
 
 
