@@ -1,5 +1,6 @@
 """Report smoke test and protection against stale hardcoded findings."""
 
+import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -62,6 +63,9 @@ def test_report_renders_and_reads_changed_metrics(tmp_path):
     assert len([heading for heading, _ in sections if heading.startswith("Appendix")]) == 5
     sources = json.loads((tmp_path / "report-sources.json").read_text())
     assert len(sources["inputs"]) == 15
+    assert len(sources["output_sha256"]) == 10
+    for name, checksum in sources["output_sha256"].items():
+        assert hashlib.sha256((tmp_path / name).read_bytes()).hexdigest() == checksum
     assert all(len(source["sha256"]) == 64 for source in sources["inputs"])
     assert all(
         (tmp_path / "figures" / f"{name}.png").exists()

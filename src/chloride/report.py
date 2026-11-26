@@ -23,6 +23,8 @@ from reportlab.platypus import (
     TableStyle,
 )
 
+from chloride.provenance import code_provenance
+
 LABELS = {
     "persistence": "Last observation",
     "seasonal_median": "Station-season median",
@@ -517,7 +519,7 @@ def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
                 "Government of Ontario, Provincial (Stream) Water Quality Monitoring Network: https://data.ontario.ca/dataset/provincial-stream-water-quality-monitoring-network . Source resources include the four 2010-2025 files, station coordinates, parameter lookup, and remark/value-qualifier dictionary. Attribution: Contains information licensed under the Open Government Licence - Ontario.",
                 "Canadian Council of Ministers of the Environment, Chloride guidelines: https://ccme.ca/en/chemical/28 . Long-term freshwater concentration: 120 mg/L; accessed November 26, 2026.",
                 "Related work: Zhang et al. (2021), doi:10.1016/j.envpol.2021.118116, predicts Grand River chloride using sensor and hydrological inputs and identifies PWQMN data. Elsayed et al. (2025), doi:10.3389/fenvs.2025.1543852, models chloride in a nine-site Ontario agricultural study with physical and field covariates. Our contribution is a reproducible, past-measurement baseline comparison under a chronological holdout, not the first use of ML for Ontario chloride. Their reported scores are not comparable benchmarks for our different targets, inputs and evaluation cohort. Prior use also means official downloading alone cannot establish course dataset eligibility.",
-                "Repository: https://github.com/AliesTaha/mse446-chloride-forecasting (private). Run bash scripts/reproduce.sh from a clone with uv installed. Dependencies are pinned in uv.lock. The committed source manifest verifies file SHA-256 values; a source revision stops reproduction rather than silently changing the dataset.",
+                "Repository: https://github.com/AliesTaha/mse446-chloride-forecasting (private). Run bash scripts/reproduce_all.sh from a clone with uv installed. Dependencies are pinned in uv.lock. The committed source manifest verifies file SHA-256 values; a source revision stops reproduction rather than silently changing the dataset.",
                 f"Source revision: {result['provenance']['git_commit'] or 'unavailable'} (provenance: {result['provenance'].get('revision_source', 'historical Git receipt')}). Frozen configuration SHA-256: {result['provenance']['frozen_config_sha256']}. Source hashes record the actual code run; an archive marker alone does not prove files were unmodified. The delayed-label correction preserved the original primary result and settings. No test-driven parameter search was performed.",
             ],
         ),
@@ -547,20 +549,14 @@ def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
             "prediction-source-audit.json",
         ]
     ]
-    (root / "report-sources.json").write_text(
-        json.dumps(
-            {
-                "primary": "current generated results",
-                "extensions": "committed exploratory receipts, not rerun by report generation",
-                "inputs": [
-                    {"path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
-                    for path in source_paths
-                ],
-            },
-            indent=2,
-        )
-        + "\n"
-    )
+    source_manifest = {
+        "primary": "current generated results",
+        "extensions": "committed exploratory receipts, not rerun by report generation",
+        "inputs": [
+            {"path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+            for path in source_paths
+        ],
+    }
     # Keep prose alongside numeric receipts for audit and editing.
     (root / "report-content.json").write_text(json.dumps(sections, indent=2))
     styles = getSampleStyleSheet()
@@ -638,6 +634,29 @@ def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
         title="Forecasting chloride in Ontario streams",
         author="MSE 446 Group 7 - AI-assisted draft for team review",
     ).build(story, onFirstPage=footer, onLaterPages=footer)
+    artifacts = [root / "technical-report.pdf", root / "report-content.json"] + [
+        out / f"{name}.png"
+        for name in [
+            "mae",
+            "seasonal",
+            "importance",
+            "predictions",
+            "earlier-years",
+            "weather",
+            "event-tradeoff",
+            "historical-selection",
+        ]
+    ]
+    source_manifest.update(
+        status="built successfully; layout review is separate",
+        builder_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        builder_provenance=code_provenance(),
+        output_sha256={
+            str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in artifacts
+        },
+    )
+    (root / "report-sources.json").write_text(json.dumps(source_manifest, indent=2) + "\n")
     print("Generated technical-report.pdf, report-content.json, and figures")
 
 
