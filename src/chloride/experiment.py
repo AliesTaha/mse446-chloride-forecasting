@@ -255,6 +255,18 @@ def summarize(pred):
     }
 
 
+def print_evaluation_summary(scenario, result):
+    """Keep terminal output readable; full-precision evidence stays in evaluation.json."""
+    print(f"\n{scenario}: {result['rows']:,} visits at {result['stations']:,} stations")
+    print(f"{'Model':<22} {'MAE (mg/L)':>12} {'RMSE (mg/L)':>13}")
+    for name, metrics in result["metrics"].items():
+        print(f"{name:<22} {metrics['mae']:>12.3f} {metrics['rmse']:>13.3f}")
+    conclusion = "met" if result["hypothesis_supported"] else "not met"
+    print(f"MAE-improvement criterion: {conclusion}", flush=True)
+    if scenario == "censor_half":
+        print("This cohort includes substituted targets; common-cohort results are in evaluation.json.")
+
+
 def evaluate():
     frozen = json.loads((OUT / "frozen-config.json").read_text())
     if (
@@ -279,7 +291,7 @@ def evaluate():
         pred.to_csv(OUT / f"predictions_{scenario}.csv", index=False)
         forecasts[scenario] = pred
         results[scenario] = summarize(pred)
-        print(scenario, json.dumps(results[scenario]), flush=True)
+        print_evaluation_summary(scenario, results[scenario])
     # Paired common-cohort comparison prevents eligibility changes masquerading as model effects.
     keys = ["station", "date"]
     primary = forecasts["primary"]
@@ -332,6 +344,7 @@ def evaluate():
     # Write the run summary last, after every referenced output has been written.
     # This manifest detects accidental stale/swapped artifacts, not malicious edits.
     (OUT / "evaluation.json").write_text(json.dumps(results, indent=2, allow_nan=False))
+    print(f"\nFull results and provenance: {OUT / 'evaluation.json'}", flush=True)
 
 
 if __name__ == "__main__":

@@ -282,3 +282,9 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - Extracted outside Git, copied the verified raw cache, installed a new environment, and executed `bash scripts/reproduce_all.sh` successfully. All five stages and 77 tests passed. Primary, historical, physical and both expanded audit provenance records correctly identify the archive revision.
 - Regenerated report text matches the reviewed nine-page report except for its expected revision/provenance field. The packaged PPTX passes slide-content verification. Saved archive/output/log hashes and scope limits.
 - Fresh Linux workflow 45886903991 at the same revision also completed the single-command reproduction successfully. The receipt distinguishes that acquisition path from the local cached archive run. This technical verification does not complete group-owned disclosure, contributions, recording or submission.
+
+### Pass 35: readable evaluation and completion output
+
+- Replaced three long one-line evaluation JSON dumps with aligned scenario tables showing visit/station counts and model MAE/RMSE. The half-limit scenario explicitly identifies substituted targets and points to the common-cohort results. Full-precision JSON, all scientific calculations and artifact manifests remain unchanged.
+- Added a concise terminal completion message after the full runner's final verification stage, preserving fail-fast behavior. It distinguishes technical completion from group-owned review and recording.
+- Exercised the formatter on all three actual saved scenario summaries and checked the displayed values against their receipt. Lint, formatting and Bash syntax checks pass. This is an output-only change; the previously verified archive remains pinned to de26f0f.

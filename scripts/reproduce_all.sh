@@ -17,3 +17,7 @@ run_stage uv run python scripts/audit_physical_sources.py \
     --snapshot-dir docs/source-snapshots/physical --output results/physical-source-replay
 run_stage uv run python scripts/verify_slides.py deliverables/chloride-slides-draft.pptx \
     --specification docs/receipts/slides-content.json --receipt results/presentation-content-check.json
+
+printf '\nAll technical reproduction stages completed successfully.\n'
+printf 'Results and verification receipts: results/\n'
+printf 'Group contributions, AI reflection and video still require human review.\n'
