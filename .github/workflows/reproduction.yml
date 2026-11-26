@@ -18,6 +18,7 @@ on:
       - scripts/reproduce_exploratory.sh
       - scripts/audit_physical_sources.py
       - scripts/audit_prediction_sources.py
+      - scripts/audit_all_history.py
       - docs/source-snapshots/physical/**
       - uv.lock
 
@@ -61,6 +62,7 @@ jobs:
             results/physical-source-replay/flow-proximity-only.csv
             results/physical-source-replay/climate-proximity-only.csv
             results/exploratory/prediction-source-audit.json
+            results/exploratory/all-history-audit.json
             results/historical-selection/summary.json
             results/historical-selection/verification.json
             results/historical-selection/predictions.csv

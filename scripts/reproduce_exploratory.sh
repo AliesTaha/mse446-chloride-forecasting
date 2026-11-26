@@ -9,3 +9,4 @@ uv run python -m chloride.backtest
 uv run python -m chloride.diagnostics
 uv run python -m chloride.verify_exploratory
 uv run python scripts/audit_prediction_sources.py
+uv run python scripts/audit_all_history.py
