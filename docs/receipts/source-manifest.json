@@ -1,0 +1,55 @@
+{
+  "recorded_utc": "2026-11-26T17:34:30.481734+00:00",
+  "catalog": "https://data.ontario.ca/api/3/action/package_show?id=provincial-stream-water-quality-monitoring-network",
+  "resources": [
+    {
+      "name": "Data 2010 - 2018",
+      "url": "https://files.ontario.ca/moe_mapping/downloads/2Water/PWQMN/PWQMN_2010_2018a.csv",
+      "filename": "PWQMN_2010_2018a.csv",
+      "bytes": 106244784,
+      "sha256": "432c20f1f2dca17711a30f9cf65139c1d72f13288a44cf07b6e5e7a61c44cdfe"
+    },
+    {
+      "name": "Data 2019 - March 2021",
+      "url": "https://files.ontario.ca/moe_mapping/downloads/2Water/PWQMN/PWQMN_2019-2021Marn.csv",
+      "filename": "PWQMN_2019-2021Marn.csv",
+      "bytes": 16589587,
+      "sha256": "befc9da868ade3a659f19ab5cf11b5e1bc563fa442f70066dab87251d4ee2584"
+    },
+    {
+      "name": "Data March 2021 - 2024",
+      "url": "https://files.ontario.ca/moe_mapping/downloads/2Water/PWQMN/PWQMN_March22_2021-2024.csv",
+      "filename": "PWQMN_March22_2021-2024.csv",
+      "bytes": 47040923,
+      "sha256": "ba47814c86e6bea1b64417383a41b8c1908a888632b86ae8545c0eb15531ac99"
+    },
+    {
+      "name": "Data 2025",
+      "url": "https://files.ontario.ca/moe_mapping/downloads/2Water/PWQMN/PWQMN_2025.csv",
+      "filename": "PWQMN_2025.csv",
+      "bytes": 11509921,
+      "sha256": "2a6cb2875f2079786d853ea62315152c236e90c4db1be97cf9f1104183614cde"
+    },
+    {
+      "name": "Coordinates",
+      "url": "https://files.ontario.ca/moe_mapping/downloads/2Water/PWQMN/PWQMN-Stations.csv",
+      "filename": "PWQMN-Stations.csv",
+      "bytes": 220898,
+      "sha256": "950f3e0b2b33b5c2ef31c2ebd43a93f58dd9a8ae289ad1ae5a4c9e5d7d751e54"
+    },
+    {
+      "name": "Remark Value Qualifiers",
+      "url": "https://files.ontario.ca/moe_mapping/downloads/2Water/PWQMN/REMARK_VALUQUALIF_CODES_EN_2026.xlsx",
+      "filename": "REMARK_VALUQUALIF_CODES_EN_2026.xlsx",
+      "bytes": 12980,
+      "sha256": "8caf6b1d26a65679c0c3aba50629c8cc9a02fdbc399eaca2b76dbce61339ce97"
+    },
+    {
+      "name": "Parameter Lookup",
+      "url": "https://files.ontario.ca/moe_mapping/downloads/2Water/PWQMN/ANALYTE_PARM_LOOKUP_EN_2025.csv",
+      "filename": "ANALYTE_PARM_LOOKUP_EN_2025.csv",
+      "bytes": 4770,
+      "sha256": "604ab2d82ed603191c14d100d43db75df7e04e502c11f105dd2a1282dfa54194"
+    }
+  ]
+}
