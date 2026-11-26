@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "run_url": "https://github.com/AliesTaha/mse446-chloride-forecasting/actions/runs/45883160311",
+  "commit": "2cbaef3b1359b3495f64f64542668fb36e84da97",
+  "linux_receipt_sha256": "8f1f29cc56568bc76b33001af12d02aed6733b59ba2b992c11cf26add93157df",
+  "linux_provenance": {
+    "git_commit": "2cbaef3b1359b3495f64f64542668fb36e84da97",
+    "revision_source": "git",
+    "git_worktree_status": [],
+    "audit_code_sha256": "682ab1cb0dec50136fefec5946c69ef8b8843dc7911803f08f15f503fe8f370b",
+    "source_sha256": {
+      "PWQMN_March22_2021-2024.csv": "ba47814c86e6bea1b64417383a41b8c1908a888632b86ae8545c0eb15531ac99",
+      "PWQMN_2025.csv": "2a6cb2875f2079786d853ea62315152c236e90c4db1be97cf9f1104183614cde"
+    },
+    "source_manifest_sha256": "83ed7b714987eff50c90b86a8475f7e3992b466905fd2ace3304797013c5f04a",
+    "predictions_sha256": "14285f4376cd11edceceed6410000702cc553ac421af896a55743299848ad531",
+    "features_sha256": "537912b564f2323703ce6aef994ac55a46d524f1895e2639fda248e92322e4c8"
+  },
+  "targets_reconciled": 10630,
+  "extreme_cases_traced": 12,
+  "comparison": "All scientific fields match the local source audit at the existing 1e-10 relative and 1e-12 absolute receipt tolerances",
+  "tests_passed": 59
+}

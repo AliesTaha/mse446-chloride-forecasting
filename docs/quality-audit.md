@@ -215,3 +215,8 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - Traced the twelve largest boosting errors to original source records, units, methods and qualifiers. Independently reconstructed the three earlier concentrations, mean, sample standard deviation and elapsed days. All six history-derived features match for all twelve cases.
 - The traced records use mg/L with blank qualifiers and one selected target record each. No parser/unit-conversion discrepancy was found. Laboratory accuracy and actual release timing remain unverified; no observations were removed or models retuned.
 - The twelve visits contain 8.22% of absolute loss and 41.09% of squared loss, illustrating RMSE sensitivity without claiming that every comparative model difference is explained. Added source-corruption/quality-priority and temporal-boundary fixtures. All 59 tests pass; fresh Linux integration is pending.
+
+### Pass 24: source audit Linux confirmation and next protocol
+
+- Fresh Linux workflow 45883160311 at 2cbaef3 passed all primary/exploratory/physical reproduction steps and the new source reconciliation. Downloaded its detailed source audit and independently compared every scientific field with the local receipt; all agree within the unchanged tolerances. All 59 tests passed in the workflow.
+- Recorded a separate earlier-only hyperparameter-selection protocol before execution. It addresses the later-selected settings in the earlier-year exploratory backtests. The extension remains unexecuted at this checkpoint and cannot be presented as a new result or untouched confirmation.
