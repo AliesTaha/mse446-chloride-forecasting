@@ -16,7 +16,11 @@ from chloride.experiment import summarize
 
 
 def compare_values(actual, expected, path="result", *, rtol=1e-10, atol=1e-12):
-    """Return actionable differences without treating booleans as numeric values."""
+    """Compare expected fields: exact integers/booleans, tolerant finite floats.
+
+    Extra object keys are allowed because callers also compare partial computed
+    summaries. Every key in the expected object must exist in the actual object.
+    """
     differences = []
     if isinstance(expected, dict):
         if not isinstance(actual, dict):
@@ -45,6 +49,12 @@ def compare_values(actual, expected, path="result", *, rtol=1e-10, atol=1e-12):
             or not math.isfinite(actual)
         ):
             differences.append(f"{path}: expected finite numeric value, found {actual!r}")
+        elif isinstance(expected, int):
+            # Counts and integer settings do not incur floating-point roundoff.
+            # An equal numeric representation (4.0 versus 4) is acceptable; a
+            # fractional count or a one-row change in a large cohort is not.
+            if actual != expected:
+                differences.append(f"{path}: expected {expected!r}, found {actual!r}")
         elif not math.isclose(actual, expected, rel_tol=rtol, abs_tol=atol):
             differences.append(f"{path}: expected {expected!r}, found {actual!r}")
     elif actual != expected:

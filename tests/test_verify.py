@@ -145,3 +145,16 @@ def test_primary_verifier_rejects_year_date_disagreement(serialized_run):
     evaluation["provenance"]["artifact_sha256"][path.name] = sha256_file(path)
     with pytest.raises(ValueError, match="year disagrees with date"):
         verify_artifacts(root, evaluation)
+
+
+def test_integer_reference_values_are_exact_even_for_large_counts():
+    assert compare_values({"rows": 4.0}, {"rows": 4}) == []
+    assert compare_values({"rows": 4.0 + 1e-12}, {"rows": 4})
+    assert compare_values({"rows": 10_000_000_001}, {"rows": 10_000_000_000})
+    # Scientific float metrics retain the original cross-platform tolerance.
+    assert compare_values({"mae": 4.0 + 1e-12}, {"mae": 4.0}) == []
+
+
+def test_partial_summary_comparison_still_requires_every_expected_field():
+    assert compare_values({"rows": 4, "other": 9}, {"rows": 4}) == []
+    assert compare_values({"other": 9}, {"rows": 4}) == ["result.rows: missing"]
