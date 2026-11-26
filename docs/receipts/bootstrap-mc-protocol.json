@@ -1,0 +1,35 @@
+{
+  "purpose": "Post-inspection numerical stability audit of the original paired station-bootstrap interval; not a new primary test",
+  "cohort": "All original 10,630 test visits and 416 stations, unchanged predictions",
+  "comparison": "seasonal_median absolute error minus boosting absolute error; visit-weighted ratio of resampled station sums to counts",
+  "short_runs": {
+    "seeds": [
+      446,
+      447,
+      448,
+      449,
+      450,
+      451,
+      452,
+      453,
+      454,
+      455
+    ],
+    "replicates_each": 2000
+  },
+  "long_run": {
+    "seed": 446,
+    "replicates": 100000
+  },
+  "quantiles": [
+    0.025,
+    0.975
+  ],
+  "selection_rule": "Report every specified run, endpoint ranges and differences from the original; no favorable seed selection",
+  "invariants": [
+    "Original 2000-replicate seed-446 result must reproduce",
+    "All station blocks retained with paired errors",
+    "Original study output files and delivered report unchanged"
+  ],
+  "limitations": "Monte Carlo variation conditional on observed station blocks only. More replicates do not fix spatial dependence, selection uncertainty or observational sampling bias."
+}
