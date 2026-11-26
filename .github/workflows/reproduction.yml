@@ -33,3 +33,4 @@ jobs:
             results/data-audit.json
             results/report-sources.json
             results/technical-report.pdf
+            results/features_primary.parquet
