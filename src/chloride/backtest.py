@@ -16,7 +16,9 @@ from sklearn.pipeline import make_pipeline
 from threadpoolctl import threadpool_limits
 
 from chloride.data import FEATURES, build_features, clean_records, eligible_stations, read_records
+from chloride.download import sha256_file
 from chloride.experiment import SEED, median_predict, predictions, score
+from chloride.provenance import code_provenance
 
 HISTORY = ["lag1", "lag2", "lag3", "lag_mean", "lag_std", "days_since"]
 ABLATIONS = {
@@ -194,6 +196,15 @@ def run():
         {"precision": precision, "recall": recall, "threshold": np.r_[threshold, np.nan]}
     ).to_csv(output / "classifier-pr-curve.csv", index=False)
     receipt = {
+        "provenance": {
+            **code_provenance(),
+            "config_sha256": sha256_file(Path("docs/receipts/frozen-config.json")),
+            "source_sha256": sha256_file(Path(__file__)),
+            "artifact_sha256": {
+                name: sha256_file(output / name)
+                for name in ["earlier-year-predictions.csv", "classifier-pr-curve.csv"]
+            },
+        },
         "status": "exploratory; settings selected on later validation years",
         "folds": folds,
         "pooled_descriptive_regression": pooled,

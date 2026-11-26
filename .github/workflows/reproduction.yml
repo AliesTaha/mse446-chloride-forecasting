@@ -9,6 +9,10 @@ on:
       - src/chloride/data.py
       - src/chloride/experiment.py
       - src/chloride/verify.py
+      - src/chloride/backtest.py
+      - src/chloride/diagnostics.py
+      - src/chloride/verify_exploratory.py
+      - scripts/reproduce_exploratory.sh
       - uv.lock
 
 permissions:
@@ -25,6 +29,7 @@ jobs:
           version: "0.9.11"
       # No data cache: this gate tests official retrieval on a fresh Linux runner.
       - run: bash scripts/reproduce.sh
+      - run: bash scripts/reproduce_exploratory.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -39,3 +44,8 @@ jobs:
             results/report-sources.json
             results/technical-report.pdf
             results/features_primary.parquet
+            results/exploratory/earlier-year-summary.json
+            results/exploratory/diagnostics-summary.json
+            results/exploratory/verification.json
+            results/exploratory/earlier-year-predictions.csv
+            results/exploratory/classifier-pr-curve.csv

@@ -168,3 +168,9 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - Read the current group proposal through Google Docs and compared its original commitments against code and evidence. No live document edits were made. Recorded the cyclic calendar encoding, feature-eligible baseline fitting population, delayed-label correction and explicit exploratory extensions.
 - Confirmed that the current proposal does not mention Kaggle and does retain the eligibility-confirmation caveat. Its historical topic-exploration AI disclosure does not describe the later project assistance; final disclosure remains group-owned.
 - Updated the requirements checklist to reflect completed clean-checkout and archive verification rather than leaving those checks incorrectly marked pending.
+
+### Pass 17: exploratory reproduction gate
+
+- Added a single command that verifies primary inputs, refits the five earlier-year folds and regenerates diagnostics. A separate verifier checks output hashes, recomputes all fold and pooled metrics from the saved forecasts, reconstructs the classifier precision–recall curve and compares the two scientific summaries with the committed references.
+- Local replay passed for all 13,814 forecasts. Added failure cases for altered predictions, wrong fitting years, missing folds, invalid probabilities, modified file bytes and a corrupted curve even after its checksum is refreshed.
+- Extended the fresh Linux full-data workflow to rerun these experiments. Its new cross-platform result is pending; local success alone does not prove it. The physical-source coverage audit is not rerun by this command.

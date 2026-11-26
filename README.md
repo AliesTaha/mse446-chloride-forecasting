@@ -73,11 +73,10 @@ AI-assisted implementation, analysis, debugging, and writing. Students must revi
 The `quality-audit` branch adds explicitly exploratory analyses after the original test results were seen. See `docs/exploratory-protocol.md` for their interpretation and limits.
 
 ```bash
-uv run python -m chloride.backtest
-uv run python -m chloride.diagnostics
+bash scripts/reproduce_exploratory.sh
 ```
 
-These write to `results/exploratory/`, preserving the original evaluation. Earlier-year folds independently determine station eligibility from their own fitting history. The fixed estimator settings were selected on later validation years, so this is a descriptive stability check, not a fully nested historical selection experiment. Station traces are selected by training-period coverage, not attractive test outcomes.
+Run the primary reproduction first. This command verifies the source cache and primary artifacts, refits the exploratory models, regenerates diagnostics, and compares the results with committed references. It writes to `results/exploratory/`, preserving the original evaluation. The exploratory verifier checks prediction/curve hashes, recalculates every fold and pooled metric from CSV, rebuilds the precision–recall curve, and compares both scientific summaries with their references. This is a reproduction check, not new confirmation of an already-inspected result. Earlier-year folds independently determine station eligibility from their own fitting history. The fixed estimator settings were selected on later validation years, so this is a descriptive stability check, not a fully nested historical selection experiment. Station traces are selected by training-period coverage, not attractive test outcomes.
 
 ### Report evidence and extension scope
 

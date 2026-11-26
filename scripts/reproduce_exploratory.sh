@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+# Run scripts/reproduce.sh first. These extensions do not change the primary study.
+uv sync --frozen --all-groups --python 3.12
+uv run python -m chloride.download
+uv run python -m chloride.verify
+uv run python -m chloride.backtest
+uv run python -m chloride.diagnostics
+uv run python -m chloride.verify_exploratory
