@@ -23,7 +23,7 @@ To rebuild inside Codex, locate the bundled Node, Node packages, Python and pres
 node results/deck-build/build.mjs <absolute-repository-root> <presentation-skill-directory> <bundled-python> <new-output-name.pptx>
 ```
 
-The builder rejects an existing build directory or final export before writing previews or candidates; supply a new output name for a revision. The finalizer also refuses to overwrite a final output. Temporary chart workbooks stay under ignored `results/`. Render and visually review the revised export before replacing the committed draft. Font choice is Arial, verified available on the authoring host. The file has not been opened in native PowerPoint; Artifact Tool import/render and OOXML/workbook validation are the checks actually performed.
+The builder rejects an existing build directory or final export before writing previews or candidates; supply a new output name for a revision. The finalizer also refuses to overwrite a final output. Temporary chart workbooks stay under ignored `results/`. Render and visually review the revised export before replacing the committed draft. Font choice is Arial, verified available on the authoring host. The file has not been opened in native Microsoft PowerPoint. Artifact Tool import/render and OOXML/workbook validation are supplemented by the independent LibreOffice check described below.
 
 ## Recording structure
 
@@ -38,3 +38,9 @@ The classifier comparison is now main slide 10, with its purpose, implementation
 The optional `scripts/build_slide_preview.py <reviewed-final-render-directory> <new-output.pdf>` packages the final-export PNG renders. It does not render PowerPoint itself and refuses existing PDF/receipt paths. The generated receipt binds image and specification hashes; `docs/receipts/slide-preview.json` records the subsequent visual review and original PPTX hash. A newly edited deck requires new reviewed renders and a new preview.
 
 Optional slide 18 illustrates the weather experiment documented in report Appendix E and `docs/weather-results.md`. Its notes explain purpose, code, interpretation and limits. It is not added to the timed main story; presenting it would require replacing other material and explaining its purpose, code, illustration and limitations within ten minutes. The physical-source appendix explicitly distinguishes its inventory audit from that experiment.
+
+## Independent LibreOffice compatibility check
+
+LibreOfficeDev 26.8.0.0.alpha0 opened the unchanged PPTX and exported all 18 slides to PDF. Every title, body and code excerpt was found on its corresponding exported page after Unicode and whitespace normalization. The contact sheet for all slides and full-size renders of the eight chart slides plus the code slide were visually reviewed; no obvious clipping or missing charts was observed. `docs/receipts/slides-libreoffice-review.json` binds this observation to the source PPTX and exported PDF hashes.
+
+This checks a second rendering engine, but it is a development build and does not establish Microsoft PowerPoint compatibility, animation playback or measured presentation timing. The independent audit files remain under ignored `results/libreoffice-review/`; the committed visual preview and editable PPTX are unchanged.
