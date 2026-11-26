@@ -264,7 +264,9 @@ def print_evaluation_summary(scenario, result):
     conclusion = "met" if result["hypothesis_supported"] else "not met"
     print(f"MAE-improvement criterion: {conclusion}", flush=True)
     if scenario == "censor_half":
-        print("This cohort includes substituted targets; common-cohort results are in evaluation.json.")
+        print(
+            "This cohort includes substituted targets; common-cohort results are in evaluation.json."
+        )
 
 
 def evaluate():
