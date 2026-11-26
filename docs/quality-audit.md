@@ -208,3 +208,10 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - Found that the old builder could overwrite previous previews before the finalizer rejected an existing final export. The builder now checks both output locations before writing. Explicit attempts to reuse a build name and an export-only name fail while preserving all existing bytes and modification times; a new build directory is not created on export conflict.
 - Confined temporary chart-workbook staging to ignored results, and added JavaScript syntax checks to GitHub CI. Source hashes and the concrete no-overwrite evidence are recorded in the refactor receipt.
 - Recorded the previously completed 2b13e34 archive check: all 56 offline tests and full deck-content verification passed after extraction. That package includes the revised presentation; this later code-only refactor is available in GitHub.
+
+### Pass 23: independent target provenance and extreme-error traces
+
+- Reconciled every one of the 10,630 primary test targets with the two checksum-pinned modern source files using a separate standard-library CSV reader and the declared quality/duplicate rules, without calling the experiment's adapter or cleaner.
+- Traced the twelve largest boosting errors to original source records, units, methods and qualifiers. Independently reconstructed the three earlier concentrations, mean, sample standard deviation and elapsed days. All six history-derived features match for all twelve cases.
+- The traced records use mg/L with blank qualifiers and one selected target record each. No parser/unit-conversion discrepancy was found. Laboratory accuracy and actual release timing remain unverified; no observations were removed or models retuned.
+- The twelve visits contain 8.22% of absolute loss and 41.09% of squared loss, illustrating RMSE sensitivity without claiming that every comparative model difference is explained. Added source-corruption/quality-priority and temporal-boundary fixtures. All 59 tests pass; fresh Linux integration is pending.
