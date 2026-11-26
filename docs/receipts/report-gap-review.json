@@ -1,0 +1,24 @@
+{
+  "status": "rendered and visually reviewed",
+  "build_revision": "5f0a561",
+  "pages": 11,
+  "changed_pages": [
+    11
+  ],
+  "unchanged_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "comparison": "Pages 1-10 pixel-identical to preceding reviewed export at scale-to 1100; revised Appendix F inspected for readability, paragraph/table spacing and complete contents. No new visual claim about an unrendered file.",
+  "pdf_sha256": "f96784377a8af2a4509d2447c4b65c95882f03de33a6834dad2403e880f674d7",
+  "numeric_inputs": 17,
+  "scope": "Adds whole-cohort sampling-gap diagnostic to Appendix F; original primary results, six-appendix structure and figure exports preserved."
+}

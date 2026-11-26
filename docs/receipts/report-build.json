@@ -65,18 +65,22 @@
     {
       "path": "docs/receipts/station-model-summary.json",
       "sha256": "4845da903af7732add8d0aa7f17fe9008fa5f92dffbf333e5cb9a74404390f40"
+    },
+    {
+      "path": "docs/receipts/station-gap-coverage.json",
+      "sha256": "cc840be105f8448ae1fe101c63186a3a32eef2485837a0a7777f838fad9ecb20"
     }
   ],
   "status": "built successfully; layout review is separate",
-  "builder_sha256": "6859454b2a7c9df7ad0bf92d7310095eec0a40f2449c4cdd069a94df83501ce0",
+  "builder_sha256": "95db01bb9fe32d60a4b5ef006e2bc4eed4cbc9667ed158cbbcce4e37e9cf6794",
   "builder_provenance": {
-    "git_commit": "e045536bf0189d965d0b9911fe209623ae3f637f",
+    "git_commit": "5f0a561a6a390589436a98c07ca4fe2cd074f1d7",
     "revision_source": "git",
     "git_worktree_status": []
   },
   "output_sha256": {
-    "technical-report.pdf": "bd485f4e43612cbc1ed29cd04eb22cb6d9e8e569d0059299147a95790c525d66",
-    "report-content.json": "68e011e95c69f212a8a7914dafc238f80b9e7a39292e10833dc040101f05275e",
+    "technical-report.pdf": "f96784377a8af2a4509d2447c4b65c95882f03de33a6834dad2403e880f674d7",
+    "report-content.json": "d706584900b77436789c536eedee415bc1b760a00af293e0262be648d3bff56f",
     "figures/mae.png": "cb3634e522e78ec03f2c83d09ff164473297fc4a44481c81f10ab4b0f0e25961",
     "figures/seasonal.png": "a5582d15f628f2786948c700eaa13f1e203191cd481a513205e7e891610571ff",
     "figures/importance.png": "04611d5ee0390ecf2e8aa149cda348b9bd892ad981e63a1560b7a60b246a5304",
