@@ -82,6 +82,17 @@ def exploratory_sections(receipts: Path) -> list[tuple[str, list[str]]]:
         fold["regression"]["seasonal_median"]["mae"] < fold["regression"]["boosting"]["mae"]
         for fold in historical["folds"]
     )
+    station_models = json.loads((receipts / "station-model-summary.json").read_text())
+    station_metrics = station_models["pooled_descriptive"]["metrics"]
+    local_wins = sum(
+        fold["metrics"]["ridge_station"]["mae"] < fold["metrics"]["ridge_pooled"]["mae"]
+        for fold in station_models["folds"]
+    )
+    median_local_wins = sum(
+        fold["metrics"]["seasonal_median"]["mae"] < fold["metrics"]["ridge_station"]["mae"]
+        for fold in station_models["folds"]
+    )
+    station_groups = station_models["station_year_comparison"]
     return [
         (
             "Appendix A: exploratory temporal comparisons",
@@ -264,6 +275,16 @@ def exploratory_sections(receipts: Path) -> list[tuple[str, list[str]]]:
                 "Two extra predictors summarize seven dates, d-8 through d-2: total precipitation in mm and mean temperature in degrees Celsius. All seven dates need finite, unflagged values; missing weather is never zero-filled. Leaving a date unused accommodates climatological-day timing but does not prove historical publication availability. The nearest weather station is a geographic proxy, not a catchment measurement.",
                 f"Pooled MAE was {weather_metrics['seasonal_median']['mae']:.2f} mg/L for the median, {weather_metrics['boosting_history']['mae']:.2f} for original-feature boosting and {weather_metrics['boosting_weather']['mae']:.2f} with weather. Weather helped in {weather_improved} years and hurt in {weather_worsened}; the median had lower MAE in {median_wins} of {len(weather_folds)} folds. The 2020 fold has only {weather_folds[-1]['forecast_rows']} visits. This supplies no consistent gain for these proxies and settings, not evidence that physical drivers are unimportant.",
                 "Severe complete-case selection, four represented sites, revised archives and fixed model settings limit generalization. These subset scores must not be compared with full-cohort scores as if only the predictors changed. Reproduce with bash scripts/reproduce_weather.sh; see docs/weather-results.md and the pinned ECCC response receipts. Definitions: https://climate.weather.gc.ca/glossary_e.html .",
+            ],
+        ),
+        (
+            "Appendix F: station-specific versus pooled Ridge",
+            [
+                "This retrospective extension addresses whether separate station models help relative to pooling. Both Ridge variants use the same eight history/calendar features, without coordinates. Each fits its own imputer and standard scaler. Alpha remains fixed at 0.1, selected in the original later validation period; no additional search is conducted.",
+                f"Five expanding 2016-2020 forecast folds require at least 24 feature-eligible fitting rows per station. That extra gate removes {sum(fold['forecast_rows_before_gate'] for fold in station_models['folds']) - station_models['pooled_descriptive']['rows']} visits from the earlier-year cohort. All methods use the same eligible station histories and forecast rows; each local estimator is fitted only to its own station's history. There are {station_models['pooled_descriptive']['rows']:,} forecasts at {station_models['pooled_descriptive']['stations']} stations. Earlier forecast observations may become later history, but models are not refitted during a forecast year.",
+                f"Pooled descriptive MAE is {station_metrics['ridge_pooled']['mae']:.2f} mg/L for pooled Ridge, versus local Ridge {station_metrics['ridge_station']['mae']:.2f} and the median {station_metrics['seasonal_median']['mae']:.2f}. Local Ridge improves on pooled Ridge in {local_wins} of five years; the median beats local Ridge in {median_local_wins}. Local Ridge RMSE is {station_metrics['ridge_station']['rmse']:.2f}, versus {station_metrics['ridge_pooled']['rmse']:.2f} pooled and {station_metrics['seasonal_median']['rmse']:.2f} for the median. The MAE gain therefore does not imply improvement on every metric.",
+                f"Local Ridge has lower MAE in {station_groups['local_lower_mae']:,} of {station_groups['groups']:,} station/year groups and higher MAE in {station_groups['local_higher_mae']}. These overlapping groups are not independent significance trials. Local/global scaling and effective regularization per observation differ. The comparison supports considering station-specific predictive structure, but does not identify a causal pooling effect or model contaminant-transport physics.",
+                "The extra fitting-history gate and omitted coordinates also prevent treating a difference from the older full-cohort Ridge table as a pure pooling effect. Results remain exploratory after outcome inspection. Reproduce with bash scripts/reproduce_station_models.sh; see docs/station-model-results.md and station-model-summary.json. The verifier reconstructs shared cohorts, features, baselines and metrics, but does not independently refit Ridge.",
             ],
         ),
     ]
@@ -547,6 +568,7 @@ def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
             "weather-summary.json",
             "weather-source-quality.json",
             "prediction-source-audit.json",
+            "station-model-summary.json",
         ]
     ]
     source_manifest = {
@@ -569,11 +591,44 @@ def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
         Spacer(1, 18),
     ]
     for i, (heading, paras) in enumerate(sections):
-        if i in (3, 4, 6, 7, 8, 9, 10, 11):
+        if i in (3, 4, 6, 7, 8, 9, 10, 11, 12):
             story.append(PageBreak())
         story.append(Paragraph(heading, styles["Heading1"]))
         for para in paras:
             story.extend([Paragraph(escape(para), styles["BodyText"]), Spacer(1, 8)])
+        if i == 12:
+            station_models = json.loads((receipts / "station-model-summary.json").read_text())
+            rows = [["Year", "Visits", "Median MAE", "Pooled Ridge", "Local Ridge"]]
+            for fold in station_models["folds"]:
+                rows.append(
+                    [str(fold["forecast_year"]), f"{fold['forecast_rows']:,}"]
+                    + [
+                        f"{fold['metrics'][name]['mae']:.2f}"
+                        for name in ["seasonal_median", "ridge_pooled", "ridge_station"]
+                    ]
+                )
+            table = Table(rows, colWidths=[55, 70, 120, 120, 120])
+            table.setStyle(
+                TableStyle(
+                    [
+                        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#173D3B")),
+                        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+                        ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
+                        ("TOPPADDING", (0, 0), (-1, -1), 7),
+                        ("LINEBELOW", (0, 1), (-1, -1), 0.3, colors.lightgrey),
+                    ]
+                )
+            )
+            story.extend(
+                [
+                    table,
+                    Spacer(1, 8),
+                    Paragraph(
+                        "All three error columns show MAE (mg/L); visits are matched within each year.",
+                        styles["BodyText"],
+                    ),
+                ]
+            )
         if i == 0:
             rows = [["Model", "MAE", "RMSE", "Macro MAE"]] + [
                 [LABELS[n]] + [f"{metrics[n][k]:.2f}" for k in ["mae", "rmse", "macro_station_mae"]]

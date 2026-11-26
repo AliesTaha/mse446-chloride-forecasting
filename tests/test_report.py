@@ -43,26 +43,32 @@ def test_report_renders_and_reads_changed_metrics(tmp_path):
         "weather-summary.json",
         "weather-source-quality.json",
         "prediction-source-audit.json",
+        "station-model-summary.json",
     ]:
         shutil.copyfile(RECEIPTS / name, local_receipts / name)
     historical_path = local_receipts / "historical-selection-summary.json"
     historical = json.loads(historical_path.read_text())
     historical["pooled_comparison"]["boosting"]["historical_selection"]["mae"] = 99.25
     historical_path.write_text(json.dumps(historical))
+    station_path = local_receipts / "station-model-summary.json"
+    station = json.loads(station_path.read_text())
+    station["pooled_descriptive"]["metrics"]["ridge_station"]["mae"] = 77.25
+    station_path.write_text(json.dumps(station))
     build(root=tmp_path, receipts=local_receipts)
     assert (tmp_path / "technical-report.pdf").read_bytes().startswith(b"%PDF-")
     sections = json.loads((tmp_path / "report-content.json").read_text())
     text = "\n".join(p for _, paragraphs in sections for p in paragraphs)
     assert "boosting MAE 99.25 mg/L" in text
+    assert "local Ridge 77.25" in text
     assert "179 forecasts at 4 sites" in text
     assert "2,000 test exceedances" in text
     assert "detected 1,500" in text
     assert "raised 400 false alarms" in text
     assert "No separate classifier was trained" not in text
     assert "not a nested historical model-selection simulation" in text
-    assert len([heading for heading, _ in sections if heading.startswith("Appendix")]) == 5
+    assert len([heading for heading, _ in sections if heading.startswith("Appendix")]) == 6
     sources = json.loads((tmp_path / "report-sources.json").read_text())
-    assert len(sources["inputs"]) == 15
+    assert len(sources["inputs"]) == 16
     assert len(sources["output_sha256"]) == 10
     for name, checksum in sources["output_sha256"].items():
         assert hashlib.sha256((tmp_path / name).read_bytes()).hexdigest() == checksum
