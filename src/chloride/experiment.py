@@ -4,7 +4,6 @@ import argparse
 import hashlib
 import json
 import platform
-import subprocess
 from importlib.metadata import version
 from numbers import Integral
 from pathlib import Path
@@ -23,6 +22,7 @@ from threadpoolctl import threadpool_limits
 
 from chloride.data import FEATURES
 from chloride.download import sha256_file
+from chloride.provenance import code_provenance
 
 SEED = 446
 OUT = Path("results")
@@ -305,7 +305,7 @@ def evaluate():
             "interval": "percentile",
             "estimand": "visit-weighted paired MAE difference",
         },
-        "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        **code_provenance(),
         "frozen_config_sha256": hashlib.sha256(
             (OUT / "frozen-config.json").read_bytes()
         ).hexdigest(),
@@ -329,9 +329,6 @@ def evaluate():
     results["provenance"]["source_sha256"] = {
         path.name: sha256_file(path) for path in sorted(Path(__file__).parent.glob("*.py"))
     }
-    results["provenance"]["git_worktree_status"] = subprocess.check_output(
-        ["git", "status", "--porcelain"], text=True
-    ).splitlines()
     # Write the run summary last, after every referenced output has been written.
     # This manifest detects accidental stale/swapped artifacts, not malicious edits.
     (OUT / "evaluation.json").write_text(json.dumps(results, indent=2, allow_nan=False))

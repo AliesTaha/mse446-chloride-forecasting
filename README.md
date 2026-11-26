@@ -18,7 +18,7 @@ cd mse446-chloride-forecasting
 bash scripts/reproduce.sh
 ```
 
-The repository is private; cloning requires access. The script installs pinned Python 3.12 dependencies, downloads approximately 190 MB of official data, verifies source checksums, builds features, evaluates the **committed frozen settings**, creates the report/figures, and runs tests. It does not retune on test data. Allow several minutes; actual duration depends on network and CPU.
+The repository is private; cloning requires access. A prepared review ZIP can instead be extracted and run with the same command from its project folder; it does not require a `.git` directory. The script installs pinned Python 3.12 dependencies, downloads approximately 190 MB of official data, verifies source checksums, builds features, evaluates the **committed frozen settings**, creates the report/figures, and runs tests. It does not retune on test data. Allow several minutes; actual duration depends on network and CPU.
 
 If Ontario revises a source file, checksum verification stops the run. Obtain the original snapshot or explicitly version a new study; do not silently bypass the check and call it an exact reproduction. No raw data are committed. No credentials are needed for public Ontario downloads.
 
@@ -90,3 +90,9 @@ The report smoke test renders a temporary PDF from fixtures and changes selected
 `python -m chloride.verify` now checks 15 run-artifact hashes, recomputes scientific summaries from the three saved prediction CSVs (including both common-cohort views), and compares all original scientific fields within declared tolerances. Evaluation records code hashes and Git worktree status as well as environment/model settings. Changed or missing artifacts fail verification. The optional `--summary-only` flag deliberately skips these integrity checks and must not be presented as full reproduction. Hashes protect against accidental stale or mixed outputs; they are not digital signatures or proof of scientific validity.
 
 The primary pipeline has also passed a fresh public-download reproduction on a GitHub-hosted Linux x86_64 runner, with the original feature checksum and all scientific comparisons unchanged. See `docs/receipts/linux-reproduction.json`. Calendar sine/cosine values use the twelve original frozen values to avoid platform-specific final-bit math differences; this preserves the original experiment instead of weakening its checksum gate.
+
+### Source archive and revision tracking
+
+`scripts/package_review.py --output results/review/project-review.zip` exports a clean committed revision, excluding local data, generated results, environments and Git internals. Run it with `uv run python`. The ZIP includes the reviewed slides/report, source, tests, pinned dependencies and instructions. It remains a draft until the group's own disclosure, contributions and video are completed.
+
+Git expands `SOURCE_REVISION` during archive creation. An extracted run records that revision with `revision_source: archive-marker` and `git_worktree_status: null`; it does not claim an unmodified Git checkout. Source-file hashes describe the actual code executed. Plain copies without a valid marker report an unavailable revision rather than failing or borrowing an unrelated parent repository's commit. The package command checks contents, but successful packaging alone is not evidence that the extracted code runs.

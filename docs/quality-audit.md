@@ -144,3 +144,9 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - GitHub Actions run 45878624804 at 3d98831 completed successfully on Ubuntu x86_64 with fresh public downloads. Primary feature bytes match the original Mac snapshot. All five scientific views agree within the unchanged reference tolerances, strict 15-artifact verification passes, and all 39 tests pass.
 - Downloaded the run's evaluation, verification and feature artifacts and independently compared them with the local results. No scientific differences found. The Linux-generated PDF was not separately visually reviewed, and exploratory fits were not rerun by this workflow.
 - Packaging review identified a remaining issue: evaluate currently calls Git directly, so a plain source ZIP without .git would fail. Fix archive provenance and verify an extracted archive before calling the review package reproducible. This is pending work, not a reason to submit a broken archive.
+
+### Pass 13: source-archive support
+
+- Replaced unconditional Git calls with explicit checkout, archive-marker and unavailable provenance modes. Exact source hashes remain recorded; an archive revision marker does not claim that extracted files are unedited. An unrelated enclosing repository is never accepted as the project's Git root.
+- Added Git export-substitution for SOURCE_REVISION and tests that create a real archive, extract it without .git, handle missing Git executables, preserve dirty status, and reject parent-repository attribution. All 43 tests pass.
+- Added a review-package command that requires a clean committed revision, checks required deliverables and the expanded revision, refuses output overwrite, and excludes local data/environments/results/Git internals. Full execution of the extracted project is still required before calling that package verified.

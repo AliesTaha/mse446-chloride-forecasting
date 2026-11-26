@@ -12,7 +12,7 @@ This repository contains an AI-assisted project draft. The original hypothesis i
 
 ## Run it yourself
 
-Clone the `quality-audit` branch as shown in the README, then run `bash scripts/reproduce.sh`. The raw source files are public; the GitHub repository itself is private. The first run downloads about 190 MB. Check the final command exits successfully, reports passing tests and writes `results/verification.json` with `summary_only: false`.
+Clone the `quality-audit` branch as shown in the README, or extract the prepared review ZIP and open its project folder. Then run `bash scripts/reproduce.sh`. The raw source files are public; the GitHub repository itself is private. The first run downloads about 190 MB. Check the final command exits successfully, reports passing tests and writes `results/verification.json` with `summary_only: false`.
 
 The strict verifier checks 15 artifact hashes, recomputes the five evaluation summaries from saved predictions, and compares their scientific values with the original reference. It does not prove that all scientific assumptions are valid. It does not verify your video, personal contributions or reflection. Do not use `--summary-only` as evidence of full reproduction; that mode explicitly skips artifact and prediction consistency checks.
 
