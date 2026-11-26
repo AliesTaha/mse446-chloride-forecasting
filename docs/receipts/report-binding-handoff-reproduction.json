@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "revision": "2213288520c5e292b46d5d028d5fe9ebfdafcd93",
+  "archive_sha256": "6dc94374d8bb4154a0862ce467917c1fd35c93ae37724cec110e139e942b79a7",
+  "archive_members": 161,
+  "command": "bash scripts/reproduce_all.sh",
+  "environment": "Extracted Git archive, fresh Python virtual environment, cached checksum-verified raw PWQMN files; bundled pinned weather responses",
+  "exit_code": 0,
+  "tests_passed": 123,
+  "log_sha256": "29a082a16da357130e8b806766238a855aa76c3e197c4af269b4b756ea7e00f0",
+  "stages": [
+    "primary study and saved-model replay",
+    "exploratory backtests and source audits",
+    "earlier-only model selection",
+    "physical-source inventory replay",
+    "weather pilot and source-quality audit",
+    "slide-content check",
+    "delivered report binding"
+  ],
+  "generated_receipt_sha256": {
+    "results/verification.json": "50728f2aae6f2f08a53f51bfa10372284abcbcf43dc5373bdda54457f09d4cd9",
+    "results/saved-model-replay.json": "b3a55001042d623a899357d9d4248e02a494dcd03a512ebdffea6d3d9cd255eb",
+    "results/exploratory/verification.json": "6ac59e4cf29370fe024c7023ac73e53c856095257f488cd5adc374f7ac523dd2",
+    "results/historical-selection/verification.json": "37a4fdd8f26c3a0599616e072a60b27bef689f5e4941208eedce1169797be3b1",
+    "results/weather/verification.json": "5ae8fc720c6e7cae6e2cfbc09ad5425e97cbf47964e2f95cff0d46bb4bcf19ad",
+    "results/presentation-content-check.json": "703bd305701cd3c53db4b809dc17fbe6ab020cd1ff7892ac1d19857f0526e61d"
+  },
+  "scope": "Successful extracted execution, not a new raw-source download, native PowerPoint review or completion of group-authored disclosures, contributions and video."
+}
