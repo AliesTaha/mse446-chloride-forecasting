@@ -156,3 +156,9 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - Exported revision 4f174cc as a 582,805-byte ZIP with source, tests, dependencies, instructions and reviewed deliverables. The archive excludes Git internals, environments, raw data and generated result folders. Its expanded SOURCE_REVISION equals the packaged commit.
 - Extracted it into a new directory without .git, installed a new environment, supplied the previously verified raw-data cache, and ran the complete reproduction command. It exited zero, recorded archive-marker provenance, passed all five scientific comparisons and 15 artifact checks, generated a report and passed 43 tests.
 - A fresh public-download Linux run at the same code revision also passed (45879168407). Packaging and execution receipts distinguish these acquisition paths. The ZIP remains a review draft because the group owns the final reflection, contribution statement and recording.
+
+### Pass 15: serialized estimator replay
+
+- Loaded all six trusted local saved estimators after validating the 15-artifact manifest. Each restored pipeline includes preprocessing and the expected feature order. Every clipped prediction equals its recorded CSV value exactly: 10,630 rows per primary and lag30 model and 10,714 per censor-half model. No fitting was performed.
+- Bound the replay receipt to the evaluation and artifact hashes, with the original model-training revision distinguished from this later audit. Extended the offline pipeline integration test to exercise serialization, inference and missing-coordinate imputation.
+- This verifies saved-model portability within the tested environment, not real-time data availability or operational deployment validity.

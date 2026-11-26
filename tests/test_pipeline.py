@@ -2,14 +2,17 @@
 
 import json
 
+import joblib
 import numpy as np
 import pandas as pd
+from threadpoolctl import threadpool_limits
 
-from chloride.data import build_features, clean_records, eligible_stations, read_records
+from chloride import experiment
+from chloride.data import FEATURES, build_features, clean_records, eligible_stations, read_records
 from chloride.experiment import predictions, summarize
 
 
-def test_offline_csv_to_model_pipeline(tmp_path):
+def test_offline_csv_to_model_pipeline(tmp_path, monkeypatch):
     old = []
     new = []
     for number in range(3):
@@ -51,7 +54,7 @@ def test_offline_csv_to_model_pipeline(tmp_path):
     coords = pd.DataFrame(
         {
             "STATION": [f"{n + 1:011d}" for n in range(3)],
-            "LATITUDE": ["43", "44", "45"],
+            "LATITUDE": ["43", "", "45"],
             "LONGITUDE": ["-80", "-81", "-82"],
         }
     )
@@ -64,7 +67,8 @@ def test_offline_csv_to_model_pipeline(tmp_path):
     test = features.loc[features.year.eq(2023)]
     assert train.date.max() < test.date.min()
     configs = {"ridge": {"alpha": 0.1}, "boosting": {"max_leaf_nodes": 7, "min_samples_leaf": 10}}
-    forecasts = predictions(train, test, configs)
+    monkeypatch.setattr(experiment, "OUT", tmp_path)
+    forecasts = predictions(train, test, configs, save_prefix="fixture")
     assert len(forecasts) == 36
     assert forecasts[["station", "date"]].equals(test[["station", "date"]])
     result = summarize(forecasts)
@@ -76,3 +80,10 @@ def test_offline_csv_to_model_pipeline(tmp_path):
     # Deterministic replay checks fitted estimators, not merely feature arithmetic.
     replay = predictions(train, test, configs)
     pd.testing.assert_frame_equal(forecasts, replay)
+    # Exported models must include preprocessing and reproduce their recorded forecasts.
+    for name in ["ridge", "boosting"]:
+        restored = joblib.load(tmp_path / f"fixture_{name}.joblib")
+        assert list(restored.feature_names_in_) == FEATURES
+        with threadpool_limits(limits=2):
+            actual = np.maximum(0, restored.predict(test[FEATURES]))
+        np.testing.assert_allclose(actual, forecasts[name], rtol=1e-10, atol=1e-12)
