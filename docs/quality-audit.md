@@ -7,22 +7,22 @@ The initial deliverable is a working first draft, not the completion standard fo
 | Area | Required evidence | Current audit status |
 |---|---|---|
 | Proposal and rubric alignment | Map each promised analysis and deliverable to implemented behavior and actual artifact | Pending full reconciliation |
-| Data provenance | Immutable official sources, licence, metadata interpretation, download receipts | Existing receipt; downloader still relies on mutable catalogue labels |
-| Quality rules | Official-code interpretation, record-level reason ledger, excluded/retained counts by year and station | Aggregate counts exist; record-level and station exclusion ledger missing |
-| Schema robustness | Small fixture files for both formats, invalid/unknown fields fail clearly | No parser fixture tests yet |
-| Forecast semantics | Strictly earlier data, availability lag, fitted-label cutoff, eligibility independent of test | Core tests exist; negative delay and duplicate input not guarded |
+| Data provenance | Immutable official sources, licence, metadata interpretation, download receipts | Pinned manifest and checksum-enforced cache/download; fresh-network full reproduction still pending |
+| Quality rules | Official-code interpretation, record-level reason ledger, excluded/retained counts by year and station | Record decisions and station/year exclusion ledgers generated for every scenario |
+| Schema robustness | Small fixture files for both formats, invalid/unknown fields fail clearly | Legacy and modern fixtures cover schema, units, unknown codes, censoring and duplicate ranking |
+| Forecast semantics | Strictly earlier data, availability lag, fitted-label cutoff, eligibility independent of test | Input contracts enforce nonnegative delay, unique station/date and past-only history; delayed labels corrected |
 | Baselines | Exact definitions and fair information access; clearly disclosed initial-lag exclusion | Implementation documented; audit alternatives without rewriting original result |
-| Statistical validity | Paired station uncertainty, spatial limitations, null/zero edge cases, comparator selection caveats | Existing bootstrap; degenerate metrics not guarded |
-| Experiment integrity | Preserve original frozen evaluation; mark new experiments exploratory after test exposure | Original receipts committed; expansion protocol needed |
-| Model understanding | Explain loss, features, pooled modeling, limitation of permutation importance | Written explanation exists; stronger worked examples needed |
-| Further analysis | Training-only temporal backtests, feature ablation, error distribution and station heterogeneity | Not implemented |
-| Software quality | Clear API, explicit configuration, typed public interfaces, useful errors, modular tests | Functions are compact but untyped; validation and config incomplete |
-| Reproduction | Source hashes, clean environment, one command, automated numeric comparison | Manual clean-clone receipt exists; automated verifier missing |
-| CI | Unit tests plus miniature offline end-to-end pipeline/report generation | Six unit tests only |
+| Statistical validity | Paired station uncertainty, spatial limitations, null/zero edge cases, comparator selection caveats | Paired bootstrap validated; undefined metrics explicit; spatial and selection limitations documented |
+| Experiment integrity | Preserve original frozen evaluation; mark new experiments exploratory after test exposure | Original receipts preserved; separate exploratory protocol and results committed |
+| Model understanding | Explain loss, features, pooled modeling, limitation of permutation importance | Worked numerical feature example and technical-defense guide committed |
+| Further analysis | Training-only temporal backtests, feature ablation, error distribution and station heterogeneity | Five earlier-year folds, loss and feature ablations, classifier comparisons and station/error diagnostics implemented |
+| Software quality | Clear API, explicit configuration, typed public interfaces, useful errors, modular tests | Input contracts and resolved estimator manifest added; broader interface review pending |
+| Reproduction | Source hashes, clean environment, one command, automated numeric comparison | Automated scientific-field verifier passes; clean-clone replay after all audit changes pending |
+| CI | Unit tests plus miniature offline end-to-end pipeline/report generation | 34 passing tests including offline dual-schema end-to-end pipeline; report-generation CI test pending |
 | Reporting | All figures/tables generated from one result source; no stale hardcoded findings | Report/script/slides contain hardcoded values |
 | Slides | Editable charts, readable rendering, source notes, sufficient method/code detail | 13 slides rendered; code walkthrough and full script notes can improve |
-| Teaching handoff | Team can explain data flow, assumptions, metrics, negative result and limitations | Script exists; walkthrough and oral-defense questions missing |
-| Repository | Private, scoped files, clean history, appropriate dependency declarations, no bulky data | Private verified; transitive imports not direct dependencies |
+| Teaching handoff | Team can explain data flow, assumptions, metrics, negative result and limitations | Worked code walkthrough and oral-defense questions committed; final slide/script refresh pending |
+| Repository | Private, scoped files, clean history, appropriate dependency declarations, no bulky data | Private repository; direct joblib/threadpoolctl dependencies declared; incremental audit commits pushed |
 | User-owned work | Contributions, AI reflection, video, course submission remain truthful and user-owned | Clearly reserved for group |
 
 ## Review findings
@@ -93,3 +93,10 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - Declared directly imported joblib and threadpoolctl as direct dependencies rather than relying on scikit-learn's transitive dependencies.
 - Frozen downloads now use the committed resource manifest directly. The mutable catalogue is no longer required for a cached or pinned reproduction. New downloads are checksum-verified before promotion to the cache; invalid partial files are removed, and existing checksum failures are explicit rather than silently overwritten.
 - Added mocked transport tests for verified-cache reuse, cache corruption, and changed upstream downloads. All seven actual cached resources were verified using the new path.
+
+### Pass 6: physical-driver source feasibility
+
+- Queried official ECCC station inventories and one deterministic training-selected pilot year, saving exact response hashes and local raw responses. Added an executable audit that rejects pagination and unexpected station/year or duplicate daily results.
+- Nearby hydrometric gauges exist for the training cohort, but geographic distance does not prove river connectivity or historical coverage. The nearest overlapping climate candidate for the pilot had precipitation on only 164 of 365 daily rows in 2019. Missing days cannot be treated as zero.
+- Documented a source-backed plan for hydrologic matching, completeness, quality flags, antecedent windows and publication-time assumptions in `docs/physical-driver-feasibility.md`. No physical features were added to the original fitted models and no accuracy claim is made.
+- Refreshed the acceptance ledger to distinguish implemented safeguards from remaining report, slides, rubric and clean-reproduction work. The extended goal remains active.
