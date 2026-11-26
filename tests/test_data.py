@@ -102,3 +102,14 @@ def test_station_identifiers_reject_missing_or_nonnumeric_values():
     for bad in (None, "", "unknown", "123456789012", "12.0"):
         with pytest.raises(ValueError, match="Station IDs"):
             station_id(pd.Series([bad], dtype="string"))
+
+
+def test_named_collection_sites_are_not_padded_or_matched_to_numeric_ids():
+    from chloride.data import station_id
+
+    labels = pd.Series(["'03007700702", "CR13", "Scotch River"])
+    assert station_id(labels, allow_site_labels=True).tolist() == [
+        "03007700702",
+        "site-label:CR13",
+        "site-label:Scotch River",
+    ]

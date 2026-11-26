@@ -43,7 +43,7 @@ The initial deliverable is a working first draft, not the completion standard fo
 - Added feature-input contracts: nonnegative integer availability delay, unique station/date keys, datetime dates, present identifiers/targets, and finite nonnegative concentration targets.
 - Added numeric station-ID validation and explicit model-name validation.
 - Added regression tests for the reproduced negative-delay leakage, duplicate-date rejection, input-order invariance, malformed station IDs, and model-name typos. Suite expanded from 6 to 11 tests; all pass with lint and formatting checks.
-- Rebuilt the real feature dataset after these guards and verified its SHA-256 matches the original frozen feature file exactly. These guards do not change the original scientific result.
+- Initial real-data rerun failed because six modern records contain named collection sites, not numeric station IDs. The subsequent hash command read an old feature file; that was not valid rerun evidence. Corrected by distinguishing named site labels from numeric IDs and requiring successful command completion before comparing outputs.
 
 ### Next work
 
@@ -55,3 +55,5 @@ The initial deliverable is a working first draft, not the completion standard fo
 6. Derive presentation and script numbers from result artifacts and add a worked code walkthrough and team explanation guide.
 
 The 16-hour goal remains active. This pass is progress, not a completion claim.
+
+- Follow-up verification succeeded: named modern collection sites now use a distinct `site-label:` namespace; numeric IDs retain their established formatting. All 12 tests and lint pass. A fresh successful full-data preparation produced the exact frozen primary SHA-256 `537912b564f2323703ce6aef994ac55a46d524f1895e2639fda248e92322e4c8`. The six named 2025 records do not meet original training-history eligibility, so this normalization does not change the primary forecast cohort.

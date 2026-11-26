@@ -27,14 +27,23 @@ FEATURES = [
 ]
 
 
-def station_id(series: pd.Series) -> pd.Series:
-    """Normalize official numeric identifiers without accepting malformed station keys."""
+def station_id(series: pd.Series, *, allow_site_labels: bool = False) -> pd.Series:
+    """Keep numeric IDs canonical and named collection sites in a separate namespace.
+
+    Modern PWQMN exports include a few collection-site labels without station IDs.
+    These cannot be matched to numeric coordinate IDs by guessing or zero padding.
+    """
     normalized = series.astype("string").str.strip().str.lstrip("'")
-    valid = normalized.str.fullmatch(r"[0-9]{1,11}").fillna(False)
-    if not valid.all():
-        raise ValueError("Station IDs must contain one to eleven digits")
-    # Preserve the original string dtype so the frozen feature serialization is unchanged.
-    return series.str.strip().str.lstrip("'").str.zfill(11)
+    numeric = normalized.str.fullmatch(r"[0-9]{1,11}").fillna(False)
+    if allow_site_labels:
+        named = normalized.str.fullmatch(r"[A-Za-z][A-Za-z0-9 _-]*").fillna(False)
+    else:
+        named = pd.Series(False, index=series.index)
+    if not (numeric | named).all():
+        raise ValueError("Station IDs must contain one to eleven digits or an allowed site label")
+    result = series.str.strip().str.lstrip("'").str.zfill(11)
+    result.loc[named] = "site-label:" + normalized.loc[named]
+    return result
 
 
 def read_records(root=Path("data/raw")):
@@ -84,7 +93,7 @@ def read_records(root=Path("data/raw")):
         x["quality_ok"] = allowed.all(axis=1)
         x["verified"] = normalized.eq("RRV").any(axis=1)
         x["qualifiers"] = normalized.apply(lambda r: "|".join(v for v in r if v), axis=1)
-        x["station"] = station_id(x.station)
+        x["station"] = station_id(x.station, allow_site_labels=not legacy)
         x["date"] = pd.to_datetime(x.date, errors="coerce")
         x["reported"] = pd.to_numeric(x.reported, errors="coerce")
         x["source"] = filename
