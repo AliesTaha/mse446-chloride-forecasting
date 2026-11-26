@@ -288,3 +288,9 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - Replaced three long one-line evaluation JSON dumps with aligned scenario tables showing visit/station counts and model MAE/RMSE. The half-limit scenario explicitly identifies substituted targets and points to the common-cohort results. Full-precision JSON, all scientific calculations and artifact manifests remain unchanged.
 - Added a concise terminal completion message after the full runner's final verification stage, preserving fail-fast behavior. It distinguishes technical completion from group-owned review and recording.
 - Exercised the formatter on all three actual saved scenario summaries and checked the displayed values against their receipt. Lint, formatting and Bash syntax checks pass. This is an output-only change; the previously verified archive remains pinned to de26f0f.
+
+### Pass 36: repository landing branch and stale handoff instructions
+
+- Verified that GitHub still opened the original `main` draft by default. Set `quality-audit` as the default branch and checked both GitHub metadata and the remote HEAD symbolic reference. The repository remains PRIVATE; no branch history was deleted or rewritten.
+- Found and corrected stale text in `deliverables/README.md`: the current deck has 14 main slides and three appendices, the group section is slide 14, and the report has nine pages. Added the PDF slide preview to that local index. Checked the actual slide-14 XML title against the current specification.
+- Searched current user-facing Markdown for the obsolete counts and group-slide instructions; no other current occurrences remained. Historical audit entries retain their dated descriptions. This documentation repair prevents the group from editing the conclusion slide by following outdated directions.

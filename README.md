@@ -2,7 +2,7 @@
 
 A reproducible MSE 446 Group 7 project using official Ontario PWQMN records from 2010–2025. The study forecasts the concentration at a planned visit to an established station from past measurements, location, and season.
 
-For the prepared slides, report and recording checklist, see [Start here](docs/start-here.md). The current reviewed development branch is `quality-audit`; `main` contains the earlier first draft.
+For the prepared slides, report and recording checklist, see [Start here](docs/start-here.md). The default GitHub branch and current reviewed development branch is `quality-audit`; `main` retains the earlier first draft. Ordinary clones now select `quality-audit` automatically.
 
 ## Main result
 
