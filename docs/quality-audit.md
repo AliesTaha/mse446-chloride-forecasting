@@ -251,3 +251,9 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - Full-data Linux workflow 45885342818 at 2db1ab5 completed successfully after adding the explicit holdout-date checks. All primary, exploratory, historical-selection and physical snapshot stages passed. This verifies the changed gate on fresh public downloads without changing scientific references.
 - Neither PowerPoint nor Keynote is installed at their standard application paths; native application validation remains unclaimed. Added a bookmarked 17-page PDF from the reviewed final-export slide renders for browser/PDF-viewer reading.
 - Re-rendered every PDF page with Poppler and reviewed both contact sheets plus the uncertainty page at full size. Saved the input image hashes, PPTX/specification hashes and pixel-difference measurements. Clearly documented raster resolution and the absence of editable text/charts/notes. Slide 14 still requires group-authored content.
+
+### Pass 30: independent reconstruction of the complete primary history
+
+- Extended the independent CSV audit beyond modern held-out targets and twelve selected histories. A separate raw reconstruction across all four measurement files obtains the same 50,425 cleaned visits from 50,909 chloride records, with 338 exclusions, and checks all 48,168 primary feature rows.
+- All targets, three lags, mean, sample standard deviation, elapsed days and most recent historical dates agree. Coordinates/calendar values and sensitivity scenarios remain outside this independent reconstruction; laboratory truth and release timing remain unverified.
+- Added analytical legacy quality/duplicate fixtures and corrupt-target/lag/variability/date cases. All 77 tests pass. Executed the full audit at clean revision db9b9a0 and saved its source/code/feature hashes. Integrated it into exploratory reproduction and the Linux artifact upload; fresh Linux confirmation is pending.

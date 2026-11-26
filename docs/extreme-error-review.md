@@ -28,3 +28,13 @@ uv run python scripts/audit_prediction_sources.py
 ```
 
 The command is also included at the end of `bash scripts/reproduce_exploratory.sh`. Detailed evidence is written to `results/exploratory/prediction-source-audit.json`. It binds the raw source files, feature matrix, saved predictions and executed audit code by SHA-256. It makes no network requests and does not refit any estimator.
+
+## Full primary-history reconciliation
+
+A complementary audit in `scripts/audit_all_history.py` extends independent reconstruction to both legacy files and both modern files. It reads the raw CSVs with the standard-library parser, applies the documented primary quality and duplicate rules, and independently obtains **50,425 visits from 50,909 chloride records, excluding 338 records**. All visit keys and targets match the production adapter/cleaner output.
+
+It then checks all **48,168 primary feature rows**, spanning training, validation and testing, against histories reconstructed using calendar dates and binary search. The target, three lags, mean, sample standard deviation, elapsed days and latest history date all match. The feature matrix must also match the original frozen checksum. This expands the earlier twelve-case feature check without removing or modifying any observations.
+
+Run `uv run python scripts/audit_all_history.py` after primary data preparation, or use the exploratory reproduction command, which now includes both audits. `docs/receipts/all-history-audit.json` records the completed clean-revision run; new executions write `results/exploratory/all-history-audit.json`.
+
+The independent reconstruction does not reuse the production parser or cleaner; those functions are invoked separately to obtain the comparison cohort. Agreement between two implementations is evidence about transformation consistency, not a guarantee that the written rules are scientifically optimal. This audit does not independently reconstruct coordinates, calendar encodings, delayed availability or censoring sensitivities, and it cannot establish source measurement accuracy or historical release timing.
