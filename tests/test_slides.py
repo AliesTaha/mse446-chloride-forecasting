@@ -16,9 +16,9 @@ SPECIFICATION = ROOT / "docs/receipts/slides-content.json"
 
 def test_committed_deck_matches_complete_content_specification():
     receipt = module.verify(DECK, SPECIFICATION)
-    assert receipt["slides"] == 17
+    assert receipt["slides"] == 18
     assert receipt["main_narration_notes"] == 14
-    assert receipt["native_chart_data_sets"] == 7
+    assert receipt["native_chart_data_sets"] == 8
 
 
 @pytest.mark.parametrize(
@@ -55,6 +55,6 @@ def test_deck_verifier_rejects_extra_slide(tmp_path):
     with zipfile.ZipFile(DECK) as source, zipfile.ZipFile(output, "w") as target:
         for name in source.namelist():
             target.writestr(name, source.read(name))
-        target.writestr("ppt/slides/slide18.xml", source.read("ppt/slides/slide1.xml"))
+        target.writestr("ppt/slides/slide19.xml", source.read("ppt/slides/slide1.xml"))
     with pytest.raises(ValueError, match="slide count differs"):
         module.verify(output, SPECIFICATION)

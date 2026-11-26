@@ -17,6 +17,7 @@ def prepare():
     audit = json.loads((OUT / "data-audit.json").read_text())["primary"]
     earlier = json.loads((RECEIPTS / "earlier-year-summary.json").read_text())
     physical = json.loads((RECEIPTS / "physical-source-summary.json").read_text())
+    weather = json.loads((RECEIPTS / "weather-summary.json").read_text())
     seasonal = pd.read_csv(OUT / "seasonal-errors.csv").set_index(["season", "model"])
     primary = result["primary"]
     m = primary["metrics"]
@@ -317,6 +318,38 @@ def prepare():
         ),
         appendix=True,
     )
+    weather_scores = weather["pooled"]["metrics"]
+    complete_pct = 100 * weather["weather_complete_rows"] / weather["available_primary_rows"]
+    add(
+        "Appendix · Weather pilot",
+        "Same model and rows; add 7-day precipitation and temperature\n"
+        f"{weather['pooled']['visits']} visits at {weather['pooled']['stations']} sites; "
+        f"only {complete_pct:.1f}% of matched rows had complete weather\n"
+        "Mixed annual changes; no consistent improvement on this subset",
+        "docs/receipts/weather-summary.json; docs/weather-extension-protocol.md; "
+        "src/chloride/weather_data.py add_weather_windows and src/chloride/weather_experiment.py run_fold. "
+        "Purpose: test whether two atmospheric proxies improve the same fixed boosting model on "
+        "identical complete-case cohorts. Code: use complete dates d-8 through d-2, fit only earlier "
+        "years, and keep the two variants on the same rows. Illustration: pooled MAE on 179 visits "
+        "at four sites. Insight: adding weather helps in three years and worsens two; the pooled "
+        "difference is +0.166 mg/L, and the seasonal median remains better. Limits: post-inspection "
+        "pilot, later-selected settings, sparse completeness and proximity-based matching; this "
+        "does not establish that hydrology is irrelevant. No streamflow or transport-physics model.",
+        chart(
+            ["Season median", "Boosting: history", "Boosting: + weather"],
+            [
+                (
+                    "Pooled MAE",
+                    [
+                        weather_scores[name]["mae"]
+                        for name in ["seasonal_median", "boosting_history", "boosting_weather"]
+                    ],
+                    "#256460",
+                )
+            ],
+        ),
+        appendix=True,
+    )
     narration_path = ROOT / "docs/video-script.md"
     narration_parts = re.split(r"^## Slide ", narration_path.read_text(), flags=re.MULTILINE)[1:]
     if len(narration_parts) != 14:
@@ -346,7 +379,7 @@ def prepare():
     (OUT / "slides-content.json").write_text(
         json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
     )
-    print(f"Prepared {len(slides)} slides: 14 main + 3 optional appendices")
+    print(f"Prepared {len(slides)} slides: 14 main + 4 optional appendices")
 
 
 if __name__ == "__main__":

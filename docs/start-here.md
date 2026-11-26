@@ -4,7 +4,7 @@ This repository contains an AI-assisted project draft. The original hypothesis i
 
 ## Review the prepared materials
 
-1. Open `deliverables/chloride-slides-draft.pptx`. Slides 1–14 are the main story; 15–17 are optional appendices. Slide 14 needs your own AI reflection and actual contribution summary. For quick reading without PowerPoint, `deliverables/chloride-slides-visual-preview.pdf` contains the same reviewed slide images; it has no speaker notes or editable charts.
+1. Open `deliverables/chloride-slides-draft.pptx`. Slides 1–14 are the main story; 15–18 are optional appendices. Slide 14 needs your own AI reflection and actual contribution summary. For quick reading without PowerPoint, `deliverables/chloride-slides-visual-preview.pdf` contains the same reviewed slide images; it has no speaker notes or editable charts.
 2. Read `deliverables/technical-report-draft.pdf` for methods, uncertainty, sensitivities and exploratory analyses. The report is supplementary; it does not replace the required video.
 3. Read `docs/video-script.md` alongside the slides. Its timestamps are a plan, not a measured recording. Rehearse the complete presentation, including the group-authored final minute.
 4. Use `docs/code-walkthrough.md` to follow the numerical lag example and practice the technical questions. Then inspect `docs/worked-visit.md` for a real visit traced to source records and prediction errors. Be ready to explain the actual code shown on slide 12.

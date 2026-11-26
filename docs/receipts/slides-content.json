@@ -318,6 +318,32 @@
       },
       "code": null,
       "appendix": true
+    },
+    {
+      "title": "Appendix · Weather pilot",
+      "body": "Same model and rows; add 7-day precipitation and temperature\n179 visits at 4 sites; only 19.4% of matched rows had complete weather\nMixed annual changes; no consistent improvement on this subset",
+      "source": "docs/receipts/weather-summary.json; docs/weather-extension-protocol.md; src/chloride/weather_data.py add_weather_windows and src/chloride/weather_experiment.py run_fold. Purpose: test whether two atmospheric proxies improve the same fixed boosting model on identical complete-case cohorts. Code: use complete dates d-8 through d-2, fit only earlier years, and keep the two variants on the same rows. Illustration: pooled MAE on 179 visits at four sites. Insight: adding weather helps in three years and worsens two; the pooled difference is +0.166 mg/L, and the seasonal median remains better. Limits: post-inspection pilot, later-selected settings, sparse completeness and proximity-based matching; this does not establish that hydrology is irrelevant. No streamflow or transport-physics model.",
+      "chart": {
+        "categories": [
+          "Season median",
+          "Boosting: history",
+          "Boosting: + weather"
+        ],
+        "series": [
+          {
+            "name": "Pooled MAE",
+            "values": [
+              136.845531,
+              198.07586,
+              198.24183
+            ],
+            "fill": "#256460"
+          }
+        ],
+        "unit": "MAE (mg/L)"
+      },
+      "code": null,
+      "appendix": true
     }
   ],
   "sources": [

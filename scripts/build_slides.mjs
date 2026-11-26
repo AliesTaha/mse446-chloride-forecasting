@@ -61,7 +61,7 @@ const result = await finalizePresentation({
     '--expected-slide-size-emu', '12192000,6858000',
     '--validate-bullet-geometry', '--validate-heading-fit',
   ],
-  explicitTotalSlideCount: 17,
+  explicitTotalSlideCount: input.slides.length,
   // The new charts contain literal data, so embed editable workbook snapshots.
   // There are no source workbook formulas to preserve.
   materializeLiteralChartWorkbooks: true,
