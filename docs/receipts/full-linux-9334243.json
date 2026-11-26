@@ -1,0 +1,38 @@
+{
+  "run_url": "https://github.com/AliesTaha/mse446-chloride-forecasting/actions/runs/45901624132",
+  "revision": "9334243a13193354f47c85f0d884a586951d19a5",
+  "status": {
+    "state": "succeeded",
+    "started_utc": "2026-11-26T21:57:46Z",
+    "updated_utc": "2026-11-26T21:59:56Z",
+    "completed_stages": "8",
+    "last_stage": "uv run python scripts/verify_report.py",
+    "exit_code": "0"
+  },
+  "tests_passed": 170,
+  "verified_sources": 7,
+  "verification_receipts": {
+    "verification.json": {
+      "status": "passed",
+      "sha256": "50728f2aae6f2f08a53f51bfa10372284abcbcf43dc5373bdda54457f09d4cd9"
+    },
+    "station-models/verification.json": {
+      "status": "passed",
+      "sha256": "8f505b1718587af295a0adaad6a36d5d529ca1a5c8517b6079cd5a8cca60b297"
+    },
+    "historical-selection/verification.json": {
+      "status": "passed",
+      "sha256": "3cb7253235c2a075c29e3a76da2d1336cd41936d5ad3403ef4287d5ee32a5ae6"
+    },
+    "weather/verification.json": {
+      "status": "passed",
+      "sha256": "5ae8fc720c6e7cae6e2cfbc09ad5425e97cbf47964e2f95cff0d46bb4bcf19ad"
+    },
+    "exploratory/verification.json": {
+      "status": "passed",
+      "sha256": "27dcc13287ae14a8f5ac248a43bc926e30f4ca60b5c091a0e4f3921e97a835fb"
+    }
+  },
+  "log_sha256": "b54dd6ad3f14d0af0fb3f89eeab6fc22fb686aa7876ddcee6fde5feb9c292393",
+  "scope": "Fresh public-download GitHub-hosted Linux replay of all eight stages, including 11 committed report input checks. No data cache configured. Uploaded lifecycle status independently inspected. Does not establish scientific assumptions, group contributions, AI reflection, video, dataset approval or submission completion."
+}

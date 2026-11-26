@@ -54,10 +54,10 @@ This snapshot concerns prepared technical work, not completion of the group-owne
 
 | Check | Inspectable evidence | Scope and limit |
 | --- | --- | --- |
-| Full fresh-download Linux replay | `docs/receipts/primary-baseline-linux.json`, linked run at revision `5b4f853` | All technical stages passed, including baseline/gap audits and the report with 17 numeric inputs; later presentation-verifier changes are separately tested |
-| Full extracted review ZIP replay | `docs/receipts/full-handoff-0fca910.json` | Revision `0fca910`, fresh Python environment, no `.git`, checksum-verified cached raw data, 154 tests and all eight stages passed |
+| Full fresh-download Linux replay | `docs/receipts/full-linux-9334243.json`, linked run at revision `9334243` | All eight stages and 170 tests passed with fresh source downloads, current slide checks and 11 committed report input checks |
+| Full extracted review ZIP replay | `docs/receipts/full-handoff-5f85014.json` | Revision `5f85014`, fresh Python environment, no `.git`, checksum-verified cached raw data, 170 tests and all eight stages passed |
 | Current code excerpt and slide integrity | `tests/test_slides.py`, `scripts/verify_slides.py` | Current deck agrees with its specification and the named implementation function; mutations to playback order, text, charts and source code are rejected; this does not measure delivery quality |
-| Current report export | `docs/receipts/report-build.json`, `docs/receipts/report-gap-review.json` | PDF and builder hashes agree; revised Appendix F visually reviewed; first ten pages unchanged in the recorded render comparison |
+| Current report export | `docs/receipts/report-build.json`, `docs/receipts/report-gap-review.json` | PDF, builder and 11 committed input hashes agree; revised Appendix F visually reviewed; first ten pages unchanged in the recorded render comparison |
 | Independent baseline arithmetic | `docs/receipts/primary-baseline-audit.json` | All 10,630 primary median forecasts exactly reconstructed; 45 station-median fallbacks identified; verified features are used, so raw-source reconstruction remains a distinct check |
 | Row-level gap-diagnostic replay | `docs/receipts/station-gap-linux.json` | All 13,658 row assignments and fitting bounds match across macOS/Linux; supports computational reproducibility, not a causal sampling-gap effect |
 
