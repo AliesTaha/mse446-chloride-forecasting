@@ -111,6 +111,11 @@ def select():
     }
     (OUT / "frozen-config.json").write_text(json.dumps(frozen, indent=2))
     pred.to_csv(OUT / "validation-predictions.csv", index=False)
+    validation_importance(train, val, configs)
+    print("Validation complete. Freeze and commit configuration before running evaluate.")
+
+
+def validation_importance(train, val, configs):
     # Interpretation is computed on validation data, never used to select test-driven features.
     model = make_model("boosting", configs["boosting"])
     with threadpool_limits(limits=2):
@@ -133,7 +138,6 @@ def select():
     ).sort_values("mae_increase", ascending=False).to_csv(
         OUT / "validation-importance.csv", index=False
     )
-    print("Validation complete. Freeze and commit configuration before running evaluate.")
 
 
 def cluster_interval(pred, comparator, n_boot=2000):
@@ -201,6 +205,12 @@ def evaluate():
         != frozen["primary_feature_sha256"]
     ):
         raise ValueError("Data changed after selection; investigate before evaluation")
+    primary_features = pd.read_parquet(OUT / "features_primary.parquet")
+    validation_importance(
+        primary_features[primary_features.year.le(2020)],
+        primary_features[primary_features.year.between(2021, 2022)],
+        frozen["configs"],
+    )
     results, forecasts = {}, {}
     for scenario in ["primary", "lag30", "censor_half"]:
         d = pd.read_parquet(OUT / f"features_{scenario}.parquet")

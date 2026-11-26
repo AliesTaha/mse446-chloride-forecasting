@@ -172,6 +172,8 @@ def build():
         Spacer(1, 18),
     ]
     for i, (heading, paras) in enumerate(sections):
+        if i in (3, 4, 6):
+            story.append(PageBreak())
         story.append(Paragraph(heading, styles["Heading1"]))
         for para in paras:
             story.extend([Paragraph(escape(para), styles["BodyText"]), Spacer(1, 8)])
@@ -196,15 +198,15 @@ def build():
                 [
                     table,
                     Spacer(1, 12),
-                    Image(str(out / "mae.png"), width=6.4 * inch, height=3.2 * inch),
+                    Image(str(out / "mae.png"), width=5.4 * inch, height=2.7 * inch),
                     PageBreak(),
                 ]
             )
         if i == 3:
             story.extend(
                 [
-                    Image(str(out / "seasonal.png"), width=6.4 * inch, height=3.2 * inch),
-                    Image(str(out / "importance.png"), width=6.4 * inch, height=3.2 * inch),
+                    Image(str(out / "seasonal.png"), width=5.4 * inch, height=2.7 * inch),
+                    Image(str(out / "importance.png"), width=5.4 * inch, height=2.7 * inch),
                 ]
             )
 
