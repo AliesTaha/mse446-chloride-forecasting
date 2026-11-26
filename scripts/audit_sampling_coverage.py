@@ -7,6 +7,7 @@ import pandas as pd
 
 from chloride.download import sha256_file
 from chloride.provenance import code_provenance
+from chloride.verify import compare_values
 
 
 def summarize(frame):
@@ -48,6 +49,12 @@ def main():
         },
         "limits": "Counts describe retained feature-eligible observations, not all scheduled sampling or continuous water conditions. Each backtest uses its own fitting-period eligibility; primary eligibility uses 2010-2020. Coverage cannot establish why sampling changed or causally explain model errors.",
     }
+    reference = json.loads(Path("docs/receipts/sampling-coverage.json").read_text())
+    reference.pop("provenance", None)
+    scientific = {key: value for key, value in receipt.items() if key != "provenance"}
+    differences = compare_values(scientific, reference, "sampling_coverage")
+    if differences:
+        raise ValueError("Sampling coverage differs from reference: " + "; ".join(differences))
     output = Path("results/exploratory/sampling-coverage.json")
     output.write_text(json.dumps(receipt, indent=2) + "\n")
     print(json.dumps(receipt, indent=2))

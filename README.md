@@ -22,6 +22,10 @@ The repository is private; cloning requires access. A prepared review ZIP can in
 
 If Ontario revises a source file, checksum verification stops the run. Obtain the original snapshot or explicitly version a new study; do not silently bypass the check and call it an exact reproduction. No bulk PWQMN modeling data are committed. Four compact, compressed public API responses are included for the separate physical-source feasibility audit. No credentials are needed for public Ontario downloads.
 
+### Complete technical replay
+
+Run `bash scripts/reproduce_all.sh` to execute the primary study, all exploratory analyses and source/coverage audits, earlier-only model selection, physical snapshot replay and packaged slide-content verification. It stops on the first failed stage. This is also the full-data CI entry point. It does not rebuild the PowerPoint or verify the group-owned video, contributions or disclosure. Individual stage commands remain available below.
+
 ### Commands by stage
 
 ```bash
