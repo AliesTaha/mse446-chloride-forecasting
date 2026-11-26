@@ -174,3 +174,10 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - Added a single command that verifies primary inputs, refits the five earlier-year folds and regenerates diagnostics. A separate verifier checks output hashes, recomputes all fold and pooled metrics from the saved forecasts, reconstructs the classifier precision–recall curve and compares the two scientific summaries with the committed references.
 - Local replay passed for all 13,814 forecasts. Added failure cases for altered predictions, wrong fitting years, missing folds, invalid probabilities, modified file bytes and a corrupted curve even after its checksum is refreshed.
 - Extended the fresh Linux full-data workflow to rerun these experiments. Its new cross-platform result is pending; local success alone does not prove it. The physical-source coverage audit is not rerun by this command.
+
+### Pass 18: full exploratory Linux replay verified
+
+- GitHub Actions run 45880381400 at 5f90135 passed fresh official downloads, the primary pipeline, all 47 tests and the exploratory replay. A clean local run of the same revision also passed with cached inputs.
+- Downloaded the Linux artifacts and independently reran the exploratory verifier. All five folds, 13,814 forecasts, fold/pooled regression and event metrics, precision-recall curve and diagnostic summary match the fixed scientific references.
+- Cross-platform CSV bytes differ. Column-by-column comparison finds only Ridge roundoff (maximum 1.59e-11 mg/L) and 14 classifier probabilities (maximum 6.94e-18), with corresponding curve thresholds. All columns agree within the pre-existing relative/absolute tolerances; event decisions and reported conclusions are unchanged. No tolerance was relaxed.
+- The durable receipt records both acquisition paths, clean source provenance, hashes and numeric discrepancies. This run does not reproduce the physical-source feasibility audit or visually inspect the Linux PDF.

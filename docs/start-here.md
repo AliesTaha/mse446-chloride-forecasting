@@ -18,7 +18,7 @@ The strict verifier checks 15 artifact hashes, recomputes the five evaluation su
 
 Results contain three prediction CSVs, six saved ML estimators, feature tables, audits and figures. The named historical baselines are implemented in code rather than stored as estimator files. Joblib files are trusted local build outputs; the verifier hashes them without unpickling them.
 
-The exploratory backtests and diagnostics are separate commands in the README. The report includes their committed aggregate receipts; the default primary reproduction does not refit those extensions. The presentation builder is optional and requires the bundled Codex runtime; the committed PowerPoint can be edited directly without it.
+After primary reproduction, run `bash scripts/reproduce_exploratory.sh` to refit and verify the exploratory backtests and regenerate diagnostics. This command has passed on both macOS and a fresh Linux runner; the receipt records numerical roundoff rather than claiming byte-identical CSVs. The report includes their committed aggregate receipts; the default primary reproduction does not refit those extensions. The presentation builder is optional and requires the bundled Codex runtime; the committed PowerPoint can be edited directly without it.
 
 ## Understand the main choices
 

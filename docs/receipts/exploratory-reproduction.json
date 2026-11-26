@@ -1,0 +1,93 @@
+{
+  "status": "passed",
+  "commit": "5f901353b174a3062d265bb8d001c7e1cc12a2e0",
+  "linux_run": "https://github.com/AliesTaha/mse446-chloride-forecasting/actions/runs/45880381400",
+  "local_source_acquisition": "Previously verified cache; no fresh download claimed",
+  "linux_source_acquisition": "Fresh runner; verified official downloads",
+  "local_provenance": {
+    "git_commit": "5f901353b174a3062d265bb8d001c7e1cc12a2e0",
+    "revision_source": "git",
+    "git_worktree_status": [],
+    "config_sha256": "38ea1b1ff61bd32b596196e302c910fcc60b714b594b94b0a40aa4ed3b9aca1d",
+    "source_sha256": "b72bbcad1573d22dbdaf5c8f8f1dcbcbf37e31a9750e73562d0fd404441d84cf",
+    "artifact_sha256": {
+      "earlier-year-predictions.csv": "a5e577168eb6f2c3d06ce3d66b92e2708057f6b1b577f76c52be83eb03e88643",
+      "classifier-pr-curve.csv": "f9e67faadf8d601d31d67c87451d6887aed70ce252cd0db58cf872eae93c0102"
+    }
+  },
+  "linux_provenance": {
+    "git_commit": "5f901353b174a3062d265bb8d001c7e1cc12a2e0",
+    "revision_source": "git",
+    "git_worktree_status": [],
+    "config_sha256": "38ea1b1ff61bd32b596196e302c910fcc60b714b594b94b0a40aa4ed3b9aca1d",
+    "source_sha256": "b72bbcad1573d22dbdaf5c8f8f1dcbcbf37e31a9750e73562d0fd404441d84cf",
+    "artifact_sha256": {
+      "earlier-year-predictions.csv": "729bf00cea9adabdeae9aefe52ef1cbd0ffed5d4945ebecf70cab6f3deebee04",
+      "classifier-pr-curve.csv": "e18c3dd80e6cc73b9106c8140b9501744b650d74bf4627b968e2218a5d333f3d"
+    }
+  },
+  "linux_verification": {
+    "status": "passed",
+    "forecast_rows": 13814,
+    "folds": 5,
+    "relative_tolerance": 1e-10,
+    "absolute_tolerance": 1e-12,
+    "artifact_sha256": {
+      "earlier-year-predictions.csv": "729bf00cea9adabdeae9aefe52ef1cbd0ffed5d4945ebecf70cab6f3deebee04",
+      "classifier-pr-curve.csv": "e18c3dd80e6cc73b9106c8140b9501744b650d74bf4627b968e2218a5d333f3d"
+    },
+    "reference_sha256": {
+      "earlier-year-summary.json": "bd8441e574098b52592189fc214ed86ad0efad87746e1a00e30d7c46660b8552",
+      "diagnostics-summary.json": "cbd7e27d588cdc1bdafaf0d4de258d28f3d76a173241c762048ae057c92f85f9"
+    },
+    "scope": "Backtest hashes, all forecast metrics and PR curve recomputed from CSV; both scientific summaries compared with committed references. Diagnostics input integrity is established by the preceding primary verifier, not this function."
+  },
+  "local_verification": {
+    "status": "passed",
+    "forecast_rows": 13814,
+    "folds": 5,
+    "relative_tolerance": 1e-10,
+    "absolute_tolerance": 1e-12,
+    "artifact_sha256": {
+      "earlier-year-predictions.csv": "a5e577168eb6f2c3d06ce3d66b92e2708057f6b1b577f76c52be83eb03e88643",
+      "classifier-pr-curve.csv": "f9e67faadf8d601d31d67c87451d6887aed70ce252cd0db58cf872eae93c0102"
+    },
+    "reference_sha256": {
+      "earlier-year-summary.json": "bd8441e574098b52592189fc214ed86ad0efad87746e1a00e30d7c46660b8552",
+      "diagnostics-summary.json": "cbd7e27d588cdc1bdafaf0d4de258d28f3d76a173241c762048ae057c92f85f9"
+    },
+    "scope": "Backtest hashes, all forecast metrics and PR curve recomputed from CSV; both scientific summaries compared with committed references. Diagnostics input integrity is established by the preceding primary verifier, not this function."
+  },
+  "cross_platform_csv_byte_match": {
+    "earlier-year-predictions.csv": false,
+    "classifier-pr-curve.csv": false
+  },
+  "tests_passed": 47,
+  "limitations": "No physical-source audit rerun, no new confirmatory inference, and no additional visual review of the Linux-generated PDF.",
+  "cross_platform_value_comparison": {
+    "earlier-year-predictions.csv": {
+      "rows": 13814,
+      "numeric_differences": {
+        "ridge": {
+          "changed_values": 13161,
+          "max_absolute_difference": 1.5916157281026244e-11
+        },
+        "exceedance_probability": {
+          "changed_values": 14,
+          "max_absolute_difference": 6.938893903907228e-18
+        }
+      },
+      "all_columns_match_within_tolerance": true
+    },
+    "classifier-pr-curve.csv": {
+      "rows": 12687,
+      "numeric_differences": {
+        "threshold": {
+          "changed_values": 13,
+          "max_absolute_difference": 6.938893903907228e-18
+        }
+      },
+      "all_columns_match_within_tolerance": true
+    }
+  }
+}
