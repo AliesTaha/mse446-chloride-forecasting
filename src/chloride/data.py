@@ -41,7 +41,9 @@ def station_id(series: pd.Series, *, allow_site_labels: bool = False) -> pd.Seri
         named = pd.Series(False, index=series.index)
     if not (numeric | named).all():
         raise ValueError("Station IDs must contain one to eleven digits or an allowed site label")
-    result = series.str.strip().str.lstrip("'").str.zfill(11)
+    # Apply padding to the normalized strings, not the original numeric input.
+    # Keep string output compatible with the frozen CSV ingestion schema.
+    result = normalized.astype(str).str.zfill(11)
     result.loc[named] = "site-label:" + normalized.loc[named]
     return result
 

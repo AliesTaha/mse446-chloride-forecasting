@@ -6,7 +6,7 @@ The initial deliverable is a working first draft, not the completion standard fo
 
 | Area | Required evidence | Current audit status |
 |---|---|---|
-| Proposal and rubric alignment | Map each promised analysis and deliverable to implemented behavior and actual artifact | Pending full reconciliation |
+| Proposal and rubric alignment | Map each promised analysis and deliverable to implemented behavior and actual artifact | Official final requirements mapped in requirements-checklist.md; group-owned completion remains explicit |
 | Data provenance | Immutable official sources, licence, metadata interpretation, download receipts | Pinned manifest and checksum-enforced retrieval; fresh public-network clean-clone reproduction passed |
 | Quality rules | Official-code interpretation, record-level reason ledger, excluded/retained counts by year and station | Record decisions and station/year exclusion ledgers generated for every scenario |
 | Schema robustness | Small fixture files for both formats, invalid/unknown fields fail clearly | Legacy and modern fixtures cover schema, units, unknown codes, censoring and duplicate ranking |
@@ -18,7 +18,7 @@ The initial deliverable is a working first draft, not the completion standard fo
 | Further analysis | Training-only temporal backtests, feature ablation, error distribution and station heterogeneity | Five earlier-year folds, loss and feature ablations, classifier comparisons and station/error diagnostics implemented |
 | Software quality | Clear API, explicit configuration, typed public interfaces, useful errors, modular tests | Input contracts and resolved estimator manifest added; broader interface review pending |
 | Reproduction | Source hashes, clean environment, one command, automated numeric comparison | Fresh clone at 1882c5c downloaded all seven sources and passed full primary reproduction, numerical verification and 35 tests |
-| CI | Unit tests plus miniature offline end-to-end pipeline/report generation | 35 passing tests including offline dual-schema pipeline and report rendering with changed metric fixtures |
+| CI | Unit tests plus miniature offline end-to-end pipeline/report generation | 38 passing tests including offline pipeline, report rendering and prediction/artifact consistency; CI also checks the committed PPTX |
 | Reporting | All figures/tables generated from one result source; no stale hardcoded findings | Report and slide charts derive from saved outputs; script refreshed; source hashes and PPTX content checks recorded |
 | Slides | Editable charts, readable rendering, source notes, sufficient method/code detail | 17-slide local PPTX: 13 main plus 4 optional appendices; six editable charts, actual code excerpt and narration notes; rendered and validated |
 | Teaching handoff | Team can explain data flow, assumptions, metrics, negative result and limitations | Worked walkthrough, oral-defense questions and updated timed narration committed; group rehearsal still required |
@@ -123,3 +123,11 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - Slide numbers and six charts derive from saved evidence, with input hashes. Charts use six-decimal presentation values and one-decimal display labels. Embedded editable workbook snapshots preserve these literal values; no source workbook formulas are claimed.
 - Inspected all 17 slides. Final exported PPTX reimported and rendered identically pixel-for-pixel to the reviewed authoring renders. Package, geometry, font and native-chart/workbook checks pass; all 17 titles/source notes, 13 narration notes and six native chart data sets match the content specification. Native PowerPoint opening was not tested.
 - Committed the small reviewed PPTX in deliverables so it is available from a clone. Added exact fallback status, editing/build instructions, and artifact checks. Group rehearsal, final handoff packaging and the broader audit remain in scope.
+
+### Pass 10: artifact-bound verification and teammate handoff
+
+- Found that the earlier verifier compared summaries only; an accidentally modified prediction CSV could coexist with a passing summary. Evaluation now records hashes for all 15 feature/prediction/model/config/chart-input artifacts, hashes of source modules, and Git worktree status. The summary is written last.
+- Strict verification checks all files and recomputes the three scenario summaries and two common-cohort views from serialized predictions before comparison to the frozen reference. An explicit summary-only mode reports its narrower scope. Regression tests cover absent manifests, altered bytes and changed predictions even when their checksum is refreshed.
+- Full clean-checkout replay at a5a9924 passed all 38 tests and all frozen scientific comparisons, with an empty worktree status. This run reused the previously verified source cache; it is not mislabeled as another fresh-network download.
+- Corrected integer station-ID normalization after reproducing an AttributeError. Full data preparation after the correction preserves the frozen feature checksum and all 15 artifacts remain byte-identical to the clean run.
+- Corrected clone instructions to select quality-audit instead of silently checking out the older main branch. Added teammate-oriented start-here instructions and committed the reviewed supplementary report alongside the editable deck. No group reflection, contribution or video claims have been filled in.

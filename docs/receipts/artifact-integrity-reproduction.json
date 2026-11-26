@@ -1,0 +1,64 @@
+{
+  "verified_utc": "2026-11-26T18:42:34.055372+00:00",
+  "commit": "a5a9924763b064312a2aa8dc8d0f803f60672738",
+  "git_worktree_status": [],
+  "command": "bash scripts/reproduce.sh",
+  "exit_code": 0,
+  "source_acquisition": "Verified cache from the previously documented fresh public download; this replay did not download sources again.",
+  "verification": {
+    "status": "passed",
+    "reference": "docs/receipts/evaluation.json",
+    "scenarios": [
+      "primary",
+      "lag30",
+      "censor_half",
+      "lag30_common",
+      "censor_half_common"
+    ],
+    "relative_tolerance": 1e-10,
+    "absolute_tolerance": 1e-12,
+    "scope": "All scientific fields in the committed evaluation receipt; provenance excluded",
+    "artifact_verification": {
+      "hashed_files": 15,
+      "recomputed_scenarios": [
+        "primary",
+        "lag30",
+        "censor_half",
+        "lag30_common",
+        "censor_half_common"
+      ]
+    },
+    "summary_only": false
+  },
+  "test_count": 38,
+  "run_artifact_sha256": {
+    "frozen-config.json": "38ea1b1ff61bd32b596196e302c910fcc60b714b594b94b0a40aa4ed3b9aca1d",
+    "seasonal-errors.csv": "ac14529ba96a829d027cf8df8c060bce1206574da20c096890b8abfd82b74a42",
+    "validation-importance.csv": "4177c9ccc8ee25c8336bfeb5c4ebe4d896a1da2bc48650d4e1b3dfaa88800aa2",
+    "features_primary.parquet": "537912b564f2323703ce6aef994ac55a46d524f1895e2639fda248e92322e4c8",
+    "predictions_primary.csv": "117086fb3533991ecc4dcb2fcced7c553c5cca861cdca8a25a492a16fdcebb00",
+    "primary_ridge.joblib": "32d1364e8e8ec4015fdebc46618485029f1cc1c4430e864d1ab7ab007473e13c",
+    "primary_boosting.joblib": "9826deb3115a460bc98b49eec1e90756bf8836b981da080d2866d33593b5439d",
+    "features_lag30.parquet": "f26a7136290c07ee51d183eaddff378a56ce336055c8b83289632e545c18eabe",
+    "predictions_lag30.csv": "48a090392cb5e8a43718db681230e467d61cbce143d4e6294fa66ce9806b080b",
+    "lag30_ridge.joblib": "3567c3f55719934748bb9cc0f9b03c1c2b5dbed5d7c5cb5d463e26c5aec6d789",
+    "lag30_boosting.joblib": "f681172cff4a594fd22d5abf1b6c6e23b48342fd702159d62002f22ab37d7323",
+    "features_censor_half.parquet": "ca66e2cf1eb2b3a2f8fb972f2f7c9e7d7dc11b60f4f8f54e241e1678f14b6e4d",
+    "predictions_censor_half.csv": "ddee7ed75853161a260a099a51090d771575e0e8bdd5064101a340f4b370d38c",
+    "censor_half_ridge.joblib": "63c35ebe2e537d16d223ffcc1b7606e682b1d1cf2ff8846ccb83cd379c5fce43",
+    "censor_half_boosting.joblib": "df7abd31510cf8c86d8e2d10bc7fb35b544ab0df04705fa2049ad97cce7f58f8"
+  },
+  "source_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backtest.py": "6943d32e2340c09b59fc7f67687fd9668aaf385bc9cb7ff7045967acfbc64e89",
+    "data.py": "2b258e7f83ae016fcfbb8653ca1df94026ade0758f0f2a964413edaa1ae87a3e",
+    "diagnostics.py": "9e944a6ec1227ce7bb1110ee6e8daab7ab1f201303d62e6e1fe7cd759ef20592",
+    "download.py": "9634b19478823d27e5aae6611460d70325d2c28d48794c6d574ac07c7912a37a",
+    "experiment.py": "f31a00b4a2588644847c07bad95d62b2cc0ffa2b3fb5325c5d5c839fb9addf4b",
+    "report.py": "dba7db864a7319532cdefed05db859146182f07f2ae7f0cd113293cd94a58857",
+    "verify.py": "981f27b1d52bdbf80087b5039a4c65c3f8c9a1dfedd339677c92403129bfb620"
+  },
+  "log_path": "/tmp/mse446-artifact-audit.log",
+  "log_sha256": "b8cfec3e7148037e11f53ae720ac604342cecd7de472865fd1dfaef31a4efe20",
+  "later_identifier_fix": "Integer station identifiers now normalize before padding; separately reran full data preparation and confirmed the frozen primary feature hash and all 15 run artifacts remain identical. Model fitting above used the recorded clean commit."
+}

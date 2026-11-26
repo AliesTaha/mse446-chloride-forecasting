@@ -1,0 +1,36 @@
+# Start here: reviewing and recording the project
+
+This repository contains an AI-assisted project draft. The original hypothesis is not supported: the seasonal-median baseline has lower MAE than boosting. That negative finding is the main result, not a defect to hide by choosing a different test metric.
+
+## Review the prepared materials
+
+1. Open `deliverables/chloride-slides-draft.pptx`. Slides 1–13 are the main story; 14–17 are optional appendices. Slide 13 needs your own AI reflection and actual contribution summary.
+2. Read `deliverables/technical-report-draft.pdf` for methods, uncertainty, sensitivities and exploratory analyses. The report is supplementary; it does not replace the required video.
+3. Read `docs/video-script.md` alongside the slides. Its timestamps are a plan, not a measured recording. Rehearse the complete presentation, including the group-authored final minute.
+4. Use `docs/code-walkthrough.md` to follow the numerical lag example and practice the technical questions. Be ready to explain the actual code shown on slide 11.
+5. Use `docs/requirements-checklist.md` to distinguish prepared technical evidence from remaining group-owned work.
+
+## Run it yourself
+
+Clone the `quality-audit` branch as shown in the README, then run `bash scripts/reproduce.sh`. The raw source files are public; the GitHub repository itself is private. The first run downloads about 190 MB. Check the final command exits successfully, reports passing tests and writes `results/verification.json` with `summary_only: false`.
+
+The strict verifier checks 15 artifact hashes, recomputes the five evaluation summaries from saved predictions, and compares their scientific values with the original reference. It does not prove that all scientific assumptions are valid. It does not verify your video, personal contributions or reflection. Do not use `--summary-only` as evidence of full reproduction; that mode explicitly skips artifact and prediction consistency checks.
+
+Results contain three prediction CSVs, six saved ML estimators, feature tables, audits and figures. The named historical baselines are implemented in code rather than stored as estimator files. Joblib files are trusted local build outputs; the verifier hashes them without unpickling them.
+
+The exploratory backtests and diagnostics are separate commands in the README. The report includes their committed aggregate receipts; the default primary reproduction does not refit those extensions. The presentation builder is optional and requires the bundled Codex runtime; the committed PowerPoint can be edited directly without it.
+
+## Understand the main choices
+
+- A future concentration cannot be obtained by querying existing measurements. The forecast is conditional on the visit date and applies to established stations.
+- Training, validation and testing are separated by calendar year. Preprocessing is fitted on training data. The model stays fixed during testing, while earlier test measurements may become later history.
+- The seasonal baseline is station-specific; Ridge and boosting are pooled. The initial visits without three lags are excluded from the original baseline's fitting rows; an exploratory alternative checks that definition.
+- MAE, RMSE and event detection answer different questions. Boosting's lower RMSE and higher primary recall do not turn the failed MAE hypothesis into a success.
+- Bootstrap intervals resample paired station records. They do not address every spatial or model-selection uncertainty.
+- Missing release timestamps, weather, river connectivity and winter sampling limit interpretation. Neither geographic proximity nor a single concentration exceedance establishes an ecological conclusion.
+
+## Complete the group's portion truthfully
+
+Decide who explains which sections after everyone has reviewed the code and findings. Record actual contributions separately from speaking assignments. Complete the AI disclosure for all assistance used, including implementation, analysis, debugging, prose, slides and narration. Include concrete examples of what the group checked or changed, only after doing that work.
+
+Record all members visibly and audibly participating. Verify the actual duration and evaluator access. Submit the slides actually used, the reviewed commented code and reproduction instructions, and the contribution breakdown. No submission or teaching-staff message has been sent by this workflow. The older cloud presentation is stale; use the current local draft described in `docs/presentation.md`.

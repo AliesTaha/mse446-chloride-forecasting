@@ -1,0 +1,35 @@
+name: Full-data reproduction
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [quality-audit]
+    paths: [.github/workflows/reproduction.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.9.11"
+      # No data cache: this gate tests official retrieval on a fresh Linux runner.
+      - run: bash scripts/reproduce.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scientific-reproduction-${{ github.sha }}
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            results/evaluation.json
+            results/verification.json
+            results/source-manifest.json
+            results/data-audit.json
+            results/report-sources.json
+            results/technical-report.pdf

@@ -99,6 +99,7 @@ def test_station_identifiers_reject_missing_or_nonnumeric_values():
     from chloride.data import station_id
 
     assert station_id(pd.Series(["'03007700702", "1"])).tolist() == ["03007700702", "00000000001"]
+    assert station_id(pd.Series([123, 456])).tolist() == ["00000000123", "00000000456"]
     for bad in (None, "", "unknown", "123456789012", "12.0"):
         with pytest.raises(ValueError, match="Station IDs"):
             station_id(pd.Series([bad], dtype="string"))

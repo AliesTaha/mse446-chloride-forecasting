@@ -2,6 +2,8 @@
 
 A reproducible MSE 446 Group 7 project using official Ontario PWQMN records from 2010–2025. The study forecasts the concentration at a planned visit to an established station from past measurements, location, and season.
 
+For the prepared slides, report and recording checklist, see [Start here](docs/start-here.md). The current reviewed development branch is `quality-audit`; `main` contains the earlier first draft.
+
 ## Main result
 
 On 10,630 held-out visits at 416 stations (2023–2025), the station-season median achieved **22.50 mg/L MAE**, compared with **24.58 mg/L** for histogram gradient boosting. The proposed 5% improvement hypothesis was **not supported**. Boosting had lower RMSE and higher recall above 120 mg/L, with more false alarms. See the generated technical report for uncertainty, sensitivity analyses, and limitations.
@@ -11,7 +13,7 @@ On 10,630 held-out visits at 416 stations (2023–2025), the station-season medi
 Install [uv](https://docs.astral.sh/uv/) and run:
 
 ```bash
-git clone https://github.com/AliesTaha/mse446-chloride-forecasting.git
+git clone --branch quality-audit https://github.com/AliesTaha/mse446-chloride-forecasting.git
 cd mse446-chloride-forecasting
 bash scripts/reproduce.sh
 ```
@@ -31,9 +33,10 @@ uv run python -m chloride.experiment select
 # Reproduction uses the original selected configuration:
 cp docs/receipts/frozen-config.json results/frozen-config.json
 uv run python -m chloride.experiment evaluate
+uv run python -m chloride.verify
 uv run --all-groups python -m chloride.report
 uv run --all-groups pytest -q
-uv run ruff check src tests
+uv run ruff check src tests scripts
 ```
 
 ## Repository layout
@@ -81,3 +84,7 @@ These write to `results/exploratory/`, preserving the original evaluation. Earli
 The generated eight-page report includes the original frozen comparison plus three explicitly exploratory appendices: earlier-year model/loss/feature comparisons, same-cohort classification and station diagnostics, and physical-driver source feasibility. Primary tables and event counts are derived from current result files; extension numbers and figures use the committed aggregate receipts. `results/report-sources.json` records the SHA-256 of every numeric input to the report. Building the report does not rerun the extensions.
 
 The report smoke test renders a temporary PDF from fixtures and changes selected metrics to check that the narrative updates, rather than retaining hardcoded event counts. Install the report dependency group when running the full test suite (`uv sync --frozen --all-groups --python 3.12`).
+
+### What verification proves
+
+`python -m chloride.verify` now checks 15 run-artifact hashes, recomputes scientific summaries from the three saved prediction CSVs (including both common-cohort views), and compares all original scientific fields within declared tolerances. Evaluation records code hashes and Git worktree status as well as environment/model settings. Changed or missing artifacts fail verification. The optional `--summary-only` flag deliberately skips these integrity checks and must not be presented as full reproduction. Hashes protect against accidental stale or mixed outputs; they are not digital signatures or proof of scientific validity.
