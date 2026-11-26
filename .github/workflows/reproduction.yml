@@ -4,7 +4,12 @@ on:
   workflow_dispatch:
   push:
     branches: [quality-audit]
-    paths: [.github/workflows/reproduction.yml]
+    paths:
+      - .github/workflows/reproduction.yml
+      - src/chloride/data.py
+      - src/chloride/experiment.py
+      - src/chloride/verify.py
+      - uv.lock
 
 permissions:
   contents: read

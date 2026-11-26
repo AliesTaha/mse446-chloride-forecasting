@@ -131,3 +131,10 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - Full clean-checkout replay at a5a9924 passed all 38 tests and all frozen scientific comparisons, with an empty worktree status. This run reused the previously verified source cache; it is not mislabeled as another fresh-network download.
 - Corrected integer station-ID normalization after reproducing an AttributeError. Full data preparation after the correction preserves the frozen feature checksum and all 15 artifacts remain byte-identical to the clean run.
 - Corrected clone instructions to select quality-audit instead of silently checking out the older main branch. Added teammate-oriented start-here instructions and committed the reviewed supplementary report alongside the editable deck. No group reflection, contribution or video claims have been filled in.
+
+### Pass 11: Linux feature-portability diagnosis
+
+- Added a fresh Linux full-data gate. It downloaded and verified all seven inputs and produced identical data-audit counts, but the primary Parquet byte hash differed. The gate correctly stopped before model fitting.
+- Downloaded the failed runner's feature table rather than weakening the check. Shape, dtypes, schema metadata and all non-calendar columns are identical. Only month_sin and month_cos differ, with maximum absolute difference 5.55e-17: a platform libm rounding difference.
+- Replaced runtime trigonometry with the twelve original frozen values. Repairing those two columns in the Linux table reproduces the exact original Parquet bytes. The local full-data rebuild and strict artifact/prediction verification also pass unchanged.
+- Added a mathematical-equivalence and exact-value regression test. A new Linux end-to-end run is still required; do not treat this local repair proof as a completed cross-platform reproduction.

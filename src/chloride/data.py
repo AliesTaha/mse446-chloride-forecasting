@@ -26,6 +26,39 @@ FEATURES = [
     "month_cos",
 ]
 
+# Frozen values of sin/cos(2*pi*(month-1)/12) from the original feature snapshot.
+# Platform libm implementations differ by an ULP for a few months. A fixed
+# calendar lookup preserves the original experiment exactly on ARM and x86;
+# do not round the near-zero entries or recompute these during reproduction.
+MONTH_SIN = (
+    0.0,
+    0.49999999999999994,
+    0.8660254037844386,
+    1.0,
+    0.8660254037844387,
+    0.49999999999999994,
+    1.2246467991473532e-16,
+    -0.4999999999999998,
+    -0.8660254037844384,
+    -1.0,
+    -0.8660254037844386,
+    -0.5000000000000004,
+)
+MONTH_COS = (
+    1.0,
+    0.8660254037844387,
+    0.5000000000000001,
+    6.123233995736766e-17,
+    -0.49999999999999983,
+    -0.8660254037844387,
+    -1.0,
+    -0.8660254037844388,
+    -0.5000000000000004,
+    -1.8369701987210297e-16,
+    0.5000000000000001,
+    0.8660254037844384,
+)
+
 
 def station_id(series: pd.Series, *, allow_site_labels: bool = False) -> pd.Series:
     """Keep numeric IDs canonical and named collection sites in a separate namespace.
@@ -293,8 +326,8 @@ def build_features(visits, stations, availability_days=0):
         rows["history_date"] = pd.to_datetime(dates[idx[good]])
         rows["days_since"] = (rows.date - rows.history_date).dt.days
         month = rows.date.dt.month
-        rows["month_sin"] = np.sin(2 * np.pi * (month - 1) / 12)
-        rows["month_cos"] = np.cos(2 * np.pi * (month - 1) / 12)
+        rows["month_sin"] = month.map(dict(enumerate(MONTH_SIN, start=1)))
+        rows["month_cos"] = month.map(dict(enumerate(MONTH_COS, start=1)))
         rows["season"] = ((month % 12) // 3).map({0: "DJF", 1: "MAM", 2: "JJA", 3: "SON"})
         frames.append(rows)
     if not frames:

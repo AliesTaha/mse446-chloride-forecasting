@@ -114,3 +114,24 @@ def test_named_collection_sites_are_not_padded_or_matched_to_numeric_ids():
         "site-label:CR13",
         "site-label:Scotch River",
     ]
+
+
+def test_calendar_encoding_preserves_frozen_values_across_platforms():
+    from chloride.data import MONTH_COS, MONTH_SIN
+
+    phase = 2 * np.pi * np.arange(12) / 12
+    np.testing.assert_allclose(MONTH_SIN, np.sin(phase), atol=1e-15, rtol=0)
+    np.testing.assert_allclose(MONTH_COS, np.cos(phase), atol=1e-15, rtol=0)
+    # These two values differed by one ULP on the Linux reproduction runner.
+    assert MONTH_SIN[7] == -0.4999999999999998
+    assert MONTH_COS[4] == -0.49999999999999983
+    d = pd.DataFrame(
+        {
+            "station": ["00000000001"] * 4,
+            "date": pd.to_datetime(["2020-05-01", "2020-06-01", "2020-07-01", "2020-08-01"]),
+            "target": [1.0, 2.0, 3.0, 4.0],
+            "latitude": [43.0] * 4,
+            "longitude": [-80.0] * 4,
+        }
+    )
+    assert build_features(d, ["00000000001"]).iloc[0].month_sin == MONTH_SIN[7]
