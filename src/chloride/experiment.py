@@ -26,6 +26,8 @@ OUT = Path("results")
 
 
 def make_model(name, params):
+    if name not in {"ridge", "boosting"}:
+        raise ValueError(f"Unknown model: {name!r}. Expected ridge or boosting")
     if name == "ridge":
         return make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), Ridge(**params))
     return make_pipeline(

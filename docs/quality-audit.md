@@ -1,0 +1,57 @@
+# Extended quality audit
+
+The initial deliverable is a working first draft, not the completion standard for this review. Baseline revision: `aba307b`. The user requested at least 16 hours of substantive review and improvement starting November 26, 2026. Duration alone is not evidence of quality. This ledger records observable work and unresolved requirements; it must not be marked complete merely because checks pass.
+
+## Requirements and acceptance evidence
+
+| Area | Required evidence | Current audit status |
+|---|---|---|
+| Proposal and rubric alignment | Map each promised analysis and deliverable to implemented behavior and actual artifact | Pending full reconciliation |
+| Data provenance | Immutable official sources, licence, metadata interpretation, download receipts | Existing receipt; downloader still relies on mutable catalogue labels |
+| Quality rules | Official-code interpretation, record-level reason ledger, excluded/retained counts by year and station | Aggregate counts exist; record-level and station exclusion ledger missing |
+| Schema robustness | Small fixture files for both formats, invalid/unknown fields fail clearly | No parser fixture tests yet |
+| Forecast semantics | Strictly earlier data, availability lag, fitted-label cutoff, eligibility independent of test | Core tests exist; negative delay and duplicate input not guarded |
+| Baselines | Exact definitions and fair information access; clearly disclosed initial-lag exclusion | Implementation documented; audit alternatives without rewriting original result |
+| Statistical validity | Paired station uncertainty, spatial limitations, null/zero edge cases, comparator selection caveats | Existing bootstrap; degenerate metrics not guarded |
+| Experiment integrity | Preserve original frozen evaluation; mark new experiments exploratory after test exposure | Original receipts committed; expansion protocol needed |
+| Model understanding | Explain loss, features, pooled modeling, limitation of permutation importance | Written explanation exists; stronger worked examples needed |
+| Further analysis | Training-only temporal backtests, feature ablation, error distribution and station heterogeneity | Not implemented |
+| Software quality | Clear API, explicit configuration, typed public interfaces, useful errors, modular tests | Functions are compact but untyped; validation and config incomplete |
+| Reproduction | Source hashes, clean environment, one command, automated numeric comparison | Manual clean-clone receipt exists; automated verifier missing |
+| CI | Unit tests plus miniature offline end-to-end pipeline/report generation | Six unit tests only |
+| Reporting | All figures/tables generated from one result source; no stale hardcoded findings | Report/script/slides contain hardcoded values |
+| Slides | Editable charts, readable rendering, source notes, sufficient method/code detail | 13 slides rendered; code walkthrough and full script notes can improve |
+| Teaching handoff | Team can explain data flow, assumptions, metrics, negative result and limitations | Script exists; walkthrough and oral-defense questions missing |
+| Repository | Private, scoped files, clean history, appropriate dependency declarations, no bulky data | Private verified; transitive imports not direct dependencies |
+| User-owned work | Contributions, AI reflection, video, course submission remain truthful and user-owned | Clearly reserved for group |
+
+## Review findings
+
+1. `build_features` accepts a negative availability delay, which can select a current or future target as a lag. It also accepts duplicate station/date visits, despite relying on cleaning to remove them. Public function contracts should enforce these invariants.
+2. `make_model` treats every unrecognized name as boosting; a typo silently changes the requested algorithm.
+3. `summarize` divides by zero when the strongest comparator is perfect, and lacks an explicit empty/nonfinite input contract.
+4. Source parsing treats every qualifier beginning with `<` as censoring, although the official dictionary includes `<=>` for an approximate result. The actual original chloride snapshot does not show this code, but broader input handling is unsafe.
+5. The frozen configuration does not encode the entire estimator or preprocessing configuration. Some scientifically material settings live only in source constants.
+6. The initial clean-clone reproduction reused verified input files; it did not test a fresh no-cache public download in CI. That limitation is accurately described in its receipt.
+
+## Work log
+
+- Audit pass 1: inspected current source, tests, workflow, requirements, and frozen experiment plan. Established this ledger before expanding work. No new model selection or test-set optimization performed.
+
+### Pass 1 completed changes
+
+- Added feature-input contracts: nonnegative integer availability delay, unique station/date keys, datetime dates, present identifiers/targets, and finite nonnegative concentration targets.
+- Added numeric station-ID validation and explicit model-name validation.
+- Added regression tests for the reproduced negative-delay leakage, duplicate-date rejection, input-order invariance, malformed station IDs, and model-name typos. Suite expanded from 6 to 11 tests; all pass with lint and formatting checks.
+- Rebuilt the real feature dataset after these guards and verified its SHA-256 matches the original frozen feature file exactly. These guards do not change the original scientific result.
+
+### Next work
+
+1. Add synthetic legacy/modern parser fixtures and replace broad qualifier-prefix logic with documented code semantics.
+2. Export record-level exclusion/duplicate decisions and station/year exclusion summaries.
+3. Harden statistical metrics and fully specify fitted-model configuration in run manifests.
+4. Add an offline end-to-end CI fixture and executable receipt comparison.
+5. Freeze a separate exploratory protocol for temporal backtests, ablation, physical-driver feasibility, and a dedicated classifier, without reclassifying already-seen test data as untouched.
+6. Derive presentation and script numbers from result artifacts and add a worked code walkthrough and team explanation guide.
+
+The 16-hour goal remains active. This pass is progress, not a completion claim.

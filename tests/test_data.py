@@ -69,3 +69,36 @@ def test_quality_censoring_and_duplicate_priority():
     half, _ = clean_records(d, coords, "half_limit")
     assert half.target.tolist() == [12.0, 1.0]
     assert not np.isnan(half.latitude).any()
+
+
+def test_invalid_availability_cannot_enable_future_information():
+    import pytest
+
+    for delay in (-1, -30, 1.5, True, "30"):
+        with pytest.raises((ValueError, TypeError), match="nonnegative integer"):
+            build_features(visits(), ["00000000001"], delay)
+
+
+def test_duplicate_dates_must_be_resolved_before_feature_creation():
+    import pytest
+
+    duplicated = pd.concat([visits(), visits().iloc[[0]]], ignore_index=True)
+    with pytest.raises(ValueError, match="duplicate station/date"):
+        build_features(duplicated, ["00000000001"])
+
+
+def test_feature_order_is_independent_of_input_order():
+    expected = build_features(visits(), ["00000000001"])
+    shuffled = build_features(visits().sample(frac=1, random_state=2), ["00000000001"])
+    pd.testing.assert_frame_equal(expected, shuffled)
+
+
+def test_station_identifiers_reject_missing_or_nonnumeric_values():
+    import pytest
+
+    from chloride.data import station_id
+
+    assert station_id(pd.Series(["'03007700702", "1"])).tolist() == ["03007700702", "00000000001"]
+    for bad in (None, "", "unknown", "123456789012", "12.0"):
+        with pytest.raises(ValueError, match="Station IDs"):
+            station_id(pd.Series([bad], dtype="string"))

@@ -32,3 +32,12 @@ def test_paired_cluster_interval_and_event_counts():
     assert metrics["metrics"]["boosting"]["actual_exceedances"] == 2
     assert metrics["metrics"]["boosting"]["recall_above_120"] == 1.0
     assert np.isfinite(metrics["metrics"]["ridge"]["macro_station_mae"])
+
+
+def test_unknown_model_name_fails_instead_of_training_another_algorithm():
+    import pytest
+
+    from chloride.experiment import make_model
+
+    with pytest.raises(ValueError, match="Unknown model"):
+        make_model("ridgge", {"alpha": 1})

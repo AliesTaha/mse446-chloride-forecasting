@@ -1,6 +1,7 @@
 """Normalize PWQMN schemas, audit exclusions, and build strictly past-only features."""
 
 import json
+from numbers import Integral
 from pathlib import Path
 
 import numpy as np
@@ -26,7 +27,13 @@ FEATURES = [
 ]
 
 
-def station_id(series):
+def station_id(series: pd.Series) -> pd.Series:
+    """Normalize official numeric identifiers without accepting malformed station keys."""
+    normalized = series.astype("string").str.strip().str.lstrip("'")
+    valid = normalized.str.fullmatch(r"[0-9]{1,11}").fillna(False)
+    if not valid.all():
+        raise ValueError("Station IDs must contain one to eleven digits")
+    # Preserve the original string dtype so the frozen feature serialization is unchanged.
     return series.str.strip().str.lstrip("'").str.zfill(11)
 
 
@@ -167,6 +174,22 @@ def build_features(visits, stations, availability_days=0):
     Searchsorted handles irregular sampling without using current targets or future values.
     A positive delay accepts records exactly `availability_days` old.
     """
+    if isinstance(availability_days, bool) or not isinstance(availability_days, Integral):
+        raise TypeError("availability_days must be a nonnegative integer")
+    if availability_days < 0:
+        raise ValueError("availability_days must be a nonnegative integer")
+    required = {"station", "date", "target", "latitude", "longitude"}
+    missing = required.difference(visits.columns)
+    if missing:
+        raise ValueError(f"Missing visit columns: {sorted(missing)}")
+    if visits[["station", "date", "target"]].isna().any().any():
+        raise ValueError("Station, date, and target must be present for every visit")
+    if not pd.api.types.is_datetime64_any_dtype(visits.date):
+        raise ValueError("Visit dates must use a pandas datetime dtype")
+    if visits.duplicated(["station", "date"]).any():
+        raise ValueError("Resolve duplicate station/date visits before building features")
+    if not np.isfinite(visits.target).all() or visits.target.lt(0).any():
+        raise ValueError("Targets must be finite nonnegative concentrations")
     frames = []
     for _, d in visits.loc[visits.station.isin(stations)].groupby("station", sort=True):
         d = d.sort_values("date").copy()
