@@ -18,30 +18,31 @@ cd mse446-chloride-forecasting
 bash scripts/reproduce_all.sh
 ```
 
-The repository is private; cloning requires access. A prepared review ZIP can instead be extracted and run with the same command from its project folder; it does not require a `.git` directory. The complete runner installs pinned Python 3.12 dependencies, downloads approximately 190 MB of official PWQMN data, verifies checksums, builds features and evaluates the **committed frozen settings**. It then runs exploratory comparisons and audits, earlier-only selection, pinned physical-source and weather replays, and slide-content verification. Report generation and tests are included. It does not retune on test data. Allow several minutes; actual duration depends on network and CPU.
+The repository is private; cloning requires access. A prepared review ZIP can instead be extracted and run with the same command from its project folder; it does not require a `.git` directory. The complete runner installs pinned Python 3.12 dependencies, downloads approximately 190 MB of official PWQMN data, verifies checksums, builds features and evaluates the **committed frozen settings**. It then runs exploratory comparisons and audits, earlier-only selection, pinned physical-source and weather replays, slide-content verification and the delivered-report integrity check. Report generation and tests are included. It does not retune on test data. Allow several minutes; actual duration depends on network and CPU.
 
 If Ontario revises a source file, checksum verification stops the run. Obtain the original snapshot or explicitly version a new study; do not silently bypass the check and call it an exact reproduction. No bulk PWQMN modeling data are committed. Four compact, compressed public API responses are included for the physical-source feasibility audit, plus seven pinned daily climate series for the separate weather pilot. No credentials are needed for public Ontario downloads.
 
 ### Complete technical replay
 
-For the original primary study alone, run `bash scripts/reproduce.sh`. Run `bash scripts/reproduce_all.sh` to execute the primary study, all exploratory analyses and source/coverage audits, earlier-only model selection, physical snapshot replay, the weather pilot and packaged slide-content verification. It stops on the first failed stage. This is also the full-data CI entry point. It does not rebuild the PowerPoint or verify the group-owned video, contributions or disclosure. Individual stage commands remain available below.
+For the original primary study alone, run `bash scripts/reproduce.sh`. Run `bash scripts/reproduce_all.sh` to execute the primary study, all exploratory analyses and source/coverage audits, earlier-only model selection, physical snapshot replay, the weather pilot, packaged slide-content verification and the delivered-report integrity check. It stops on the first failed stage. This is also the full-data CI entry point. It does not rebuild the PowerPoint or verify the group-owned video, contributions or disclosure. Individual stage commands remain available below.
 
-### Commands by stage
+### Primary study, step by step
 
 ```bash
 uv sync --frozen --all-groups --python 3.12
 uv run python -m chloride.download
 uv run python -m chloride.data
-# Historical selection command; not needed for frozen reproduction:
-uv run python -m chloride.experiment select
-# Reproduction uses the original selected configuration:
+# Use the original selected configuration:
 cp docs/receipts/frozen-config.json results/frozen-config.json
 uv run python -m chloride.experiment evaluate
 uv run python -m chloride.verify
+uv run python scripts/audit_saved_models.py
 uv run --all-groups python -m chloride.report
 uv run --all-groups pytest -q
 uv run ruff check src tests scripts
 ```
+
+The original validation-selection command is `uv run python -m chloride.experiment select`. It is optional historical reconstruction, not a required step for frozen reproduction; it writes `results/frozen-config.json`. The commands above deliberately use the committed configuration.
 
 ## Repository layout
 
@@ -59,6 +60,8 @@ uv run ruff check src tests scripts
 ## Outputs
 
 `results/technical-report.pdf`, `results/evaluation.json`, test predictions for three scenarios, fitted ML models, validation trials/importance, year/station coverage, and figures. Joblib files are local artifacts; load only trusted model files. The current editable presentation is `deliverables/chloride-slides-draft.pptx` (see `docs/presentation.md`). The older cloud deck is not synchronized. Generated report and slides are drafts for team review.
+
+For field meanings, units, join keys and record-level audit decisions, see the [data dictionary](docs/data-dictionary.md).
 
 ## Design
 

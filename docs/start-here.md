@@ -8,7 +8,8 @@ This repository contains an AI-assisted project draft. The original hypothesis i
 2. Read `deliverables/technical-report-draft.pdf` for methods, uncertainty, sensitivities and exploratory analyses. The report is supplementary; it does not replace the required video.
 3. Read `docs/video-script.md` alongside the slides. Its timestamps are a plan, not a measured recording. Rehearse the complete presentation, including the group-authored final minute.
 4. Use `docs/code-walkthrough.md` to follow the numerical lag example and practice the technical questions. Then inspect `docs/worked-visit.md` for a real visit traced to source records and prediction errors. Be ready to explain the actual code shown on slide 12.
-5. Use `docs/requirements-checklist.md` to distinguish prepared technical evidence from remaining group-owned work.
+5. Consult `docs/data-dictionary.md` for feature units, file keys and the source-record-to-model-row counts.
+6. Use `docs/requirements-checklist.md` to distinguish prepared technical evidence from remaining group-owned work.
 
 ## Run it yourself
 
