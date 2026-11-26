@@ -40,6 +40,7 @@ def test_report_renders_and_reads_changed_metrics(tmp_path):
         "sampling-coverage.json",
         "spatial-uncertainty.json",
         "weather-summary.json",
+        "weather-source-quality.json",
         "prediction-source-audit.json",
     ]:
         shutil.copyfile(RECEIPTS / name, local_receipts / name)
@@ -60,7 +61,7 @@ def test_report_renders_and_reads_changed_metrics(tmp_path):
     assert "not a nested historical model-selection simulation" in text
     assert len([heading for heading, _ in sections if heading.startswith("Appendix")]) == 5
     sources = json.loads((tmp_path / "report-sources.json").read_text())
-    assert len(sources["inputs"]) == 14
+    assert len(sources["inputs"]) == 15
     assert all(len(source["sha256"]) == 64 for source in sources["inputs"])
     assert all(
         (tmp_path / "figures" / f"{name}.png").exists()

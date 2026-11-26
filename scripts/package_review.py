@@ -21,6 +21,8 @@ REQUIRED = [
     "scripts/reproduce_all.sh",
     "scripts/reproduce_weather.sh",
     "src/chloride/weather_data.py",
+    "src/chloride/weather_quality.py",
+    "docs/receipts/weather-source-quality.json",
     "src/chloride/weather_experiment.py",
     "src/chloride/verify_weather.py",
     "docs/receipts/weather-acquisition.json",

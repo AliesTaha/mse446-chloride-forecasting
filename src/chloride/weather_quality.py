@@ -7,6 +7,7 @@ from pathlib import Path
 
 from chloride.download import sha256_file
 from chloride.provenance import code_provenance
+from chloride.verify import compare_values
 from chloride.weather_data import decode_daily
 from chloride.weather_experiment import replay_inputs
 
@@ -77,6 +78,13 @@ def audit():
 
 if __name__ == "__main__":
     receipt = audit()
+    expected = json.loads(Path("docs/receipts/weather-source-quality.json").read_text())
+    expected.pop("provenance", None)
+    differences = compare_values(
+        {key: value for key, value in receipt.items() if key != "provenance"}, expected
+    )
+    if differences:
+        raise ValueError("Weather source-quality counts changed: " + str(differences))
     output = Path("results/weather/source-quality.json")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(receipt, indent=2) + "\n")

@@ -5,3 +5,4 @@ cd "$(dirname "$0")/.."
 uv sync --frozen --all-groups --python 3.12
 uv run python -m chloride.weather_experiment
 uv run python -m chloride.verify_weather
+uv run python -m chloride.weather_quality

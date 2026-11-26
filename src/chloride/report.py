@@ -57,6 +57,15 @@ def exploratory_sections(receipts: Path) -> list[tuple[str, list[str]]]:
     historical = json.loads((receipts / "historical-selection-summary.json").read_text())
     traced = json.loads((receipts / "prediction-source-audit.json").read_text())
     weather = json.loads((receipts / "weather-summary.json").read_text())
+    weather_quality = json.loads((receipts / "weather-source-quality.json").read_text())
+    absent_temperature = [
+        row
+        for row in weather_quality["climate_sources"]
+        if row["fields"]["temperature"]["missing"] == row["daily_records"]
+    ]
+    no_window = [
+        row for row in weather_quality["climate_sources"] if row["complete_weather_windows"] == 0
+    ]
     weather_metrics = weather["pooled"]["metrics"]
     weather_folds = [fold for fold in weather["folds"] if fold["status"] == "evaluated"]
     weather_improved = sum(fold["weather_minus_history_mae"] < 0 for fold in weather_folds)
@@ -249,7 +258,7 @@ def exploratory_sections(receipts: Path) -> list[tuple[str, list[str]]]:
             "Appendix E: exploratory weather-feature pilot",
             [
                 "This later extension asks whether nearby precipitation and temperature summaries help the same boosting model. It forecasts 2016-2020 with expanding fitting histories. Fixed settings selected on later validation years make this retrospective exploration, not independent confirmation. All three methods use identical weather-complete fitting and forecast rows.",
-                f"Training-coverage ranking selected {weather['selected_pwqmn_stations']} water-quality sites; {weather['within_distance_stations']} had qualifying weather stations within 25 km. Only {weather['weather_complete_rows']} of {weather['available_primary_rows']:,} matched rows ({weather['weather_complete_rows'] / weather['available_primary_rows']:.1%}) had complete windows. The evaluated subset contains {weather['pooled']['visits']} forecasts at {weather['pooled']['stations']} sites. No site was replaced because of poor coverage.",
+                f"Training-coverage ranking selected {weather['selected_pwqmn_stations']} water-quality sites; {weather['within_distance_stations']} had qualifying weather stations within 25 km. Only {weather['weather_complete_rows']} of {weather['available_primary_rows']:,} matched rows ({weather['weather_complete_rows'] / weather['available_primary_rows']:.1%}) had complete windows. The evaluated subset contains {weather['pooled']['visits']} forecasts at {weather['pooled']['stations']} sites. No site was replaced because of poor coverage. {len(absent_temperature)} weather series had no mean-temperature values; {len(no_window)} series supplied no complete windows for their {sum(row['matched_visits'] for row in no_window):,} matched visits. Source-quality counts are recorded separately.",
                 "Two extra predictors summarize seven dates, d-8 through d-2: total precipitation in mm and mean temperature in degrees Celsius. All seven dates need finite, unflagged values; missing weather is never zero-filled. Leaving a date unused accommodates climatological-day timing but does not prove historical publication availability. The nearest weather station is a geographic proxy, not a catchment measurement.",
                 f"Pooled MAE was {weather_metrics['seasonal_median']['mae']:.2f} mg/L for the median, {weather_metrics['boosting_history']['mae']:.2f} for original-feature boosting and {weather_metrics['boosting_weather']['mae']:.2f} with weather. Weather helped in {weather_improved} years and hurt in {weather_worsened}; the median had lower MAE in {median_wins} of {len(weather_folds)} folds. The 2020 fold has only {weather_folds[-1]['forecast_rows']} visits. This supplies no consistent gain for these proxies and settings, not evidence that physical drivers are unimportant.",
                 "Severe complete-case selection, four represented sites, revised archives and fixed model settings limit generalization. These subset scores must not be compared with full-cohort scores as if only the predictors changed. Reproduce with bash scripts/reproduce_weather.sh; see docs/weather-results.md and the pinned ECCC response receipts. Definitions: https://climate.weather.gc.ca/glossary_e.html .",
@@ -534,6 +543,7 @@ def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
             "sampling-coverage.json",
             "spatial-uncertainty.json",
             "weather-summary.json",
+            "weather-source-quality.json",
             "prediction-source-audit.json",
         ]
     ]

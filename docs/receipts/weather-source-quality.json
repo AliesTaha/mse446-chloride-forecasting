@@ -1,0 +1,476 @@
+{
+  "status": "descriptive source-quality audit; no model changes",
+  "climate_sources": [
+    {
+      "climate_id": "604S003",
+      "station_names_in_source": [
+        "THUNDER BAY A FIREHALL"
+      ],
+      "daily_records": 4026,
+      "fields": {
+        "precipitation": {
+          "missing": 2662,
+          "flagged_nonmissing": {
+            "T": 174
+          },
+          "accepted": 1190,
+          "invalid_unflagged": 0
+        },
+        "temperature": {
+          "missing": 4026,
+          "flagged_nonmissing": {},
+          "accepted": 0,
+          "invalid_unflagged": 0
+        }
+      },
+      "weekday_coverage": [
+        {
+          "weekday": "Monday",
+          "dates": 575,
+          "both_accepted": 0
+        },
+        {
+          "weekday": "Tuesday",
+          "dates": 575,
+          "both_accepted": 0
+        },
+        {
+          "weekday": "Wednesday",
+          "dates": 575,
+          "both_accepted": 0
+        },
+        {
+          "weekday": "Thursday",
+          "dates": 576,
+          "both_accepted": 0
+        },
+        {
+          "weekday": "Friday",
+          "dates": 575,
+          "both_accepted": 0
+        },
+        {
+          "weekday": "Saturday",
+          "dates": 575,
+          "both_accepted": 0
+        },
+        {
+          "weekday": "Sunday",
+          "dates": 575,
+          "both_accepted": 0
+        }
+      ],
+      "matched_pwqmn_stations": [
+        "01010800102"
+      ],
+      "matched_visits": 97,
+      "complete_weather_windows": 0
+    },
+    {
+      "climate_id": "6139449",
+      "station_names_in_source": [
+        "WELLAND-PELHAM"
+      ],
+      "daily_records": 4026,
+      "fields": {
+        "precipitation": {
+          "missing": 311,
+          "flagged_nonmissing": {
+            "E": 3
+          },
+          "accepted": 3712,
+          "invalid_unflagged": 0
+        },
+        "temperature": {
+          "missing": 97,
+          "flagged_nonmissing": {
+            "E": 19
+          },
+          "accepted": 3910,
+          "invalid_unflagged": 0
+        }
+      },
+      "weekday_coverage": [
+        {
+          "weekday": "Monday",
+          "dates": 575,
+          "both_accepted": 529
+        },
+        {
+          "weekday": "Tuesday",
+          "dates": 575,
+          "both_accepted": 521
+        },
+        {
+          "weekday": "Wednesday",
+          "dates": 575,
+          "both_accepted": 513
+        },
+        {
+          "weekday": "Thursday",
+          "dates": 576,
+          "both_accepted": 530
+        },
+        {
+          "weekday": "Friday",
+          "dates": 575,
+          "both_accepted": 530
+        },
+        {
+          "weekday": "Saturday",
+          "dates": 575,
+          "both_accepted": 539
+        },
+        {
+          "weekday": "Sunday",
+          "dates": 575,
+          "both_accepted": 535
+        }
+      ],
+      "matched_pwqmn_stations": [
+        "16018403502"
+      ],
+      "matched_visits": 158,
+      "complete_weather_windows": 124
+    },
+    {
+      "climate_id": "6152695",
+      "station_names_in_source": [
+        "GEORGETOWN WWTP"
+      ],
+      "daily_records": 4026,
+      "fields": {
+        "precipitation": {
+          "missing": 1744,
+          "flagged_nonmissing": {},
+          "accepted": 2282,
+          "invalid_unflagged": 0
+        },
+        "temperature": {
+          "missing": 1745,
+          "flagged_nonmissing": {},
+          "accepted": 2281,
+          "invalid_unflagged": 0
+        }
+      },
+      "weekday_coverage": [
+        {
+          "weekday": "Monday",
+          "dates": 575,
+          "both_accepted": 418
+        },
+        {
+          "weekday": "Tuesday",
+          "dates": 575,
+          "both_accepted": 478
+        },
+        {
+          "weekday": "Wednesday",
+          "dates": 575,
+          "both_accepted": 482
+        },
+        {
+          "weekday": "Thursday",
+          "dates": 576,
+          "both_accepted": 451
+        },
+        {
+          "weekday": "Friday",
+          "dates": 575,
+          "both_accepted": 442
+        },
+        {
+          "weekday": "Saturday",
+          "dates": 575,
+          "both_accepted": 5
+        },
+        {
+          "weekday": "Sunday",
+          "dates": 575,
+          "both_accepted": 5
+        }
+      ],
+      "matched_pwqmn_stations": [
+        "06007600302",
+        "06007600402",
+        "06007600502",
+        "06007600802",
+        "06007601502",
+        "06007602202",
+        "06007605202"
+      ],
+      "matched_visits": 761,
+      "complete_weather_windows": 0
+    },
+    {
+      "climate_id": "6155750",
+      "station_names_in_source": [
+        "OAKVILLE TWN"
+      ],
+      "daily_records": 4026,
+      "fields": {
+        "precipitation": {
+          "missing": 31,
+          "flagged_nonmissing": {
+            "T": 291
+          },
+          "accepted": 3704,
+          "invalid_unflagged": 0
+        },
+        "temperature": {
+          "missing": 46,
+          "flagged_nonmissing": {},
+          "accepted": 3980,
+          "invalid_unflagged": 0
+        }
+      },
+      "weekday_coverage": [
+        {
+          "weekday": "Monday",
+          "dates": 575,
+          "both_accepted": 533
+        },
+        {
+          "weekday": "Tuesday",
+          "dates": 575,
+          "both_accepted": 522
+        },
+        {
+          "weekday": "Wednesday",
+          "dates": 575,
+          "both_accepted": 517
+        },
+        {
+          "weekday": "Thursday",
+          "dates": 576,
+          "both_accepted": 525
+        },
+        {
+          "weekday": "Friday",
+          "dates": 575,
+          "both_accepted": 525
+        },
+        {
+          "weekday": "Saturday",
+          "dates": 575,
+          "both_accepted": 530
+        },
+        {
+          "weekday": "Sunday",
+          "dates": 575,
+          "both_accepted": 537
+        }
+      ],
+      "matched_pwqmn_stations": [
+        "06006800102"
+      ],
+      "matched_visits": 107,
+      "complete_weather_windows": 75
+    },
+    {
+      "climate_id": "6155878",
+      "station_names_in_source": [
+        "OSHAWA WPCP"
+      ],
+      "daily_records": 4026,
+      "fields": {
+        "precipitation": {
+          "missing": 569,
+          "flagged_nonmissing": {
+            "T": 15
+          },
+          "accepted": 3442,
+          "invalid_unflagged": 0
+        },
+        "temperature": {
+          "missing": 585,
+          "flagged_nonmissing": {},
+          "accepted": 3441,
+          "invalid_unflagged": 0
+        }
+      },
+      "weekday_coverage": [
+        {
+          "weekday": "Monday",
+          "dates": 575,
+          "both_accepted": 486
+        },
+        {
+          "weekday": "Tuesday",
+          "dates": 575,
+          "both_accepted": 493
+        },
+        {
+          "weekday": "Wednesday",
+          "dates": 575,
+          "both_accepted": 482
+        },
+        {
+          "weekday": "Thursday",
+          "dates": 576,
+          "both_accepted": 491
+        },
+        {
+          "weekday": "Friday",
+          "dates": 575,
+          "both_accepted": 492
+        },
+        {
+          "weekday": "Saturday",
+          "dates": 575,
+          "both_accepted": 494
+        },
+        {
+          "weekday": "Sunday",
+          "dates": 575,
+          "both_accepted": 488
+        }
+      ],
+      "matched_pwqmn_stations": [
+        "06010400102"
+      ],
+      "matched_visits": 121,
+      "complete_weather_windows": 103
+    },
+    {
+      "climate_id": "6158350",
+      "station_names_in_source": [
+        "TORONTO"
+      ],
+      "daily_records": 4026,
+      "fields": {
+        "precipitation": {
+          "missing": 2787,
+          "flagged_nonmissing": {
+            "T": 165
+          },
+          "accepted": 1074,
+          "invalid_unflagged": 0
+        },
+        "temperature": {
+          "missing": 4026,
+          "flagged_nonmissing": {},
+          "accepted": 0,
+          "invalid_unflagged": 0
+        }
+      },
+      "weekday_coverage": [
+        {
+          "weekday": "Monday",
+          "dates": 575,
+          "both_accepted": 0
+        },
+        {
+          "weekday": "Tuesday",
+          "dates": 575,
+          "both_accepted": 0
+        },
+        {
+          "weekday": "Wednesday",
+          "dates": 575,
+          "both_accepted": 0
+        },
+        {
+          "weekday": "Thursday",
+          "dates": 576,
+          "both_accepted": 0
+        },
+        {
+          "weekday": "Friday",
+          "dates": 575,
+          "both_accepted": 0
+        },
+        {
+          "weekday": "Saturday",
+          "dates": 575,
+          "both_accepted": 0
+        },
+        {
+          "weekday": "Sunday",
+          "dates": 575,
+          "both_accepted": 0
+        }
+      ],
+      "matched_pwqmn_stations": [
+        "06008000602",
+        "06008200302",
+        "06008301902",
+        "06008501402"
+      ],
+      "matched_visits": 482,
+      "complete_weather_windows": 0
+    },
+    {
+      "climate_id": "615S001",
+      "station_names_in_source": [
+        "TORONTO NORTH YORK"
+      ],
+      "daily_records": 4026,
+      "fields": {
+        "precipitation": {
+          "missing": 133,
+          "flagged_nonmissing": {
+            "T": 366
+          },
+          "accepted": 3527,
+          "invalid_unflagged": 0
+        },
+        "temperature": {
+          "missing": 133,
+          "flagged_nonmissing": {},
+          "accepted": 3893,
+          "invalid_unflagged": 0
+        }
+      },
+      "weekday_coverage": [
+        {
+          "weekday": "Monday",
+          "dates": 575,
+          "both_accepted": 499
+        },
+        {
+          "weekday": "Tuesday",
+          "dates": 575,
+          "both_accepted": 508
+        },
+        {
+          "weekday": "Wednesday",
+          "dates": 575,
+          "both_accepted": 497
+        },
+        {
+          "weekday": "Thursday",
+          "dates": 576,
+          "both_accepted": 502
+        },
+        {
+          "weekday": "Friday",
+          "dates": 575,
+          "both_accepted": 490
+        },
+        {
+          "weekday": "Saturday",
+          "dates": 575,
+          "both_accepted": 506
+        },
+        {
+          "weekday": "Sunday",
+          "dates": 575,
+          "both_accepted": 525
+        }
+      ],
+      "matched_pwqmn_stations": [
+        "06009701102"
+      ],
+      "matched_visits": 120,
+      "complete_weather_windows": 57
+    }
+  ],
+  "provenance": {
+    "git_commit": "6679c7b40fcbe0ac1224d2522b7c990aaab24af0",
+    "revision_source": "git",
+    "git_worktree_status": [],
+    "acquisition_sha256": "22d1e5bfbdb998f2c9b1d0c6128354aeedbec8c70f84b4bdd23d93972cac7a1c"
+  },
+  "limits": "Uses the existing decoded acceptance rules and regenerated windows. Counts describe missingness patterns, not their causes. No station substitution, relaxed window rule or new model fit."
+}
