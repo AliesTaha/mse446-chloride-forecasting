@@ -32,3 +32,13 @@ The primary proposal excludes weather integration, deep learning and unseen-stat
 The proposal's AI disclosure says that ChatGPT supported topic explorations. That historical sentence is insufficient to describe the code, experiments, debugging and artifact drafting performed since then. The group must supply an accurate final disclosure and reflection. No historical proposal disclosure or member contribution statement was changed here.
 
 The proposal lists planned milestone dates, not evidence that a milestone happened on that date. Repository commits and execution receipts are the record of actual work.
+
+## Related-work and dataset-policy check (November 26)
+
+Published chloride prediction already uses this data family. Zhang et al. (2021) identifies PWQMN in its data availability statement; the indexed publisher methods describe a random two-thirds training split. This differs from our chronological holdout. The publisher's full page returned 403, so this review relies on its indexed excerpts and the accessible author abstract, not a claimed full-text reading. Sources: [publisher record](https://www.sciencedirect.com/science/article/abs/pii/S0269749121016985), [author abstract via PubMed](https://pubmed.ncbi.nlm.nih.gov/34537597/).
+
+Elsayed et al. (2025) studied a separate nine-site Lower Whitemans Creek sampling campaign, with flow, precipitation and field covariates. Its full methods describe a 70/30 division; that statement alone does not establish a chronological split. This is related environmental context, not evidence that the exact PWQMN cohort was reused. [Full article](https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2025.1543852/full).
+
+The defensible contribution of this project is the explicit forecasting information set, historical baselines, chronological evaluation and reproducibility. It does not establish a first-ever application or better performance than those papers: datasets, covariates, sampling and evaluation differ. No paper code or fitted model was copied into this project during the review, and the frozen experiment was not redesigned to follow these findings.
+
+Prior publication is a concrete reason to preserve the dataset-policy caveat. It does not by itself prove that the course prohibits the project, and this search is not an exhaustive novelty review or proof of absence from Kaggle. Any actual instructor clarification remains group-provided evidence; no message was sent.
