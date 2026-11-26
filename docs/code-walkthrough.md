@@ -42,6 +42,31 @@ The seasonal baseline has station-specific information that the pooled ML models
 
 The original median is fitted on rows that already have sufficient history for the feature matrix. A separate exploratory sensitivity permits all valid historical visits. This distinction is disclosed instead of silently changing the original comparator after seeing its performance.
 
+## Why the lag mean needs careful interpretation in Ridge
+
+The lag mean is `(lag1 + lag2 + lag3) / 3`. It is useful as an explicit summary for a tree model, but it supplies no new linear direction beyond those three lags. In an unpenalized linear expression, a coefficient on the mean can be distributed equally among the three lag coefficients. Standardizing the predictors changes the weights in that relation, not the underlying redundancy.
+
+Ridge still has a well-defined solution with a positive penalty. However, its objective penalizes coefficients in the chosen feature representation. Adding or removing a redundant column can change the effective penalty on the same predictive function, so it can change predictions even though the information is unchanged. Coefficients and the large-error linear terms therefore depend on the representation; they are not independent physical effects.
+
+Here is a teaching example, not another chloride experiment. With observations `x = [-1, 1]`, `y = x`, and alpha 1, one predictor gives coefficient 2/3. Duplicating the same predictor gives coefficients 0.4 and 0.4, hence an effective coefficient of 0.8. For an effective coefficient `c`, splitting it equally over two identical columns halves the sum of squared coefficients, from `c²` to `c²/2`.
+
+```bash
+uv run python - <<'PYCODE'
+import numpy as np
+from sklearn.linear_model import Ridge
+
+x = np.array([[-1.0], [1.0]])
+y = x[:, 0]
+one = Ridge(alpha=1.0).fit(x, y)
+duplicated = Ridge(alpha=1.0).fit(np.column_stack([y, y]), y)
+print("One predictor at x=1:", one.predict([[1.0]])[0])
+print("Duplicated predictor at x=1:", duplicated.predict([[1.0, 1.0]])[0])
+# Approximately 0.666667 and 0.8, respectively.
+PYCODE
+```
+
+This example does not establish that redundancy caused the original Ridge error. The declared ten-feature study and eight-feature station comparison remain unchanged. A reduced-feature Ridge comparison would be a different, explicitly disclosed experiment; the existing boosting ablations cannot answer that Ridge-specific question.
+
 ## Why can MAE and RMSE disagree?
 
 MAE averages error magnitudes. RMSE squares each error before averaging, then returns to concentration units by taking a square root. A few large misses can therefore influence RMSE much more strongly. A model can improve the most extreme misses while becoming slightly worse on many ordinary visits.
