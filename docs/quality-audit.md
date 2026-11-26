@@ -85,3 +85,11 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - Added descriptive original-test error summaries by station, year, month, season, and elapsed time since the previous observation. Exported a deterministic set of station traces chosen solely by training coverage.
 - Original-test station diagnostics: boosting lower MAE at 167 stations; median lower MAE at 249. The largest 107 absolute errors (ceil of 1% of visits) account for 30.84% of boosting's total absolute error. This is a diagnostic, not a reason to remove difficult observations.
 - Tests now total 29, including fold-specific eligibility, probability metrics, deterministic trace selection, and grouped error counts. Source and aggregate experiment receipts are committed; bulky predictions remain generated artifacts.
+
+### Pass 5: fair classification comparison and reproducible input retrieval
+
+- Added classifier versus thresholded-regression event metrics on identical earlier-year visits. On 13,814 visits with 1,706 exceedances, the fixed classifier detected 1,311 with 339 false alarms; squared-error regression detected 1,322 with 453 false alarms. The classifier reduces false alarms while sacrificing 11 detections. No threshold optimization was performed.
+- Added an offline integration test that writes both source CSV schemas, parses/cleans them, builds temporal features, fits both ML models and baselines, evaluates the cohort, and verifies deterministic refitting. This is stronger than isolated arithmetic tests but does not replace real-data reproduction.
+- Declared directly imported joblib and threadpoolctl as direct dependencies rather than relying on scikit-learn's transitive dependencies.
+- Frozen downloads now use the committed resource manifest directly. The mutable catalogue is no longer required for a cached or pinned reproduction. New downloads are checksum-verified before promotion to the cache; invalid partial files are removed, and existing checksum failures are explicit rather than silently overwritten.
+- Added mocked transport tests for verified-cache reuse, cache corruption, and changed upstream downloads. All seven actual cached resources were verified using the new path.

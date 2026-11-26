@@ -40,3 +40,17 @@ def test_event_metrics_are_probabilistic_and_threshold_is_explicit():
     assert event_metrics([False, False], [0.1, 0.2])["average_precision"] is None
     with pytest.raises(ValueError, match="Probabilities"):
         event_metrics([True], [np.nan])
+
+
+def test_classifier_and_regressors_share_cohort_and_distinct_threshold_rules():
+    from chloride.backtest import compare_event_decisions
+
+    frame = pd.DataFrame(
+        {"target": [120.0, 121.0, 10.0], "exceedance_probability": [0.5, 0.8, 0.1]}
+    )
+    for name in ["persistence", "seasonal_median", "ridge", "boosting", "boosting_absolute"]:
+        frame[name] = [120.0, 121.0, 10.0]
+    comparison = compare_event_decisions(frame)
+    assert comparison["boosting"]["false_positive"] == 0
+    assert comparison["classifier"]["false_positive"] == 1
+    assert all(row["visits"] == 3 and row["events"] == 1 for row in comparison.values())

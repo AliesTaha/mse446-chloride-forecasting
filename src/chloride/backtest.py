@@ -80,6 +80,34 @@ def event_metrics(truth, probability, threshold=0.5):
     }
 
 
+def compare_event_decisions(forecast: pd.DataFrame) -> dict:
+    """Compare fixed decisions on identical visits; regression values are not probabilities."""
+    truth = forecast.target.gt(120)
+    methods = {
+        name: forecast[name].gt(120)
+        for name in ["persistence", "seasonal_median", "ridge", "boosting", "boosting_absolute"]
+    }
+    methods["classifier"] = forecast.exceedance_probability.ge(0.5)
+    comparison = {}
+    for name, alarms in methods.items():
+        tp = int((truth & alarms).sum())
+        fp = int((~truth & alarms).sum())
+        fn = int((truth & ~alarms).sum())
+        comparison[name] = {
+            "visits": len(forecast),
+            "events": int(truth.sum()),
+            "decision_rule": "probability >= 0.5"
+            if name == "classifier"
+            else "concentration > 120 mg/L",
+            "true_positive": tp,
+            "false_positive": fp,
+            "false_negative": fn,
+            "precision": tp / (tp + fp) if tp + fp else None,
+            "recall": tp / (tp + fn) if tp + fn else None,
+        }
+    return comparison
+
+
 def run_fold(visits, fit_end_year, configs):
     train, test, stations = temporal_fold(visits, fit_end_year)
     forecast = predictions(train, test, configs)
@@ -134,6 +162,7 @@ def run_fold(visits, fit_end_year, configs):
         "eligible_stations": len(stations),
         "forecast_stations": test.station.nunique(),
         "regression": metrics,
+        "event_comparison": compare_event_decisions(forecast),
         "classifier": event_metrics(test.target.gt(120), probability),
     }
     return forecast, metadata
@@ -169,6 +198,7 @@ def run():
         "folds": folds,
         "pooled_descriptive_regression": pooled,
         "pooled_classifier": events,
+        "pooled_event_comparison": compare_event_decisions(combined),
         "configs": configs,
         "features": FEATURES,
         "ablations": ABLATIONS,

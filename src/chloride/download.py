@@ -1,4 +1,4 @@
-"""Download official inputs with immutable SHA-256 receipts; never commit raw data."""
+"""Fetch the pinned official snapshot and verify it before publishing cached files."""
 
 import hashlib
 import json
@@ -7,66 +7,76 @@ from pathlib import Path
 
 import requests
 
-CATALOG = "https://data.ontario.ca/api/3/action/package_show?id=provincial-stream-water-quality-monitoring-network"
-RESOURCES = (
-    "Data 2010 - 2018",
-    "Data 2019 - March 2021",
-    "Data March 2021 - 2024",
-    "Data 2025",
-    "Coordinates",
-    "Remark Value Qualifiers",
-    "Parameter Lookup",
-)
+DEFAULT_MANIFEST = Path("docs/receipts/source-manifest.json")
 
 
-def download(root=Path("data/raw")):
-    root.mkdir(parents=True, exist_ok=True)
-    response = requests.get(CATALOG, timeout=60)
-    response.raise_for_status()
-    catalog = response.json()
-    (root / "catalog.json").write_text(json.dumps(catalog, indent=2))
-    receipts = []
-    for name in RESOURCES:
-        matches = [r for r in catalog["result"]["resources"] if r["name"] == name]
-        if len(matches) != 1:
-            raise ValueError(f"Expected one catalogue resource: {name}")
-        resource = matches[0]
-        path = root / resource["url"].split("/")[-1]
-        if not path.exists():
-            partial = path.with_suffix(path.suffix + ".partial")
+def sha256_file(path: Path) -> str:
+    """Hash in bounded memory, including the larger historical CSV files."""
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def ensure_resource(resource: dict, root: Path) -> dict:
+    """Reuse only verified cache entries; never replace a good file with an unchecked download."""
+    filename = resource["filename"]
+    if Path(filename).name != filename or filename in {"", ".", ".."}:
+        raise ValueError("Source manifest filenames must be plain basenames")
+    destination = root / filename
+    if destination.exists():
+        if sha256_file(destination) != resource["sha256"]:
+            raise ValueError(
+                f"Cached source checksum mismatch: {filename}; inspect or replace the cache explicitly"
+            )
+    else:
+        partial = destination.with_suffix(destination.suffix + ".partial")
+        try:
             with requests.get(resource["url"], stream=True, timeout=120) as response:
                 response.raise_for_status()
-                with partial.open("wb") as out:
+                with partial.open("wb") as stream:
                     for chunk in response.iter_content(1024 * 1024):
-                        out.write(chunk)
-            partial.rename(path)
-        receipts.append(
-            {
-                "name": name,
-                "url": resource["url"],
-                "filename": path.name,
-                "bytes": path.stat().st_size,
-                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-            }
-        )
-        print(f"Available: {path.name}", flush=True)
-    expected_path = Path("docs/receipts/source-manifest.json")
-    if expected_path.exists():
-        expected = {
-            r["filename"]: r["sha256"] for r in json.loads(expected_path.read_text())["resources"]
-        }
-        for receipt in receipts:
-            if receipt["sha256"] != expected.get(receipt["filename"]):
+                        stream.write(chunk)
+            if sha256_file(partial) != resource["sha256"]:
                 raise ValueError(
-                    f"Source changed: {receipt['filename']}. Do not silently reproduce with different data."
+                    f"Official source changed: {filename}; refusing to use a different snapshot"
                 )
-    manifest = {
+            partial.replace(destination)
+        finally:
+            partial.unlink(missing_ok=True)
+    if destination.stat().st_size != resource["bytes"]:
+        raise ValueError(f"Source byte count disagrees with manifest: {filename}")
+    return {**resource, "verified_sha256": sha256_file(destination)}
+
+
+def download(
+    root: Path = Path("data/raw"),
+    manifest_path: Path = DEFAULT_MANIFEST,
+    receipt_path: Path = Path("results/source-manifest.json"),
+) -> None:
+    """Reproduce from the committed manifest without querying a mutable catalogue.
+
+    A new source snapshot requires a deliberately reviewed new manifest. This
+    command must not silently redefine the scientific input while reproducing it.
+    """
+    manifest = json.loads(manifest_path.read_text())
+    root.mkdir(parents=True, exist_ok=True)
+    receipts = []
+    filenames = [item["filename"] for item in manifest["resources"]]
+    if len(set(filenames)) != len(filenames):
+        raise ValueError("Duplicate filenames in source manifest")
+    for resource in manifest["resources"]:
+        receipts.append(ensure_resource(resource, root))
+        print(f"Verified: {resource['filename']}", flush=True)
+    receipt = {
         "recorded_utc": datetime.now(UTC).isoformat(),
-        "catalog": CATALOG,
+        "catalog": manifest["catalog"],
+        "pinned_manifest_sha256": sha256_file(manifest_path),
         "resources": receipts,
     }
-    Path("results").mkdir(exist_ok=True)
-    Path("results/source-manifest.json").write_text(json.dumps(manifest, indent=2))
+    receipt_path.parent.mkdir(parents=True, exist_ok=True)
+    receipt_path.write_text(json.dumps(receipt, indent=2))
 
 
 if __name__ == "__main__":
