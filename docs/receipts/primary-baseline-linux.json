@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "run_url": "https://github.com/AliesTaha/mse446-chloride-forecasting/actions/runs/45898608149",
+  "revision": "5b4f85304da2b415d5fb2c5273bfc22fc03fc0a0",
+  "forecasts": 10630,
+  "fallback_visits": 45,
+  "fallback_stations": 33,
+  "scientific_fields_exact_match": true,
+  "linux_audit_sha256": "dcf9b5b2a32aab84c329b336314165fc3bf0db271e408fc872b2e245179e2e7a",
+  "reference_sha256": "f625ca4570a9fb2bca176ac2fc9bd13af4ae8e8966ebb44e491358bfc3c6f7b7",
+  "report_numeric_inputs": 17,
+  "scope": "Fresh public-download Linux full pipeline passed. Every baseline-audit field except provenance matches exactly, including all 45 fallback keys and the example fitting values. Seventeen report inputs were recorded by the Linux report build. Does not establish group rehearsal, video, contributions or dataset approval."
+}
