@@ -39,6 +39,7 @@ def test_report_renders_and_reads_changed_metrics(tmp_path):
         "historical-selection-summary.json",
         "sampling-coverage.json",
         "spatial-uncertainty.json",
+        "weather-summary.json",
         "prediction-source-audit.json",
     ]:
         shutil.copyfile(RECEIPTS / name, local_receipts / name)
@@ -51,16 +52,17 @@ def test_report_renders_and_reads_changed_metrics(tmp_path):
     sections = json.loads((tmp_path / "report-content.json").read_text())
     text = "\n".join(p for _, paragraphs in sections for p in paragraphs)
     assert "boosting MAE 99.25 mg/L" in text
+    assert "179 forecasts at 4 sites" in text
     assert "2,000 test exceedances" in text
     assert "detected 1,500" in text
     assert "raised 400 false alarms" in text
     assert "No separate classifier was trained" not in text
     assert "not a nested historical model-selection simulation" in text
-    assert len([heading for heading, _ in sections if heading.startswith("Appendix")]) == 4
+    assert len([heading for heading, _ in sections if heading.startswith("Appendix")]) == 5
     sources = json.loads((tmp_path / "report-sources.json").read_text())
-    assert len(sources["inputs"]) == 13
+    assert len(sources["inputs"]) == 14
     assert all(len(source["sha256"]) == 64 for source in sources["inputs"])
     assert all(
         (tmp_path / "figures" / f"{name}.png").exists()
-        for name in ["mae", "seasonal", "importance", "predictions"]
+        for name in ["mae", "seasonal", "importance", "predictions", "weather"]
     )

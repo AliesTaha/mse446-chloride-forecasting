@@ -56,6 +56,16 @@ def exploratory_sections(receipts: Path) -> list[tuple[str, list[str]]]:
     pilot = physical["pilot"]
     historical = json.loads((receipts / "historical-selection-summary.json").read_text())
     traced = json.loads((receipts / "prediction-source-audit.json").read_text())
+    weather = json.loads((receipts / "weather-summary.json").read_text())
+    weather_metrics = weather["pooled"]["metrics"]
+    weather_folds = [fold for fold in weather["folds"] if fold["status"] == "evaluated"]
+    weather_improved = sum(fold["weather_minus_history_mae"] < 0 for fold in weather_folds)
+    weather_worsened = sum(fold["weather_minus_history_mae"] > 0 for fold in weather_folds)
+    median_wins = sum(
+        fold["metrics"]["seasonal_median"]["mae"]
+        < min(fold["metrics"][name]["mae"] for name in ("boosting_history", "boosting_weather"))
+        for fold in weather_folds
+    )
     historical_scores = historical["pooled_comparison"]
     historical_wins = sum(
         fold["regression"]["seasonal_median"]["mae"] < fold["regression"]["boosting"]["mae"]
@@ -182,7 +192,8 @@ def exploratory_sections(receipts: Path) -> list[tuple[str, list[str]]]:
                     "A defensible extension needs reviewed river connectivity, drainage-area context, "
                     "quality-flag handling, minimum daily coverage, and antecedent aggregation windows "
                     "ending before the forecast date. Final revised archives do not establish historical "
-                    "publication time. No physical covariates were fitted and no improvement is claimed."
+                    "publication time. This inventory audit fits no models; the separate weather pilot "
+                    "in Appendix E evaluates two atmospheric proxies. No streamflow model is claimed."
                 ),
                 (
                     "Source: https://api.weather.gc.ca/collections and official documentation at "
@@ -232,6 +243,16 @@ def exploratory_sections(receipts: Path) -> list[tuple[str, list[str]]]:
                     "scripts/audit_prediction_sources.py. This page reads their committed receipts; "
                     "report generation does not refit models or rerun the audit."
                 ),
+            ],
+        ),
+        (
+            "Appendix E: exploratory weather-feature pilot",
+            [
+                "This later extension asks whether nearby precipitation and temperature summaries help the same boosting model. It forecasts 2016-2020 with expanding fitting histories. Fixed settings selected on later validation years make this retrospective exploration, not independent confirmation. All three methods use identical weather-complete fitting and forecast rows.",
+                f"Training-coverage ranking selected {weather['selected_pwqmn_stations']} water-quality sites; {weather['within_distance_stations']} had qualifying weather stations within 25 km. Only {weather['weather_complete_rows']} of {weather['available_primary_rows']:,} matched rows ({weather['weather_complete_rows'] / weather['available_primary_rows']:.1%}) had complete windows. The evaluated subset contains {weather['pooled']['visits']} forecasts at {weather['pooled']['stations']} sites. No site was replaced because of poor coverage.",
+                "Two extra predictors summarize seven dates, d-8 through d-2: total precipitation in mm and mean temperature in degrees Celsius. All seven dates need finite, unflagged values; missing weather is never zero-filled. Leaving a date unused accommodates climatological-day timing but does not prove historical publication availability. The nearest weather station is a geographic proxy, not a catchment measurement.",
+                f"Pooled MAE was {weather_metrics['seasonal_median']['mae']:.2f} mg/L for the median, {weather_metrics['boosting_history']['mae']:.2f} for original-feature boosting and {weather_metrics['boosting_weather']['mae']:.2f} with weather. Weather helped in {weather_improved} years and hurt in {weather_worsened}; the median had lower MAE in {median_wins} of {len(weather_folds)} folds. The 2020 fold has only {weather_folds[-1]['forecast_rows']} visits. This supplies no consistent gain for these proxies and settings, not evidence that physical drivers are unimportant.",
+                "Severe complete-case selection, four represented sites, revised archives and fixed model settings limit generalization. These subset scores must not be compared with full-cohort scores as if only the predictors changed. Reproduce with bash scripts/reproduce_weather.sh; see docs/weather-results.md and the pinned ECCC response receipts. Definitions: https://climate.weather.gc.ca/glossary_e.html .",
             ],
         ),
     ]
@@ -327,6 +348,33 @@ def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
     ax.legend(fontsize=9)
     fig.tight_layout()
     fig.savefig(out / "earlier-years.png", dpi=180)
+    plt.close(fig)
+    weather = json.loads((receipts / "weather-summary.json").read_text())
+    weather_folds = [fold for fold in weather["folds"] if fold["status"] == "evaluated"]
+    fig, ax = plt.subplots(figsize=(8, 4))
+    for name, label, color in [
+        ("seasonal_median", "Station-season median", "#173D3B"),
+        ("boosting_history", "Original-feature boosting", "#829A97"),
+        ("boosting_weather", "Boosting with weather", "#CC743D"),
+    ]:
+        ax.plot(
+            [fold["forecast_year"] for fold in weather_folds],
+            [fold["metrics"][name]["mae"] for fold in weather_folds],
+            marker="o",
+            label=label,
+            color=color,
+        )
+    ax.set(
+        ylabel="MAE (mg/L)",
+        xlabel="Forecast year; weather-complete pilot only",
+        xticks=[fold["forecast_year"] for fold in weather_folds],
+        xticklabels=[
+            f"{fold['forecast_year']}\nn={fold['forecast_rows']}" for fold in weather_folds
+        ],
+    )
+    ax.legend(fontsize=9)
+    fig.tight_layout()
+    fig.savefig(out / "weather.png", dpi=180)
     plt.close(fig)
     decisions = earlier["pooled_event_comparison"]
     event_models = ["seasonal_median", "boosting", "classifier"]
@@ -448,7 +496,7 @@ def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
         (
             "Limitations, feedback, and conclusions",
             [
-                "The TA asked about variability, pooled versus per-station models, omitted physical drivers, and a separate exceedance classifier. Variability is now explicitly sample standard deviation; ML models are pooled; the baseline uses station-specific medians. Rainfall, streamflow, upstream connectivity, and transport physics are not represented. The exploratory appendix addresses a dedicated classifier and documents physical-source feasibility. Physical covariates are not included in any fitted model.",
+                "The TA asked about variability, pooled versus per-station models, omitted physical drivers, and a separate exceedance classifier. Variability is now explicitly sample standard deviation; ML models are pooled; the baseline uses station-specific medians. The primary models omit physical drivers. Exploratory appendices address a dedicated classifier, source feasibility and a restricted precipitation/temperature pilot. Streamflow, upstream connectivity and transport physics remain unmodeled; the weather pilot does not establish a general improvement.",
                 "Other limitations include missing laboratory-release timestamps, possible changes in methods or station location, quality-based exclusion, sparse winter observations, and restriction to established stations. The study cannot estimate performance at previously unmonitored sites. Public availability does not by itself settle course dataset-policy eligibility; the group should retain any instructor clarification.",
                 "For minimizing average absolute concentration error in this cohort, the station-season median is the strongest tested choice. Boosting offers a different tradeoff: smaller squared-error loss and higher exceedance recall, with more false alarms. The main lesson is to compare against domain-relevant historical baselines and align the metric with the monitoring decision.",
                 "This document and its code were prepared with AI assistance. The group must review the work, supply its truthful contribution breakdown and complete AI-use disclosure/reflection, and record the required video with every member visible. No individual student contributions are asserted here.",
@@ -485,6 +533,7 @@ def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
             "historical-selection-summary.json",
             "sampling-coverage.json",
             "spatial-uncertainty.json",
+            "weather-summary.json",
             "prediction-source-audit.json",
         ]
     ]
@@ -514,7 +563,7 @@ def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
         Spacer(1, 18),
     ]
     for i, (heading, paras) in enumerate(sections):
-        if i in (3, 4, 6, 7, 8, 9, 10):
+        if i in (3, 4, 6, 7, 8, 9, 10, 11):
             story.append(PageBreak())
         story.append(Paragraph(heading, styles["Heading1"]))
         for para in paras:
@@ -553,6 +602,8 @@ def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
             )
         if i == 6:
             story.append(Image(str(out / "predictions.png"), width=5.4 * inch, height=4.5 * inch))
+        if i == 11:
+            story.append(Image(str(out / "weather.png"), width=5.4 * inch, height=2.7 * inch))
         if i == 10:
             story.append(
                 Image(str(out / "historical-selection.png"), width=5.4 * inch, height=2.7 * inch)

@@ -20,11 +20,11 @@ bash scripts/reproduce.sh
 
 The repository is private; cloning requires access. A prepared review ZIP can instead be extracted and run with the same command from its project folder; it does not require a `.git` directory. The script installs pinned Python 3.12 dependencies, downloads approximately 190 MB of official data, verifies source checksums, builds features, evaluates the **committed frozen settings**, creates the report/figures, and runs tests. It does not retune on test data. Allow several minutes; actual duration depends on network and CPU.
 
-If Ontario revises a source file, checksum verification stops the run. Obtain the original snapshot or explicitly version a new study; do not silently bypass the check and call it an exact reproduction. No bulk PWQMN modeling data are committed. Four compact, compressed public API responses are included for the separate physical-source feasibility audit. No credentials are needed for public Ontario downloads.
+If Ontario revises a source file, checksum verification stops the run. Obtain the original snapshot or explicitly version a new study; do not silently bypass the check and call it an exact reproduction. No bulk PWQMN modeling data are committed. Four compact, compressed public API responses are included for the physical-source feasibility audit, plus seven pinned daily climate series for the separate weather pilot. No credentials are needed for public Ontario downloads.
 
 ### Complete technical replay
 
-Run `bash scripts/reproduce_all.sh` to execute the primary study, all exploratory analyses and source/coverage audits, earlier-only model selection, physical snapshot replay and packaged slide-content verification. It stops on the first failed stage. This is also the full-data CI entry point. It does not rebuild the PowerPoint or verify the group-owned video, contributions or disclosure. Individual stage commands remain available below.
+Run `bash scripts/reproduce_all.sh` to execute the primary study, all exploratory analyses and source/coverage audits, earlier-only model selection, physical snapshot replay, the weather pilot and packaged slide-content verification. It stops on the first failed stage. This is also the full-data CI entry point. It does not rebuild the PowerPoint or verify the group-owned video, contributions or disclosure. Individual stage commands remain available below.
 
 ### Commands by stage
 
@@ -107,3 +107,9 @@ Git expands `SOURCE_REVISION` during archive creation. An extracted run records 
 ### Earlier-only historical parameter selection
 
 After the primary and exploratory commands, run `bash scripts/reproduce_historical_selection.sh`. This separately selects settings using only the year before each 2016–2020 forecast, then refits on all earlier eligible history. It preserves the original study and requires identical outer cohorts to the fixed-setting comparison. The 70 candidate fits and 13,814 forecasts reproduced on fresh Linux with unchanged numeric tolerances. See [results and interpretation](docs/historical-selection-results.md) and `docs/receipts/historical-selection-reproduction.json`.
+
+### Exploratory weather pilot
+
+Run `bash scripts/reproduce_weather.sh` after primary feature preparation, or use the complete runner. It replays seven pinned ECCC daily series, reconstructs the training-coverage-selected pilot and complete prior-day windows, refits five annual comparisons and verifies saved cohorts, coverage, predictions and metrics. No new weather download is required.
+
+Only 359 of 1,846 matched rows had complete weather windows; the forecast comparison covers 179 visits at four sites. Adding precipitation and temperature summaries gave pooled MAE 198.24 versus 198.08 mg/L for the same boosting model without weather, while the seasonal median achieved 136.85. These subset scores are not comparable to the full-cohort scores as a feature-only contrast. See [protocol](docs/weather-extension-protocol.md), [results and limitations](docs/weather-results.md) and report Appendix E.
