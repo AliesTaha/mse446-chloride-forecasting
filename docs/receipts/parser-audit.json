@@ -1,0 +1,14 @@
+{
+  "source_records": 50909,
+  "decisions": {
+    "selected": 50286,
+    "excluded": 338,
+    "duplicate_median_contributor": 285
+  },
+  "primary_features_unchanged": true,
+  "audit_paths": [
+    "results/record-decisions_primary.csv",
+    "results/record-decisions_primary_by_station_year.csv"
+  ],
+  "caveat": "Counts classify source records, not distinct visits. Median contributors may share a visit."
+}

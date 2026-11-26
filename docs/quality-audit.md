@@ -57,3 +57,13 @@ The initial deliverable is a working first draft, not the completion standard fo
 The 16-hour goal remains active. This pass is progress, not a completion claim.
 
 - Follow-up verification succeeded: named modern collection sites now use a distinct `site-label:` namespace; numeric IDs retain their established formatting. All 12 tests and lint pass. A fresh successful full-data preparation produced the exact frozen primary SHA-256 `537912b564f2323703ce6aef994ac55a46d524f1895e2639fda248e92322e4c8`. The six named 2025 records do not meet original training-history eligibility, so this normalization does not change the primary forecast cohort.
+
+### Pass 2: parser semantics and record-level audit
+
+- Extracted a testable source adapter with explicit schema checks and original CSV data-record ordinals. Legacy and modern CSV formats are now exercised by offline fixtures.
+- Read the supplied official qualifier dictionary: `<=>` means approximate result, not a detection limit. Replaced prefix-based assumptions with explicit reviewed censor codes and conservative unknown-result-call handling. The real snapshot's primary feature checksum remains unchanged after a successful full-source run.
+- Added record-level decisions, exclusion reasons, and grouped station/year counts for each scenario. Every input chloride record is accounted for, including lower-priority duplicates and observations contributing to a within-date median. A source record ordinal is not misrepresented as a physical CSV line number.
+- Tested missing columns, unexpected units, trace versus approximation, modern BDL, unknown result calls, original record ordinals, duplicate dispositions, and chunks containing no chloride rows.
+- The suite now contains 18 passing tests. Existing clean-clone and reported test results are historical evidence; the expanded pipeline still needs its own end-to-end reproduction check after the broader audit changes are complete.
+
+Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontario catalogue, identified by the committed source-manifest checksum. Trace substitutions remain a hypothetical sensitivity analysis, not claims to recover true concentrations.
