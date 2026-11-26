@@ -26,6 +26,15 @@ def repo(tmp_path, monkeypatch):
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("fixture\n")
+    fixture_hash = hashlib.sha256(b"fixture\n").hexdigest()
+    (root / "docs/receipts/report-build.json").write_text(
+        json.dumps(
+            {
+                "output_sha256": {"technical-report.pdf": fixture_hash},
+                "builder_sha256": fixture_hash,
+            }
+        )
+    )
     (root / "SOURCE_REVISION").write_text("$Format:%H$\n")
     (root / ".gitattributes").write_text("SOURCE_REVISION export-subst\n")
     subprocess.run(["git", "init", "-q", str(root)], check=True)
@@ -111,3 +120,30 @@ def test_receipt_publication_collision_rolls_back_only_new_zip(repo, tmp_path, m
     assert not output.exists()
     assert receipt.read_text() == "concurrent receipt"
     assert not list(tmp_path.glob(".review-package-*"))
+
+
+@pytest.mark.parametrize(
+    "changed", ["deliverables/technical-report-draft.pdf", "src/chloride/report.py"]
+)
+def test_stale_report_binding_never_publishes(repo, tmp_path, changed):
+    (repo / changed).write_text("changed after report build")
+    subprocess.run(["git", "-C", str(repo), "add", changed], check=True)
+    subprocess.run(
+        [
+            "git",
+            "-C",
+            str(repo),
+            "-c",
+            "user.name=Test",
+            "-c",
+            "user.email=test@example.invalid",
+            "commit",
+            "-qm",
+            "Change bound report artifact",
+        ],
+        check=True,
+    )
+    output = tmp_path / "stale.zip"
+    with pytest.raises(ValueError, match="Archive report binding differs"):
+        packager.package(output)
+    assert not output.exists() and not output.with_suffix(".json").exists()

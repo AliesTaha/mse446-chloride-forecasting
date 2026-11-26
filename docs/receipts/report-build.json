@@ -1,0 +1,85 @@
+{
+  "primary": "current generated results",
+  "extensions": "committed exploratory receipts, not rerun by report generation",
+  "inputs": [
+    {
+      "path": "results/evaluation.json",
+      "sha256": "d5fd5f01a89b968cb4254b8d52290335fd48b752bdf77c3e91893b459b0c2030"
+    },
+    {
+      "path": "results/frozen-config.json",
+      "sha256": "38ea1b1ff61bd32b596196e302c910fcc60b714b594b94b0a40aa4ed3b9aca1d"
+    },
+    {
+      "path": "results/data-audit.json",
+      "sha256": "84923dde92db5c1bfc8b1597e4f76539b3ec3af2b2fb2bfa2f66b0cc792e0078"
+    },
+    {
+      "path": "results/seasonal-errors.csv",
+      "sha256": "ac14529ba96a829d027cf8df8c060bce1206574da20c096890b8abfd82b74a42"
+    },
+    {
+      "path": "results/validation-importance.csv",
+      "sha256": "4177c9ccc8ee25c8336bfeb5c4ebe4d896a1da2bc48650d4e1b3dfaa88800aa2"
+    },
+    {
+      "path": "results/predictions_primary.csv",
+      "sha256": "117086fb3533991ecc4dcb2fcced7c553c5cca861cdca8a25a492a16fdcebb00"
+    },
+    {
+      "path": "docs/receipts/earlier-year-summary.json",
+      "sha256": "bd8441e574098b52592189fc214ed86ad0efad87746e1a00e30d7c46660b8552"
+    },
+    {
+      "path": "docs/receipts/diagnostics-summary.json",
+      "sha256": "cbd7e27d588cdc1bdafaf0d4de258d28f3d76a173241c762048ae057c92f85f9"
+    },
+    {
+      "path": "docs/receipts/physical-source-summary.json",
+      "sha256": "a6698258570ee5f5713463c0a86e843d84b366126d7d8f2ffa5e623068baa4a2"
+    },
+    {
+      "path": "docs/receipts/historical-selection-summary.json",
+      "sha256": "3cac3e7b029a99decfe396945c3e3bdf03ac1414b763a0b4c3196ef877a89d1f"
+    },
+    {
+      "path": "docs/receipts/sampling-coverage.json",
+      "sha256": "d9d974f31f5768b571558bf30cac9058b4e6a3ab4efd338c481b64e4e359912e"
+    },
+    {
+      "path": "docs/receipts/spatial-uncertainty.json",
+      "sha256": "de543150bf80b61641ebf6f969fa5cad04d4b46549df5c3c7607ad048cd7e51c"
+    },
+    {
+      "path": "docs/receipts/weather-summary.json",
+      "sha256": "59ef978f184244f313ba6a59aebe5e57e4be54da3a7fddd253789a04040b3f44"
+    },
+    {
+      "path": "docs/receipts/weather-source-quality.json",
+      "sha256": "a85e7ba209ac2ce9e91e28560c55cc906cccb8446c30c5450a52c897815fd432"
+    },
+    {
+      "path": "docs/receipts/prediction-source-audit.json",
+      "sha256": "f05c7c212e8e18999df86923fef0f00acf288264846c74921540a9a5f909f69c"
+    }
+  ],
+  "status": "built successfully; layout review is separate",
+  "builder_sha256": "a34d4bd950647645f8f63d9d63b6ace5a6dea88665e986aee679aa483a5a0b7f",
+  "builder_provenance": {
+    "git_commit": "591b617830c4f78952a7f58a07379ed379f9775b",
+    "revision_source": "git",
+    "git_worktree_status": []
+  },
+  "output_sha256": {
+    "technical-report.pdf": "3c4e2a522c42feac74f31b306b47f98fcc03c3ceae6f0435ce49d595be14bb61",
+    "report-content.json": "e5ae45bdf15092fc505a2adc84141951bd47a8c74c8fd9f167e72cf8bc7d878e",
+    "figures/mae.png": "cb3634e522e78ec03f2c83d09ff164473297fc4a44481c81f10ab4b0f0e25961",
+    "figures/seasonal.png": "a5582d15f628f2786948c700eaa13f1e203191cd481a513205e7e891610571ff",
+    "figures/importance.png": "04611d5ee0390ecf2e8aa149cda348b9bd892ad981e63a1560b7a60b246a5304",
+    "figures/predictions.png": "c82aa9fa2ec0b9db504b2b37b1010e65fa4299beebb3593550f2634e1f8a9eab",
+    "figures/earlier-years.png": "2d023d661d16843c5835a3521c61145f323b786d8f5a288993c480effcfb6b72",
+    "figures/weather.png": "963446fc4427150cfeb7c3f8c488e55e9b2bb2c79a4defcf9804c87a3a5cbfd7",
+    "figures/event-tradeoff.png": "2635266a86ff73542eaa1c8071c203a3b82a40ff7c8ef0b63b56825982390f1a",
+    "figures/historical-selection.png": "cee2daf8b2e54e60255e1376904eca80d74091d5e0532ac8a1a51314507458ee"
+  }
+}

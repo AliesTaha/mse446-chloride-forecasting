@@ -19,6 +19,9 @@ REQUIRED = [
     "pyproject.toml",
     "scripts/reproduce.sh",
     "scripts/reproduce_all.sh",
+    "scripts/verify_report.py",
+    "src/chloride/report.py",
+    "docs/receipts/report-build.json",
     "scripts/reproduce_weather.sh",
     "src/chloride/weather_data.py",
     "src/chloride/weather_quality.py",
@@ -71,6 +74,16 @@ def inspect_archive(path: Path, revision: str) -> int:
             raise ValueError(f"Archive is missing required review files: {missing}")
         if archive.read(PREFIX + "SOURCE_REVISION").decode().strip() != revision:
             raise ValueError("SOURCE_REVISION was not expanded to the packaged commit")
+        report = json.loads(archive.read(PREFIX + "docs/receipts/report-build.json"))
+        for member, expected in [
+            (
+                "deliverables/technical-report-draft.pdf",
+                report["output_sha256"]["technical-report.pdf"],
+            ),
+            ("src/chloride/report.py", report["builder_sha256"]),
+        ]:
+            if hashlib.sha256(archive.read(PREFIX + member)).hexdigest() != expected:
+                raise ValueError(f"Archive report binding differs: {member}")
         forbidden = [".git/", ".venv/", "data/", "results/"]
         if any(name.startswith(PREFIX + path) for path in forbidden for name in names):
             raise ValueError(

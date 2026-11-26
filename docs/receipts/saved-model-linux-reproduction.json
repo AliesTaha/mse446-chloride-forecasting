@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "run_url": "https://github.com/AliesTaha/mse446-chloride-forecasting/actions/runs/45892067686",
+  "revision": "61cdcdbadbf5fcae2c1ac079ba1345c39e3af3b6",
+  "artifact_receipt_sha256": "552f52e4d70c826a47996e4a7203b8269c0853458366132da3c5086d7bb7d74f",
+  "models": {
+    "primary/ridge": {
+      "rows": 10630,
+      "negative_raw_predictions_clipped": 167,
+      "maximum_absolute_difference": 0.0,
+      "model_sha256": "f17d3b86ae639028f6729c47228f9d238881d1c6e05623e4e4feb4df5ae99d19"
+    },
+    "primary/boosting": {
+      "rows": 10630,
+      "negative_raw_predictions_clipped": 0,
+      "maximum_absolute_difference": 0.0,
+      "model_sha256": "e3c33437d30b3d15377e865bfc3642c43eb25ba0eb41526bdbdfe2300809d0d8"
+    },
+    "lag30/ridge": {
+      "rows": 10630,
+      "negative_raw_predictions_clipped": 174,
+      "maximum_absolute_difference": 0.0,
+      "model_sha256": "db76615966f681e2c39fa3681b8031dd7744e44a29ef5921ee4f75d367909d9c"
+    },
+    "lag30/boosting": {
+      "rows": 10630,
+      "negative_raw_predictions_clipped": 0,
+      "maximum_absolute_difference": 0.0,
+      "model_sha256": "716fd257dae7bc17aa28e1c2488aed363802315744cc7f4451024d5464ec5961"
+    },
+    "censor_half/ridge": {
+      "rows": 10714,
+      "negative_raw_predictions_clipped": 194,
+      "maximum_absolute_difference": 0.0,
+      "model_sha256": "bf3e74c95a341ef811a3926f96be7cb9d742ea927cf6439ffa77fb5c808d0cd2"
+    },
+    "censor_half/boosting": {
+      "rows": 10714,
+      "negative_raw_predictions_clipped": 3,
+      "maximum_absolute_difference": 0.0,
+      "model_sha256": "07be01bad599b686b803a8673ae33e49b309920d53baf09fd1668bcbaf7acbe8"
+    }
+  },
+  "prediction_values_replayed": 63948,
+  "maximum_absolute_difference": 0.0,
+  "scope": "Six trusted locally generated estimator files reloaded after artifact verification; all holdout rows, feature names/order and zero clipping checked. This tests serialization/prediction consistency, not retraining independence or operational readiness."
+}
