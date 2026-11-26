@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from chloride.console import print_scores
 from chloride.download import sha256_file
 from chloride.experiment import validate_predictions
 from chloride.provenance import code_provenance
@@ -86,6 +87,31 @@ def summarize_groups(frame):
     return {"rows": len(frame), "stations": frame.station.nunique(), "groups": groups}
 
 
+def print_summary(result):
+    """Present the partition without confusing empty groups with zero error."""
+    pooled = result["pooled"]
+    print(f"\nSampling-gap diagnostic: {pooled['rows']:,} forecasts; predictions unchanged")
+    labels = {
+        "below": "Below fitting minimum",
+        "within": "Within fitting range",
+        "above": "Above fitting maximum",
+    }
+    for group in pooled["groups"]:
+        title = f"{labels[group['gap_group']]}: {group['rows']:,} visits at {group['stations']:,} stations"
+        if group["rows"]:
+            print_scores(title, group["metrics"])
+        else:
+            print(f"\n{title}; errors not estimated")
+        share = group["metrics"]["ridge_station"]["squared_error_share"]
+        share_text = f"{share:.2%}" if share is not None else "undefined (zero total squared error)"
+        print(f"Share of local Ridge squared error: {share_text}")
+    print("Groups differ in stations and years; these are descriptive associations.")
+    print(
+        f"Annual detail and row-level membership: {OUT / 'gap-coverage.json'}, {OUT / 'gap-coverage.csv'}",
+        flush=True,
+    )
+
+
 def main():
     summary_path, prediction_path = OUT / "summary.json", OUT / "predictions.csv"
     summary = json.loads(summary_path.read_text())
@@ -135,8 +161,7 @@ def main():
     if differences:
         raise ValueError(f"Gap diagnostic differs from the frozen reference: {differences}")
     (OUT / "gap-coverage.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
-    for group in result["pooled"]["groups"]:
-        print(group["gap_group"], group["rows"], group["metrics"]["ridge_station"])
+    print_summary(result)
 
 
 if __name__ == "__main__":
