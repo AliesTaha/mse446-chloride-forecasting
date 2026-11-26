@@ -32,6 +32,29 @@ The complete runner covers the original study, exploratory backtests/source reco
 
 For a single command covering every stage above plus slide-content and report-export verification, run `bash scripts/reproduce_all.sh`. It stops on any failed command. This is the same entry point used by full-data Linux CI.
 
+## Practical setup and failure recovery
+
+The complete shell runner has been verified on macOS ARM64 and GitHub-hosted Linux x86_64. It requires Bash and `uv`; `uv sync` obtains the pinned Python 3.12 environment. Native Windows execution has not been verified. A clone also needs Git and private-repository access; an extracted review ZIP needs neither repository access nor a `.git` directory to reproduce the science. Dependencies and initial public data retrieval require network access.
+
+Run commands from the folder containing `pyproject.toml`, `uv.lock`, `scripts/` and `docs/`. Keep each person's run in a separate extracted folder or clone. Concurrent full runs share output names and are not supported in one working directory.
+
+After `bash scripts/reproduce_all.sh` returns, read `results/reproduction-status.txt`. A successful complete invocation records `state=succeeded`, `completed_stages=8` and `exit_code=0`. Also inspect the scientific receipts: primary `results/verification.json` must say `status: passed` and `summary_only: false`; the exploratory, historical-selection, station-model and weather subdirectories each have their own `verification.json`. A passing primary receipt alone does not establish that the later stages ran.
+
+For a saved terminal log, run `bash scripts/reproduce_all.sh > replay.log 2>&1`. This writes the command output to `replay.log`; it does not show live terminal progress. The status file records the most recently started stage. A `running` value after a crash is historical state, not evidence that a process remains alive. Do not start a duplicate process just because a stage is quiet.
+
+| Symptom | Meaning and next step |
+| --- | --- |
+| `uv: command not found` | Install uv using the official link in the README, reopen the terminal, and confirm `uv --version` before rerunning. |
+| Private clone says repository unavailable | Check that GitHub access is granted to the intended account, or use the supplied review ZIP. No public data credentials are required. |
+| `Cached source checksum mismatch` | The named cache file differs from the pinned snapshot. Preserve it for inspection; do not edit the expected hash. A new extraction with the original source snapshot avoids mixing versions. |
+| `Official source changed` | The downloaded bytes differ from the committed manifest. Stop exact reproduction until the original snapshot is available, or explicitly define and review a new study. Retrying cannot establish equivalence. |
+| `Data changed after selection` or artifact checksum mismatch | Inputs or outputs no longer agree with the frozen run. Inspect the named file and revision. Reproduce from a clean, single-run folder; do not bypass the verifier or use summary-only mode as a substitute. |
+| `Committed report input differs` | The reviewed PDF was built with a different committed summary. Restore the intended reviewed revision, or rebuild and visually review a new report with a new build receipt. Updating a hash alone is not a report review. |
+| Full runner exits with `state=failed` | Read `last_stage` and the error in the terminal/log. Earlier files may still exist. Fix the specific error, ensure the old process has exited, then rerun the complete command in that folder or a fresh extraction. |
+| Generated report shows a newer source revision | Expected after rerunning newer code or using an archive marker. Compare scientific results through the verifiers; exact PDF bytes can also differ because of provenance and rendering metadata. The reviewed deliverable remains under `deliverables/`. |
+
+The optional bootstrap Monte Carlo diagnostic is separate from the eight-stage runner. Its purpose and command are in `docs/code-walkthrough.md`; it does not replace the original reported interval.
+
 ## Understand the main choices
 
 - A future concentration cannot be obtained by querying existing measurements. The forecast is conditional on the visit date and applies to established stations.
