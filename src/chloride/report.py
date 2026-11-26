@@ -36,6 +36,8 @@ def exploratory_sections(receipts: Path) -> list[tuple[str, list[str]]]:
     earlier = json.loads((receipts / "earlier-year-summary.json").read_text())
     diagnostic = json.loads((receipts / "diagnostics-summary.json").read_text())
     physical = json.loads((receipts / "physical-source-summary.json").read_text())
+    coverage = json.loads((receipts / "sampling-coverage.json").read_text())
+    annual_coverage = {row["year"]: row for row in coverage["earlier_backtest_cohort"]}
     pooled = earlier["pooled_descriptive_regression"]
     decisions = earlier["pooled_event_comparison"]
     classifier = decisions["classifier"]
@@ -73,7 +75,13 @@ def exploratory_sections(receipts: Path) -> list[tuple[str, list[str]]]:
                     f"Expanding fitting windows ending 2015-2019 forecast the following year. Each fold "
                     f"derives its own station eligibility from the fitting history and uses past-only "
                     f"features. The cohorts are {fold_detail}. Stations recur across folds; pooled "
-                    f"scores are visit-weighted summaries, not averages of independent trials."
+                    f"scores are visit-weighted summaries, not averages of independent trials. "
+                    f"Seasonal coverage also changes: 2020 contains "
+                    f"{annual_coverage[2020]['season_visits']['JJA']} summer visits and "
+                    f"{annual_coverage[2020]['winter_fraction']:.1%} winter visits, versus "
+                    f"{annual_coverage[2019]['winter_fraction']:.1%} winter visits in 2019. "
+                    f"Annual errors therefore reflect changing observed cohorts as well as model behavior; "
+                    f"these counts do not identify the cause of sampling changes."
                 ),
                 (
                     f"Across {classifier['visits']:,} visits, seasonal-median MAE was "
@@ -95,7 +103,7 @@ def exploratory_sections(receipts: Path) -> list[tuple[str, list[str]]]:
                 ),
                 (
                     "Reproduce with python -m chloride.backtest after primary data preparation. "
-                    "This appendix reads the committed earlier-year-summary.json receipt; the default "
+                    "This appendix reads the committed earlier-year and sampling-coverage receipts; the default "
                     "primary reproduction does not silently rerun or reselect exploratory models."
                 ),
             ],
@@ -472,6 +480,7 @@ def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
             "diagnostics-summary.json",
             "physical-source-summary.json",
             "historical-selection-summary.json",
+            "sampling-coverage.json",
             "prediction-source-audit.json",
         ]
     ]

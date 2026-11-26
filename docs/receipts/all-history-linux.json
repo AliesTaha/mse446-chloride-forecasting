@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "run_url": "https://github.com/AliesTaha/mse446-chloride-forecasting/actions/runs/45886072887",
+  "linux_receipt_sha256": "39acfcba7ebd80abcdb290677a3056536f66d00c0526a44773500ae9eb4b4072",
+  "provenance": {
+    "git_commit": "3253f71eb0f37e3a45fc98c55c0b1ef4f8796143",
+    "revision_source": "git",
+    "git_worktree_status": [],
+    "source_sha256": {
+      "PWQMN_2010_2018a.csv": "432c20f1f2dca17711a30f9cf65139c1d72f13288a44cf07b6e5e7a61c44cdfe",
+      "PWQMN_2019-2021Marn.csv": "befc9da868ade3a659f19ab5cf11b5e1bc563fa442f70066dab87251d4ee2584",
+      "PWQMN_March22_2021-2024.csv": "ba47814c86e6bea1b64417383a41b8c1908a888632b86ae8545c0eb15531ac99",
+      "PWQMN_2025.csv": "2a6cb2875f2079786d853ea62315152c236e90c4db1be97cf9f1104183614cde"
+    },
+    "feature_sha256": "537912b564f2323703ce6aef994ac55a46d524f1895e2639fda248e92322e4c8",
+    "audit_code_sha256": "b8ecb775f6b317a8e333b1682aa867740e3d21fcbb70837939b2feb3cadc67db"
+  },
+  "comparison": "All scientific fields match the local all-history audit with unchanged 1e-10 relative and 1e-12 absolute tolerances.",
+  "visits_reconciled": 50425,
+  "feature_rows_reconciled": 48168
+}

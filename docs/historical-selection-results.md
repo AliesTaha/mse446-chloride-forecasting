@@ -24,3 +24,9 @@ The protocol was committed before this extension ran. However, the dataset, feat
 Run the primary and exploratory reproduction commands, then `bash scripts/reproduce_historical_selection.sh`. The saved verifier checks chronology, complete candidate grids, recorded MAE winners, prediction hashes, identical cohorts, all outer metrics and the frozen reference. A fresh Linux run executed all fits and passed; its downloaded predictions passed an additional local verification with the original tolerances. See `receipts/historical-selection-reproduction.json` for the exact revision and workflow.
 
 The nine-page report includes this comparison in Appendix D. The ten-minute presentation retains its existing fixed-setting comparison, accurately labeled as such; this additional audit is supplementary evidence.
+
+## Observed sampling differs across years
+
+The same-cohort condition applies between methods within a year, not between years. The 2020 backtest has 1,129 visits, including 368 winter, 136 spring, zero summer and 625 autumn visits. Winter contributes 32.6% of observations, compared with 6.6% in 2019. Thus the large 2020 errors cannot be interpreted as a model-only deterioration under a stable sampling distribution. The data do not establish why monitoring changed or that the seasonal mix caused the error increase.
+
+`scripts/audit_sampling_coverage.py` reproduces annual station/visit/season counts separately for the original feature cohort and the earlier-year backtests; their eligibility rules differ. Its inputs are bound to the frozen feature checksum and the recorded backtest prediction checksum. The report reads `docs/receipts/sampling-coverage.json`; report generation alone does not rerun this audit.
