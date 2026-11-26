@@ -38,6 +38,30 @@ These are deliberately selected difficult cases, not representative examples. Li
 
 The same diagnostic passed a fresh Linux replay, with all scientific fields matching the reference under the original tolerances (`docs/receipts/station-model-error-linux.json`). The frozen evidence is `docs/receipts/station-model-error-audit.json`; `scripts/audit_station_model_errors.py` reproduces it as part of the station-model runner.
 
+## How common is gap extrapolation?
+
+The [whole-cohort diagnostic protocol](station-gap-protocol.md) was committed before its execution, after the three large errors had been inspected. For every forecast, it compares elapsed days with the minimum and maximum among that station's fitting feature rows. Boundaries are included in the within-range group. All 13,658 forecasts and original predictions are retained.
+
+| Gap relative to fitting range | Visits | Median MAE | Pooled Ridge MAE | Local Ridge MAE | Share of local squared error |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Below minimum | 229 | 22.089 | 37.074 | 21.286 | 0.23% |
+| Within range | 13,033 | 23.585 | 36.461 | 24.883 | 56.93% |
+| Above maximum | 396 | 18.517 | 49.879 | 83.236 | 42.84% |
+
+Errors are in mg/L. Above-range gaps account for **2.90% of visits but 42.84% of local Ridge squared error**. This is not a universal long-gap penalty: local Ridge's above-range MAE is lower than its within-range MAE in 2016 and 2019, on just 19 and 10 above-range visits respectively.
+
+| Forecast year | Above-range visits | All forecast visits | Above-range share of local squared error |
+| --- | ---: | ---: | ---: |
+| 2016 | 19 | 2,818 | 0.01% |
+| 2017 | 15 | 3,063 | 0.97% |
+| 2018 | 13 | 3,312 | 4.84% |
+| 2019 | 10 | 3,336 | 0.03% |
+| 2020 | 339 | 1,129 | 88.67% |
+
+The concentration in 2020 qualifies the pooled finding. Stations, seasons and targets differ between groups; these observed associations do not isolate the causal effect of the gap or establish why monitoring was interrupted. A one-dimensional range is not a test of joint feature novelty. The seasonal median's strong above-range result also warns against treating the gap as universally difficult for every method.
+
+`results/station-models/gap-coverage.csv` records each visit's bounds, membership and unchanged predictions. The companion JSON includes every group's metrics and error sums for each year and the pooled cohort, with empty-group errors represented as null. Counts and error sums must reconcile. The frozen reference is `docs/receipts/station-gap-coverage.json`; the station-model runner regenerates and compares it without refitting any additional model.
+
 ## Cohort and interpretation limits
 
 The extra requirement of 24 feature-eligible fitting rows removes 156 forecast visits from the existing 13,814-visit earlier-year cohort. It is applied equally to every comparator. Unlike the original pooled Ridge, neither Ridge variant here receives coordinates. Consequently, compare methods within this experiment; a difference from an older table can also reflect these cohort and feature changes.

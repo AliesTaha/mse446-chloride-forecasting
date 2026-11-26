@@ -1,0 +1,759 @@
+{
+  "status": "post-inspection descriptive gap diagnostic; predictions unchanged",
+  "pooled": {
+    "rows": 13658,
+    "stations": 422,
+    "groups": [
+      {
+        "gap_group": "below",
+        "rows": 229,
+        "stations": 140,
+        "metrics": {
+          "persistence": {
+            "mae": 21.05764192139738,
+            "rmse": 58.445044541355664,
+            "absolute_error_sum": 4822.2,
+            "squared_error_sum": 782223.5199999999,
+            "absolute_error_share": 0.011302699257186568,
+            "squared_error_share": 0.0020204344851665794
+          },
+          "seasonal_median": {
+            "mae": 22.088646288209603,
+            "rmse": 70.7438770168216,
+            "absolute_error_sum": 5058.299999999999,
+            "squared_error_sum": 1146075.415,
+            "absolute_error_share": 0.01581838642326309,
+            "squared_error_share": 0.006120353373717215
+          },
+          "ridge_pooled": {
+            "mae": 37.073852901560834,
+            "rmse": 75.00903554680801,
+            "absolute_error_sum": 8489.912314457431,
+            "squared_error_sum": 1288435.3897286684,
+            "absolute_error_share": 0.016863754046083024,
+            "squared_error_share": 0.004408751940054618
+          },
+          "ridge_station": {
+            "mae": 21.285541991740985,
+            "rmse": 55.37934724351754,
+            "absolute_error_sum": 4874.389116108686,
+            "squared_error_sum": 702313.7111560435,
+            "absolute_error_share": 0.013460188018291465,
+            "squared_error_share": 0.0023162909531809295
+          }
+        }
+      },
+      {
+        "gap_group": "within",
+        "rows": 13033,
+        "stations": 417,
+        "metrics": {
+          "persistence": {
+            "mae": 30.406456686871785,
+            "rmse": 163.01134912339458,
+            "absolute_error_sum": 396287.35,
+            "squared_error_sum": 346321998.35749996,
+            "absolute_error_share": 0.9288533732481924,
+            "squared_error_share": 0.8945280863624461
+          },
+          "seasonal_median": {
+            "mae": 23.58494207012967,
+            "rmse": 118.56423117363748,
+            "absolute_error_sum": 307382.55,
+            "squared_error_sum": 183211096.6175,
+            "absolute_error_share": 0.9612510044220368,
+            "squared_error_share": 0.9783969175233961
+          },
+          "ridge_pooled": {
+            "mae": 36.46124179922358,
+            "rmse": 145.37322714277062,
+            "absolute_error_sum": 475199.36436928087,
+            "squared_error_sum": 275431278.5893534,
+            "absolute_error_share": 0.9439019988383324,
+            "squared_error_share": 0.9424672696147045
+          },
+          "ridge_station": {
+            "mae": 24.88284164138126,
+            "rmse": 115.0827586313318,
+            "absolute_error_sum": 324298.07511212194,
+            "squared_error_sum": 172609590.70859438,
+            "absolute_error_share": 0.8955200253819537,
+            "squared_error_share": 0.5692812585596062
+          }
+        }
+      },
+      {
+        "gap_group": "above",
+        "rows": 396,
+        "stations": 350,
+        "metrics": {
+          "persistence": {
+            "mae": 64.47449494949495,
+            "rmse": 318.0268650506422,
+            "absolute_error_sum": 25531.9,
+            "squared_error_sum": 40051870.41,
+            "absolute_error_share": 0.05984392749462108,
+            "squared_error_share": 0.10345147915238719
+          },
+          "seasonal_median": {
+            "mae": 18.51666666666667,
+            "rmse": 85.5646767160091,
+            "absolute_error_sum": 7332.6,
+            "squared_error_sum": 2899240.3049999997,
+            "absolute_error_share": 0.022930609154699994,
+            "squared_error_share": 0.015482729102886896
+          },
+          "ridge_pooled": {
+            "mae": 49.87915442562118,
+            "rmse": 198.00273702881142,
+            "absolute_error_sum": 19752.14515254599,
+            "squared_error_sum": 15525213.212876657,
+            "absolute_error_share": 0.03923424711558448,
+            "squared_error_share": 0.05312397844524107
+          },
+          "ridge_station": {
+            "mae": 83.23571146405035,
+            "rmse": 572.7266582293794,
+            "absolute_error_sum": 32961.34173976394,
+            "squared_error_sum": 129894266.71845053,
+            "absolute_error_share": 0.091019786599755,
+            "squared_error_share": 0.4284024504872129
+          }
+        }
+      }
+    ]
+  },
+  "folds": [
+    {
+      "forecast_year": 2016,
+      "rows": 2818,
+      "stations": 369,
+      "groups": [
+        {
+          "gap_group": "below",
+          "rows": 52,
+          "stations": 44,
+          "metrics": {
+            "persistence": {
+              "mae": 7.440384615384615,
+              "rmse": 16.31341472531119,
+              "absolute_error_sum": 386.9,
+              "squared_error_sum": 13838.629999999997,
+              "absolute_error_share": 0.004157879041076384,
+              "squared_error_share": 9.050929186679012e-05
+            },
+            "seasonal_median": {
+              "mae": 11.013461538461538,
+              "rmse": 20.49303587150448,
+              "absolute_error_sum": 572.6999999999999,
+              "squared_error_sum": 21838.155000000002,
+              "absolute_error_share": 0.008178244897522035,
+              "squared_error_share": 0.0003741853886849737
+            },
+            "ridge_pooled": {
+              "mae": 20.862119663374678,
+              "rmse": 30.47764068479163,
+              "absolute_error_sum": 1084.8302224954832,
+              "squared_error_sum": 48302.10224898584,
+              "absolute_error_share": 0.010322317117050346,
+              "squared_error_share": 0.00046411759172331
+            },
+            "ridge_station": {
+              "mae": 11.58762070440989,
+              "rmse": 20.257238440568504,
+              "absolute_error_sum": 602.5562766293143,
+              "squared_error_sum": 21338.496880378407,
+              "absolute_error_share": 0.007638759462571729,
+              "squared_error_share": 0.00032171489591921785
+            }
+          }
+        },
+        {
+          "gap_group": "within",
+          "rows": 2747,
+          "stations": 369,
+          "metrics": {
+            "persistence": {
+              "mae": 33.62393520203859,
+              "rmse": 235.9043691426613,
+              "absolute_error_sum": 92364.95,
+              "squared_error_sum": 152872943.68249997,
+              "absolute_error_share": 0.9926138271777415,
+              "squared_error_share": 0.9998404378392053
+            },
+            "seasonal_median": {
+              "mae": 25.167291590826355,
+              "rmse": 145.70360843105055,
+              "absolute_error_sum": 69134.55,
+              "squared_error_sum": 58317550.52750001,
+              "absolute_error_share": 0.9872521054303861,
+              "squared_error_share": 0.9992407926076257
+            },
+            "ridge_pooled": {
+              "mae": 37.644473163534265,
+              "rmse": 194.56604543823804,
+              "absolute_error_sum": 103409.36778022863,
+              "squared_error_sum": 103990283.76494245,
+              "absolute_error_share": 0.9839551525820924,
+              "squared_error_share": 0.999205372362899
+            },
+            "ridge_station": {
+              "mae": 28.41271030033123,
+              "rmse": 155.35131680346146,
+              "absolute_error_sum": 78049.71519500989,
+              "squared_error_sum": 66296184.89466826,
+              "absolute_error_share": 0.9894561282010966,
+              "squared_error_share": 0.9995301141779014
+            }
+          }
+        },
+        {
+          "gap_group": "above",
+          "rows": 19,
+          "stations": 19,
+          "metrics": {
+            "persistence": {
+              "mae": 15.810526315789469,
+              "rmse": 23.57295506563222,
+              "absolute_error_sum": 300.3999999999999,
+              "squared_error_sum": 10558.0,
+              "absolute_error_share": 0.003228293781182077,
+              "squared_error_share": 6.905286892774576e-05
+            },
+            "seasonal_median": {
+              "mae": 16.842105263157894,
+              "rmse": 34.389869989500355,
+              "absolute_error_sum": 320.0,
+              "squared_error_sum": 22470.600000000002,
+              "absolute_error_share": 0.004569649672091935,
+              "squared_error_share": 0.0003850220036896235
+            },
+            "ridge_pooled": {
+              "mae": 31.65330617922521,
+              "rmse": 42.548527307690485,
+              "absolute_error_sum": 601.412817405279,
+              "squared_error_sum": 34397.16634501238,
+              "absolute_error_share": 0.005722530300857131,
+              "squared_error_share": 0.00033051004537775424
+            },
+            "ridge_station": {
+              "mae": 12.061021999207497,
+              "rmse": 22.743171392607856,
+              "absolute_error_sum": 229.15941798494245,
+              "squared_error_sum": 9827.785054877191,
+              "absolute_error_share": 0.0029051123363316865,
+              "squared_error_share": 0.00014817092617960405
+            }
+          }
+        }
+      ]
+    },
+    {
+      "forecast_year": 2017,
+      "rows": 3063,
+      "stations": 385,
+      "groups": [
+        {
+          "gap_group": "below",
+          "rows": 41,
+          "stations": 36,
+          "metrics": {
+            "persistence": {
+              "mae": 19.16341463414634,
+              "rmse": 37.821103284522735,
+              "absolute_error_sum": 785.6999999999999,
+              "squared_error_sum": 58647.869999999995,
+              "absolute_error_share": 0.009737893630522725,
+              "squared_error_share": 0.0016433404050581084
+            },
+            "seasonal_median": {
+              "mae": 12.476829268292683,
+              "rmse": 25.483604245982427,
+              "absolute_error_sum": 511.55,
+              "squared_error_sum": 26625.977499999997,
+              "absolute_error_share": 0.009013620425351964,
+              "squared_error_share": 0.0015779774570421731
+            },
+            "ridge_pooled": {
+              "mae": 36.30959315871346,
+              "rmse": 53.298083761837624,
+              "absolute_error_sum": 1488.693319507252,
+              "squared_error_sum": 116468.11504003823,
+              "absolute_error_share": 0.014854224601473965,
+              "squared_error_share": 0.004090022832577332
+            },
+            "ridge_station": {
+              "mae": 14.225872376714916,
+              "rmse": 25.375935513189347,
+              "absolute_error_sum": 583.2607674453116,
+              "squared_error_sum": 26401.462229951318,
+              "absolute_error_share": 0.008360662203592701,
+              "squared_error_share": 0.001234997992990796
+            }
+          }
+        },
+        {
+          "gap_group": "within",
+          "rows": 3007,
+          "stations": 383,
+          "metrics": {
+            "persistence": {
+              "mae": 26.405653475224476,
+              "rmse": 108.79706894722158,
+              "absolute_error_sum": 79401.8,
+              "squared_error_sum": 35593264.25,
+              "absolute_error_share": 0.9840986158483384,
+              "squared_error_share": 0.9973397037255622
+            },
+            "seasonal_median": {
+              "mae": 18.686165613568342,
+              "rmse": 74.84772769566126,
+              "absolute_error_sum": 56189.3,
+              "squared_error_sum": 16845762.3,
+              "absolute_error_share": 0.990067485419273,
+              "squared_error_share": 0.9983570802645994
+            },
+            "ridge_pooled": {
+              "mae": 32.74569319284468,
+              "rmse": 97.09934072084685,
+              "absolute_error_sum": 98466.29943088397,
+              "squared_error_sum": 28350843.879048288,
+              "absolute_error_share": 0.9824995573342555,
+              "squared_error_share": 0.9955995144961414
+            },
+            "ridge_station": {
+              "mae": 22.793603336282793,
+              "rmse": 83.85545560024781,
+              "absolute_error_sum": 68540.36523220236,
+              "squared_error_sum": 21144434.463812873,
+              "absolute_error_share": 0.9824813754013447,
+              "squared_error_share": 0.9890866611209839
+            }
+          }
+        },
+        {
+          "gap_group": "above",
+          "rows": 15,
+          "stations": 15,
+          "metrics": {
+            "persistence": {
+              "mae": 33.15333333333333,
+              "rmse": 49.188975729662566,
+              "absolute_error_sum": 497.29999999999995,
+              "squared_error_sum": 36293.33,
+              "absolute_error_share": 0.00616349052113905,
+              "squared_error_share": 0.001016955869379529
+            },
+            "seasonal_median": {
+              "mae": 3.4766666666666657,
+              "rmse": 8.547134022583242,
+              "absolute_error_sum": 52.149999999999984,
+              "squared_error_sum": 1095.8024999999998,
+              "absolute_error_share": 0.000918894155375046,
+              "squared_error_share": 6.494227835843608e-05
+            },
+            "ridge_pooled": {
+              "mae": 17.68029975727308,
+              "rmse": 24.277262968772813,
+              "absolute_error_sum": 265.2044963590962,
+              "squared_error_sum": 8840.782458824217,
+              "absolute_error_share": 0.002646218064270429,
+              "squared_error_share": 0.00031046267128140466
+            },
+            "ridge_station": {
+              "mae": 42.59216191817982,
+              "rmse": 117.44531368249037,
+              "absolute_error_sum": 638.8824287726973,
+              "squared_error_sum": 206901.02558967838,
+              "absolute_error_share": 0.009157962395062396,
+              "squared_error_share": 0.009678340886025283
+            }
+          }
+        }
+      ]
+    },
+    {
+      "forecast_year": 2018,
+      "rows": 3312,
+      "stations": 406,
+      "groups": [
+        {
+          "gap_group": "below",
+          "rows": 46,
+          "stations": 43,
+          "metrics": {
+            "persistence": {
+              "mae": 20.34565217391305,
+              "rmse": 40.90964859084085,
+              "absolute_error_sum": 935.9000000000002,
+              "squared_error_sum": 76985.57,
+              "absolute_error_share": 0.009807445442875484,
+              "squared_error_share": 0.001137724000800805
+            },
+            "seasonal_median": {
+              "mae": 19.39673913043478,
+              "rmse": 31.62583475440677,
+              "absolute_error_sum": 892.2499999999999,
+              "squared_error_sum": 46008.89749999999,
+              "absolute_error_share": 0.011724272957105387,
+              "squared_error_share": 0.0015041463609377448
+            },
+            "ridge_pooled": {
+              "mae": 36.53814957184994,
+              "rmse": 52.07296384701704,
+              "absolute_error_sum": 1680.7548803050975,
+              "squared_error_sum": 124733.30393538621,
+              "absolute_error_share": 0.01529376469565299,
+              "squared_error_share": 0.0026872010178798935
+            },
+            "ridge_station": {
+              "mae": 21.525234539424314,
+              "rmse": 36.40698610059889,
+              "absolute_error_sum": 990.1607888135185,
+              "squared_error_sum": 60971.55729874324,
+              "absolute_error_share": 0.01291934298012341,
+              "squared_error_share": 0.0016866107452577414
+            }
+          }
+        },
+        {
+          "gap_group": "within",
+          "rows": 3253,
+          "stations": 405,
+          "metrics": {
+            "persistence": {
+              "mae": 28.459176145096837,
+              "rmse": 140.8541143937722,
+              "absolute_error_sum": 92577.70000000001,
+              "squared_error_sum": 64539134.655,
+              "absolute_error_share": 0.9701364910534176,
+              "squared_error_share": 0.9537855274424606
+            },
+            "seasonal_median": {
+              "mae": 22.595665539501997,
+              "rmse": 92.91535244815914,
+              "absolute_error_sum": 73503.7,
+              "squared_error_sum": 28084003.630000003,
+              "absolute_error_share": 0.965847511523886,
+              "squared_error_share": 0.9181365813129281
+            },
+            "ridge_pooled": {
+              "mae": 32.607218556379394,
+              "rmse": 115.43756746496452,
+              "absolute_error_sum": 106071.28196390216,
+              "squared_error_sum": 43348931.43818845,
+              "absolute_error_share": 0.9651789480615441,
+              "squared_error_share": 0.9338908616182245
+            },
+            "ridge_station": {
+              "mae": 22.778820006322835,
+              "rmse": 102.74350657689601,
+              "absolute_error_sum": 74099.50148056819,
+              "squared_error_sum": 34339410.15151034,
+              "absolute_error_share": 0.9668297160411173,
+              "squared_error_share": 0.9499055086221968
+            }
+          }
+        },
+        {
+          "gap_group": "above",
+          "rows": 13,
+          "stations": 13,
+          "metrics": {
+            "persistence": {
+              "mae": 147.22307692307692,
+              "rmse": 484.3851495214558,
+              "absolute_error_sum": 1913.9,
+              "squared_error_sum": 3050176.65,
+              "absolute_error_share": 0.020056063503707002,
+              "squared_error_share": 0.04507674855673857
+            },
+            "seasonal_median": {
+              "mae": 131.29615384615386,
+              "rmse": 434.83268997308693,
+              "absolute_error_sum": 1706.8500000000001,
+              "squared_error_sum": 2458033.0874999994,
+              "absolute_error_share": 0.0224282155190085,
+              "squared_error_share": 0.08035927232613417
+            },
+            "ridge_pooled": {
+              "mae": 165.07774943475482,
+              "rmse": 475.8709694257053,
+              "absolute_error_sum": 2146.0107426518125,
+              "squared_error_sum": 2943891.334048087,
+              "absolute_error_share": 0.019527287242802838,
+              "squared_error_share": 0.06342193736389559
+            },
+            "ridge_station": {
+              "mae": 119.3897799041693,
+              "rmse": 366.8956568102037,
+              "absolute_error_sum": 1552.0671387542009,
+              "squared_error_sum": 1749961.4988204804,
+              "absolute_error_share": 0.020250940978759298,
+              "squared_error_share": 0.0484078806325454
+            }
+          }
+        }
+      ]
+    },
+    {
+      "forecast_year": 2019,
+      "rows": 3336,
+      "stations": 411,
+      "groups": [
+        {
+          "gap_group": "below",
+          "rows": 75,
+          "stations": 44,
+          "metrics": {
+            "persistence": {
+              "mae": 32.25066666666666,
+              "rmse": 90.55973056497022,
+              "absolute_error_sum": 2418.7999999999997,
+              "squared_error_sum": 615079.8600000001,
+              "absolute_error_share": 0.025620764385993526,
+              "squared_error_share": 0.00880908692749437
+            },
+            "seasonal_median": {
+              "mae": 36.574000000000005,
+              "rmse": 116.51897313313398,
+              "absolute_error_sum": 2743.05,
+              "squared_error_sum": 1018250.3324999999,
+              "absolute_error_share": 0.03666296880429843,
+              "squared_error_share": 0.02060046816146372
+            },
+            "ridge_pooled": {
+              "mae": 48.71618805224117,
+              "rmse": 113.33821168055985,
+              "absolute_error_sum": 3653.714103918088,
+              "squared_error_sum": 963416.2670210544,
+              "absolute_error_share": 0.031797724502343944,
+              "squared_error_share": 0.015175576092251163
+            },
+            "ridge_station": {
+              "mae": 31.16483504322355,
+              "rmse": 85.76000005752857,
+              "absolute_error_sum": 2337.3626282417663,
+              "squared_error_sum": 551608.3207400476,
+              "absolute_error_share": 0.03159100743009297,
+              "squared_error_share": 0.0157187429863053
+            }
+          }
+        },
+        {
+          "gap_group": "within",
+          "rows": 3251,
+          "stations": 411,
+          "metrics": {
+            "persistence": {
+              "mae": 28.24374038757305,
+              "rmse": 145.8993185715519,
+              "absolute_error_sum": 91820.4,
+              "squared_error_sum": 69202772.88000001,
+              "absolute_error_share": 0.9725933662260956,
+              "squared_error_share": 0.9911123442142455
+            },
+            "seasonal_median": {
+              "mae": 22.14255613657336,
+              "rmse": 122.02561182304086,
+              "absolute_error_sum": 71985.45,
+              "squared_error_sum": 48408202.5575,
+              "absolute_error_share": 0.9621407949958566,
+              "squared_error_share": 0.9793580259297047
+            },
+            "ridge_pooled": {
+              "mae": 34.158605667410775,
+              "rmse": 138.6701646596839,
+              "absolute_error_sum": 111049.62702475244,
+              "squared_error_sum": 62514826.75648425,
+              "absolute_error_share": 0.9664482074376037,
+              "squared_error_share": 0.984723367055409
+            },
+            "ridge_station": {
+              "mae": 21.978432201082075,
+              "rmse": 103.06101007852541,
+              "absolute_error_sum": 71451.88308571783,
+              "squared_error_sum": 34530729.91661764,
+              "absolute_error_share": 0.9657196286880855,
+              "squared_error_share": 0.9839947083478239
+            }
+          }
+        },
+        {
+          "gap_group": "above",
+          "rows": 10,
+          "stations": 10,
+          "metrics": {
+            "persistence": {
+              "mae": 16.860000000000003,
+              "rmse": 23.42208359646938,
+              "absolute_error_sum": 168.60000000000002,
+              "squared_error_sum": 5485.9400000000005,
+              "absolute_error_share": 0.0017858693879107448,
+              "squared_error_share": 7.856885826015904e-05
+            },
+            "seasonal_median": {
+              "mae": 8.950000000000001,
+              "rmse": 14.32332014583211,
+              "absolute_error_sum": 89.50000000000001,
+              "squared_error_sum": 2051.575,
+              "absolute_error_share": 0.0011962361998449573,
+              "squared_error_share": 4.150590883146599e-05
+            },
+            "ridge_pooled": {
+              "mae": 20.155100122881123,
+              "rmse": 25.328955304758765,
+              "absolute_error_sum": 201.55100122881123,
+              "squared_error_sum": 6415.559768304671,
+              "absolute_error_share": 0.0017540680600522992,
+              "squared_error_share": 0.00010105685233999176
+            },
+            "ridge_station": {
+              "mae": 19.898126531808533,
+              "rmse": 31.710690088429818,
+              "absolute_error_sum": 198.98126531808532,
+              "squared_error_sum": 10055.67865884441,
+              "absolute_error_share": 0.0026893638818215656,
+              "squared_error_share": 0.0002865486658707229
+            }
+          }
+        }
+      ]
+    },
+    {
+      "forecast_year": 2020,
+      "rows": 1129,
+      "stations": 371,
+      "groups": [
+        {
+          "gap_group": "below",
+          "rows": 15,
+          "stations": 13,
+          "metrics": {
+            "persistence": {
+              "mae": 19.660000000000004,
+              "rmse": 34.323548767573556,
+              "absolute_error_sum": 294.90000000000003,
+              "squared_error_sum": 17671.59,
+              "absolute_error_share": 0.004675823818637019,
+              "squared_error_share": 0.0002893144473349364
+            },
+            "seasonal_median": {
+              "mae": 22.583333333333336,
+              "rmse": 47.15368667099813,
+              "absolute_error_sum": 338.75000000000006,
+              "squared_error_sum": 33352.0525,
+              "absolute_error_share": 0.008051596771279985,
+              "squared_error_share": 0.0010421044793524617
+            },
+            "ridge_pooled": {
+              "mae": 38.794652548767345,
+              "rmse": 48.65908718365894,
+              "absolute_error_sum": 581.9197882315102,
+              "squared_error_sum": 35515.60148320383,
+              "absolute_error_share": 0.007936423429043079,
+              "squared_error_share": 0.0007132566853187266
+            },
+            "ridge_station": {
+              "mae": 24.069910331918358,
+              "rmse": 52.91116706765711,
+              "absolute_error_sum": 361.04865497877535,
+              "squared_error_sum": 41993.87400692284,
+              "absolute_error_share": 0.005743702997201934,
+              "squared_error_share": 0.0002911018683107294
+            }
+          }
+        },
+        {
+          "gap_group": "within",
+          "rows": 775,
+          "stations": 321,
+          "metrics": {
+            "persistence": {
+              "mae": 51.770967741935486,
+              "rmse": 176.39355883931816,
+              "absolute_error_sum": 40122.5,
+              "squared_error_sum": 24113882.89,
+              "absolute_error_share": 0.6361673148974696,
+              "squared_error_share": 0.39478590785660655
+            },
+            "seasonal_median": {
+              "mae": 47.18651612903225,
+              "rmse": 201.78422714822497,
+              "absolute_error_sum": 36569.549999999996,
+              "squared_error_sum": 31555577.6025,
+              "absolute_error_share": 0.8692052271798137,
+              "squared_error_share": 0.9859725655001131
+            },
+            "ridge_pooled": {
+              "mae": 72.51972667034025,
+              "rmse": 219.16672914058051,
+              "absolute_error_sum": 56202.78816951369,
+              "squared_error_sum": 37226392.75068995,
+              "absolute_error_share": 0.7665130724659565,
+              "squared_error_share": 0.7476143551246696
+            },
+            "ridge_station": {
+              "mae": 41.492400153062825,
+              "rmse": 145.01982637305593,
+              "absolute_error_sum": 32156.61011862369,
+              "squared_error_sum": 16298831.28198525,
+              "absolute_error_share": 0.511559911306277,
+              "squared_error_share": 0.1129836279616665
+            }
+          }
+        },
+        {
+          "gap_group": "above",
+          "rows": 339,
+          "stations": 335,
+          "metrics": {
+            "persistence": {
+              "mae": 66.81917404129793,
+              "rmse": 330.1441380486796,
+              "absolute_error_sum": 22651.699999999997,
+              "squared_error_sum": 36949356.49,
+              "absolute_error_share": 0.3591568612838933,
+              "squared_error_share": 0.6049247776960588
+            },
+            "seasonal_median": {
+              "mae": 15.233333333333333,
+              "rmse": 35.01323980513539,
+              "absolute_error_sum": 5164.099999999999,
+              "squared_error_sum": 415589.24,
+              "absolute_error_share": 0.12274317604890615,
+              "squared_error_share": 0.012985330020534275
+            },
+            "ridge_pooled": {
+              "mae": 48.78456075192032,
+              "rmse": 192.26693257965155,
+              "absolute_error_sum": 16537.96609490099,
+              "squared_error_sum": 12531668.370256428,
+              "absolute_error_share": 0.22555050410500055,
+              "squared_error_share": 0.25167238819001164
+            },
+            "ridge_station": {
+              "mae": 89.50516663402365,
+              "rmse": 614.2782913822532,
+              "absolute_error_sum": 30342.25148893402,
+              "squared_error_sum": 127917520.73032662,
+              "absolute_error_share": 0.48269638569652124,
+              "squared_error_share": 0.8867252701700226
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "git_commit": "ace0a5df8283640166a8c4a88ef9460db8b9cdbb",
+    "revision_source": "git",
+    "git_worktree_status": [],
+    "prediction_sha256": "1cb8d06426a97c4ee05648fca6a18aea9b7af93b182950cbf7ef060db9e439f6",
+    "summary_sha256": "4845da903af7732add8d0aa7f17fe9008fa5f92dffbf333e5cb9a74404390f40",
+    "rows_sha256": "e5f571b0654b3fe5de3ac29bce2aea7cf224455eb015692696e46f2fb2ae0a6b",
+    "protocol_sha256": "715358e1947ef4bc92d0fd5a2204c20b6c518bf08dbfcd88d30bfd557dab70ae",
+    "script_sha256": "b0f23978aafa451aec3fa4f603e5872ff38db790a16ed1ab8cf666963269c083"
+  },
+  "limits": "Groups differ in stations and years; error differences are not causal gap effects. Univariate fitting ranges do not describe joint novelty or explain sampling interruptions. No retuning, refitting or row deletion."
+}

@@ -10,6 +10,9 @@ on:
       - src/chloride/verify_station_models.py
       - scripts/reproduce_station_models.sh
       - scripts/audit_station_model_errors.py
+      - scripts/audit_station_gap_coverage.py
+      - docs/station-gap-protocol.md
+      - docs/receipts/station-gap-coverage.json
       - docs/receipts/station-model-error-audit.json
       - docs/station-model-protocol.md
       - docs/receipts/station-model-summary.json
@@ -88,6 +91,8 @@ jobs:
             results/station-models/summary.json
             results/station-models/verification.json
             results/station-models/error-audit.json
+            results/station-models/gap-coverage.json
+            results/station-models/gap-coverage.csv
             results/station-models/predictions.csv
             results/weather/summary.json
             results/weather/verification.json

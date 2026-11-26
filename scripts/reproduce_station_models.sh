@@ -7,3 +7,4 @@ uv run python -m chloride.download
 uv run python -m chloride.station_models
 uv run python -m chloride.verify_station_models
 uv run python scripts/audit_station_model_errors.py
+uv run python scripts/audit_station_gap_coverage.py

@@ -127,6 +127,13 @@ def main():
         },
         "limits": "Groups differ in stations and years; error differences are not causal gap effects. Univariate fitting ranges do not describe joint novelty or explain sampling interruptions. No retuning, refitting or row deletion.",
     }
+    reference = json.loads(Path("docs/receipts/station-gap-coverage.json").read_text())
+    differences = compare_values(
+        {k: v for k, v in result.items() if k != "provenance"},
+        {k: v for k, v in reference.items() if k != "provenance"},
+    )
+    if differences:
+        raise ValueError(f"Gap diagnostic differs from the frozen reference: {differences}")
     (OUT / "gap-coverage.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     for group in result["pooled"]["groups"]:
         print(group["gap_group"], group["rows"], group["metrics"]["ridge_station"])
