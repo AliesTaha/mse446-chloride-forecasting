@@ -1,6 +1,9 @@
 import io
+import shutil
 import subprocess
 import zipfile
+
+import pytest
 
 from chloride.provenance import code_provenance
 
@@ -32,6 +35,7 @@ def test_plain_copy_has_explicitly_unavailable_revision(tmp_path):
     }
 
 
+@pytest.mark.skipif(shutil.which("git") is None, reason="This fixture creates a Git repository")
 def test_git_archive_expands_revision_and_runs_without_git_directory(tmp_path):
     checkout = tmp_path / "checkout"
     checkout.mkdir()
@@ -59,6 +63,7 @@ def test_git_archive_expands_revision_and_runs_without_git_directory(tmp_path):
     assert code_provenance(checkout)["git_worktree_status"] == [" M SOURCE_REVISION"]
 
 
+@pytest.mark.skipif(shutil.which("git") is None, reason="This fixture creates a Git repository")
 def test_nested_copy_does_not_claim_parent_repository_revision(tmp_path):
     git(tmp_path, "init")
     (tmp_path / "tracked").write_text("parent project")
