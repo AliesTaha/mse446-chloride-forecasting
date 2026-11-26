@@ -54,3 +54,24 @@ def test_classifier_and_regressors_share_cohort_and_distinct_threshold_rules():
     assert comparison["boosting"]["false_positive"] == 0
     assert comparison["classifier"]["false_positive"] == 1
     assert all(row["visits"] == 3 and row["events"] == 1 for row in comparison.values())
+
+
+@pytest.mark.parametrize("labels", [[np.nan], [None], [2], [-1], ["False"]])
+def test_event_metrics_reject_missing_or_nonbinary_labels(labels):
+    with pytest.raises(ValueError, match="observed binary"):
+        event_metrics(labels, [0.5])
+
+
+@pytest.mark.parametrize("threshold", [np.nan, np.inf, -0.1, 1.1, True, "0.5"])
+def test_event_metrics_reject_invalid_decision_threshold(threshold):
+    with pytest.raises(ValueError, match="Decision threshold"):
+        event_metrics([True], [0.5], threshold)
+
+
+def test_event_metrics_requires_vectors_and_accepts_binary_integer_labels():
+    for labels, probabilities in [(True, 0.5), ([[True]], [[0.5]]), ([], [])]:
+        with pytest.raises(ValueError, match="nonempty vectors"):
+            event_metrics(labels, probabilities)
+    assert event_metrics([0, 1], [0.0, 1.0]) == event_metrics([False, True], [0.0, 1.0])
+    assert event_metrics([0, 1], [0.0, 1.0], 0.0)["false_positive"] == 1
+    assert event_metrics([0, 1], [0.0, 1.0], 1.0)["true_positive"] == 1

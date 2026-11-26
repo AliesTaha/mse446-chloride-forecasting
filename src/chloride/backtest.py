@@ -5,6 +5,7 @@ therefore describe stability and ablation effects, not historical selection skil
 """
 
 import json
+from numbers import Real
 from pathlib import Path
 
 import numpy as np
@@ -58,10 +59,22 @@ def regressor(params: dict, loss: str = "squared_error"):
 
 
 def event_metrics(truth, probability, threshold=0.5):
-    truth = np.asarray(truth, dtype=bool)
+    # Validate before boolean conversion: bool(NaN) is True, which would turn
+    # missing outcomes into observed exceedances without an error.
+    truth = np.asarray(truth)
     probability = np.asarray(probability, dtype=float)
-    if len(truth) == 0 or truth.shape != probability.shape:
-        raise ValueError("Event labels and probabilities must have matching nonempty shapes")
+    if truth.ndim != 1 or truth.size == 0 or truth.shape != probability.shape:
+        raise ValueError("Event labels and probabilities must be matching nonempty vectors")
+    if not np.isin(truth, [False, True]).all():
+        raise ValueError("Event labels must be observed binary values (0/1 or False/True)")
+    if (
+        isinstance(threshold, (bool, np.bool_))
+        or not isinstance(threshold, Real)
+        or not np.isfinite(threshold)
+        or not 0 <= threshold <= 1
+    ):
+        raise ValueError("Decision threshold must be a finite number in [0, 1]")
+    truth = truth.astype(bool)
     if not np.isfinite(probability).all() or ((probability < 0) | (probability > 1)).any():
         raise ValueError("Probabilities must lie in [0, 1]")
     alarm = probability >= threshold
