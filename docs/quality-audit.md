@@ -301,3 +301,10 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - If receipt publication fails, only the newly linked ZIP is rolled back; a concurrently created receipt is preserved. Normal error paths clean up staging files. This does not claim a two-file transaction across abrupt process termination.
 - Four real-miniature-Git tests cover successful publication/hash matching, refusal to replace an existing artifact, missing-required-file failure without a final ZIP, and a simulated receipt collision. Tests skip when Git is unavailable; scientific archive reproduction remains independent of Git installation.
 - All 81 tests, lint and formatting checks pass. Scientific data, model calculations and delivered report/slide contents are unchanged.
+
+### Pass 38: geographic-block uncertainty sensitivity
+
+- Committed the exploratory protocol before execution, then evaluated all eight combinations of 1- and 2-degree cells and shifted boundaries. All 10,630 visits at 416 stations are retained with exact coordinate joins. Whole-cell paired bootstrap draws preserve visit weighting.
+- The observed median-minus-boosting MAE difference remains -2.075 mg/L. One of eight intervals includes zero (2-degree cells, latitude origin 0 and longitude origin 1); all partitions are reported. Angular cells do not establish hydrological connectivity, a dependence range or independent blocks. This extension does not replace the primary hypothesis test.
+- Added analytical unequal-cell-size, row-order, missing-coordinate, conflicting-coordinate and single-cell checks. All 85 tests and lint pass. The complete runner now verifies the spatial result against its committed reference; fresh Linux confirmation is pending.
+- Integrated the qualification into the nine-page report and README. Visually reviewed the revised uncertainty page with both charts intact. The presentation retains its original station interval and spatial limitation; the evidence map explicitly identifies the supplementary result rather than claiming a slide update.

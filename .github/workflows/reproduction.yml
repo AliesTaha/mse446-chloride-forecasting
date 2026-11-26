@@ -21,6 +21,7 @@ on:
       - scripts/audit_prediction_sources.py
       - scripts/audit_all_history.py
       - scripts/audit_sampling_coverage.py
+      - scripts/audit_spatial_uncertainty.py
       - docs/source-snapshots/physical/**
       - uv.lock
 
@@ -63,6 +64,7 @@ jobs:
             results/exploratory/prediction-source-audit.json
             results/exploratory/all-history-audit.json
             results/exploratory/sampling-coverage.json
+            results/exploratory/spatial-uncertainty.json
             results/historical-selection/summary.json
             results/historical-selection/verification.json
             results/historical-selection/predictions.csv

@@ -20,6 +20,8 @@ REQUIRED = [
     "scripts/reproduce.sh",
     "scripts/reproduce_all.sh",
     "scripts/audit_sampling_coverage.py",
+    "scripts/audit_spatial_uncertainty.py",
+    "docs/receipts/spatial-uncertainty.json",
     "docs/receipts/sampling-coverage.json",
     "scripts/reproduce_exploratory.sh",
     "scripts/reproduce_historical_selection.sh",

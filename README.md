@@ -6,7 +6,7 @@ For the prepared slides, report and recording checklist, see [Start here](docs/s
 
 ## Main result
 
-On 10,630 held-out visits at 416 stations (2023–2025), the station-season median achieved **22.50 mg/L MAE**, compared with **24.58 mg/L** for histogram gradient boosting. The proposed 5% improvement hypothesis was **not supported**. Boosting had lower RMSE and higher recall above 120 mg/L, with more false alarms. See the generated technical report for uncertainty, sensitivity analyses, and limitations.
+On 10,630 held-out visits at 416 stations (2023–2025), the station-season median achieved **22.50 mg/L MAE**, compared with **24.58 mg/L** for histogram gradient boosting. The proposed 5% improvement hypothesis was **not supported**. Boosting had lower RMSE and higher recall above 120 mg/L, with more false alarms. A later geographic-block sensitivity found that one of eight intervals included zero: the observed error ranking is unchanged, but uncertainty depends on the spatial grouping. See the generated technical report and `docs/experiment-plan.md` for all partitions and limitations.
 
 ## Reproduce
 

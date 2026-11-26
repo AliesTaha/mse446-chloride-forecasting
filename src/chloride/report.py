@@ -242,6 +242,8 @@ def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
     result = json.loads((root / "evaluation.json").read_text())
     frozen = json.loads((root / "frozen-config.json").read_text())
     audit = json.loads((root / "data-audit.json").read_text())["primary"]
+    spatial = json.loads((receipts / "spatial-uncertainty.json").read_text())
+    crossing = sum(row["ci95_low"] <= 0 <= row["ci95_high"] for row in spatial["partitions"])
     primary = result["primary"]
     metrics = primary["metrics"]
     out = root / "figures"
@@ -427,7 +429,8 @@ def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
         (
             "Uncertainty and error analysis",
             [
-                "The uncertainty procedure resamples entire stations with replacement, preserving paired predictions and within-station temporal dependence. Each replicate recomputes the visit-weighted mean error difference. There are 2,000 replicates with seed 446. Spatial dependence between stations is not modeled, and these are conditional intervals for this fitted comparison rather than uncertainty over all possible model-selection procedures.",
+                "The primary bootstrap resamples whole stations, preserving paired observations within stations, and recomputes visit-weighted error differences (2,000 draws; seed 446). Its intervals condition on the fitted models; they do not capture between-station dependence or uncertainty across model-selection procedures.",
+                f"Exploratory geographic resampling used 1- and 2-degree cells with shifted boundaries: {crossing} of {len(spatial['partitions'])} intervals included zero. The MAE difference is unchanged, but interval evidence depends on grouping. Angular cells are not hydrological regions or estimated dependence ranges. All partitions appear in docs/experiment-plan.md; the primary interval is retained.",
                 f"Boosting had lower RMSE ({metrics['boosting']['rmse']:.2f} mg/L) than the station-season median ({metrics['seasonal_median']['rmse']:.2f}), despite higher MAE. Equal-station macro MAE also favored the median ({metrics['seasonal_median']['macro_station_mae']:.2f} versus {metrics['boosting']['macro_station_mae']:.2f}). Different metrics therefore support different priorities.",
                 f"Winter boosting MAE was {winter_boost['mae']:.2f} mg/L versus {winter_median['mae']:.2f} for the median. There were {int(winter_boost['n']):,} test visits in winter, compared with {int(summer_boost['n']):,} in summer. Errors are conditional on observed visits; irregular sampling can miss short-lived peaks. Seasonal comparisons are descriptive, not causal evidence about road salt.",
                 "Permutation importance was computed on validation data, with eight shuffles per feature. The recent-history mean and latest value were the largest associations. Correlated lag variables make individual rankings hard to interpret; importance does not identify causes.",
@@ -481,6 +484,7 @@ def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
             "physical-source-summary.json",
             "historical-selection-summary.json",
             "sampling-coverage.json",
+            "spatial-uncertainty.json",
             "prediction-source-audit.json",
         ]
     ]

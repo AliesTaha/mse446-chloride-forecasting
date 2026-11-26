@@ -17,3 +17,5 @@ Slides 3–5 establish provenance, cleaning, temporal splits, shared features an
 Appendices support discussion; do not quietly add their full narration to the ten-minute plan. If presenting an appendix result, replace other material and explain its purpose, code and limitations. The physical-source appendix is a feasibility audit, not a fitted physical-feature experiment.
 
 Before recording, check these distinctions aloud: pooled models versus a station-specific baseline; validation-selected settings versus inspected test outcomes; concentration thresholds versus classifier probabilities; common measured targets versus substituted labels; and planned runtime versus actual recorded duration.
+
+The supplementary geographic-block audit in the report evaluates all eight prespecified cell partitions; one interval includes zero. Slide 7 retains the original station-bootstrap result and its spatial caveat. Do not describe that interval as robust to every geographic grouping. This supplementary analysis is not currently a separate slide or timed narration segment.

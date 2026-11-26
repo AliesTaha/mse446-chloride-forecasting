@@ -9,7 +9,7 @@ import pandas as pd
 from chloride.download import sha256_file
 from chloride.experiment import validate_predictions
 from chloride.provenance import code_provenance
-from chloride.verify import verify_artifacts
+from chloride.verify import compare_values, verify_artifacts
 
 
 def spatial_interval(frame, width, latitude_origin, longitude_origin):
@@ -95,6 +95,12 @@ def main():
         },
         "limits": "Post-inspection exploratory sensitivity. Angular cells are not equal-area or hydrological regions. Grouping does not establish a physical correlation range, independence between cells or complete spatial uncertainty coverage. Original primary result retained.",
     }
+    expected = json.loads(Path("docs/receipts/spatial-uncertainty.json").read_text())
+    expected.pop("provenance", None)
+    scientific = {key: value for key, value in receipt.items() if key != "provenance"}
+    differences = compare_values(scientific, expected, "spatial_uncertainty")
+    if differences:
+        raise ValueError("Spatial sensitivity differs: " + "; ".join(differences))
     (root / "exploratory").mkdir(parents=True, exist_ok=True)
     (root / "exploratory/spatial-uncertainty.json").write_text(json.dumps(receipt, indent=2) + "\n")
     print(json.dumps(receipt, indent=2))

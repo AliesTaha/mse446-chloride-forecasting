@@ -11,3 +11,4 @@ uv run python -m chloride.verify_exploratory
 uv run python scripts/audit_prediction_sources.py
 uv run python scripts/audit_all_history.py
 uv run python scripts/audit_sampling_coverage.py
+uv run python scripts/audit_spatial_uncertainty.py
