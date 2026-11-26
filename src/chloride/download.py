@@ -50,6 +50,16 @@ def download(root=Path("data/raw")):
             }
         )
         print(f"Available: {path.name}", flush=True)
+    expected_path = Path("docs/receipts/source-manifest.json")
+    if expected_path.exists():
+        expected = {
+            r["filename"]: r["sha256"] for r in json.loads(expected_path.read_text())["resources"]
+        }
+        for receipt in receipts:
+            if receipt["sha256"] != expected.get(receipt["filename"]):
+                raise ValueError(
+                    f"Source changed: {receipt['filename']}. Do not silently reproduce with different data."
+                )
     manifest = {
         "recorded_utc": datetime.now(UTC).isoformat(),
         "catalog": CATALOG,

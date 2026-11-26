@@ -205,6 +205,9 @@ def evaluate():
     for scenario in ["primary", "lag30", "censor_half"]:
         d = pd.read_parquet(OUT / f"features_{scenario}.parquet")
         train, test = d[d.year.le(2022)], d[d.year.between(2023, 2025)]
+        if scenario == "lag30":
+            # The delayed-results assumption applies at the refit cutoff as well.
+            train = train.loc[train.date.le(pd.Timestamp("2023-01-01") - pd.Timedelta(days=30))]
         pred = predictions(train, test, frozen["configs"], save_prefix=scenario)
         pred.to_csv(OUT / f"predictions_{scenario}.csv", index=False)
         forecasts[scenario] = pred
