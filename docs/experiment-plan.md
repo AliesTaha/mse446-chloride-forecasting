@@ -1,0 +1,19 @@
+# Experiment plan (before test evaluation)
+
+Target: chloride mg/L at the next observed visit, conditional on its date, at previously monitored stations. This is a pooled model, not a separate model per station and not forecasting unseen stations.
+
+Eligibility: at least 24 valid observations in 2010–2020; at least three strictly earlier station visits per forecast. Eligibility never depends on test outcomes.
+
+Features: previous three valid measurements, mean and sample standard deviation (ddof=1), days since last available measurement, latitude, longitude, month/season encoded cyclically. No current-visit chemistry, future data, or target-derived station selection.
+
+Methods: persistence; training-only station-season median with station median fallback; training-only imputation/scaling with Ridge; histogram gradient boosting. Small fixed validation grid; no test tuning. Compare MAE on identical eligible rows. Disable random internal early-stopping split for boosting.
+
+Refit selected models and median baseline through 2022; evaluate 2023–2025. Prior test measurements may supply subsequent features, but models are not retrained. Clip negative predictions to zero uniformly.
+
+Primary hypothesis: boosting improves test MAE at least 5% over the strongest comparator, with a paired station-cluster bootstrap 95% interval for comparator MAE minus boosting MAE excluding zero. Report all pairwise intervals and the strongest test comparator transparently; model selection uses validation only.
+
+Secondary: RMSE, equal-station macro MAE, seasonal error, precision/recall and counts for values strictly above 120 mg/L. This threshold does not establish chronic ecological harm. Permutation importance uses validation only.
+
+Sensitivity: assume results available before later visits in primary analysis; repeat with a conservative 30-day measurement availability lag. Report primary and lagged analysis on their common test rows too. Censoring rule and duplicate handling will be frozen after reading official codes, before model fitting. Test labels are not used to choose these rules.
+
+Limitations: retrospective scheduling; unknown lab release times; irregular sampling; no rainfall, streamflow, upstream connectivity, or transport physics. Address TA feedback by stating these limitations rather than presenting omitted covariates as modeled. Optional classifier is outside the original scope; thresholded regression is the proposed secondary analysis.
