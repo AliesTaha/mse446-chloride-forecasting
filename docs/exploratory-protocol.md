@@ -37,3 +37,15 @@ Every extension table must identify its data period, selection status, model con
 ## Physical drivers
 
 First assess official rainfall/streamflow source availability, station matching, historical coverage, measurement timing, and feasible aggregation. Do not fabricate spatial joins or assume a weather station represents a catchment. A documented infeasibility finding is preferable to a poorly justified covariate. Any addition must be labeled exploratory, with provenance and leakage checks.
+
+## Spatial-block uncertainty sensitivity (specified before this extension runs)
+
+The original paired station bootstrap remains the primary uncertainty calculation. A separate descriptive extension will group nearby stations into latitude/longitude grid cells and resample whole cells, retaining every paired visit within a selected cell. Its purpose is to examine sensitivity to a larger dependence unit, not to infer a validated spatial correlation range or establish river connectivity.
+
+Use the frozen primary 2023–2025 predictions and their saved coordinates. Require an exact one-to-one station/date join and one finite coordinate pair per station. Do not drop stations with missing or conflicting coordinates: fail and report the limitation. Retain the original visit-weighted difference, seasonal-median MAE minus boosting MAE, and do not retune any model or change target rows.
+
+Report all eight predetermined partitions: cell widths of 1 and 2 degrees, each with latitude and longitude origins shifted by either zero or half that width. Compute cell IDs with floor((coordinate - origin) / width). Angular cells are not equal-area or hydrological regions; the widths are coarse sensitivity choices, not estimated physical dependence lengths. Shifts expose arbitrary boundary sensitivity.
+
+For every partition, draw as many cells as there are occupied cells, with replacement, for 2,000 replicates using seed 446. Divide the sum of paired visit-error differences by the number of visits in that replicate. Report the original point difference, percentile interval, occupied-cell count, and minimum/median/maximum station counts per cell. Require at least two occupied cells. Publish all partitions together; do not select a favorable interval or interpret the most favorable one as confirmation.
+
+This extension is specified after the original outcomes and station-bootstrap intervals were inspected. Neither a narrow nor a wide interval proves that geographic dependence is fully handled. Comparisons describe sensitivity under these grouping assumptions, not prospective evidence, a family-wise hypothesis test, or a replacement for the original hypothesis assessment.
