@@ -1,0 +1,62 @@
+{
+  "status": "post-inspection teaching arithmetic; no fitted or selected model",
+  "cost_definition": "False-alarm cost normalized to 1, missed-event cost r >= 0; all other costs omitted",
+  "primary": {
+    "persistence": {
+      "false_positive": 273,
+      "false_negative": 287,
+      "illustrative_costs": {
+        "0.5": 416.5,
+        "1": 560,
+        "2": 847
+      }
+    },
+    "seasonal_median": {
+      "false_positive": 146,
+      "false_negative": 458,
+      "illustrative_costs": {
+        "0.5": 375.0,
+        "1": 604,
+        "2": 1062
+      }
+    },
+    "ridge": {
+      "false_positive": 312,
+      "false_negative": 286,
+      "illustrative_costs": {
+        "0.5": 455.0,
+        "1": 598,
+        "2": 884
+      }
+    },
+    "boosting": {
+      "false_positive": 313,
+      "false_negative": 260,
+      "illustrative_costs": {
+        "0.5": 443.0,
+        "1": 573,
+        "2": 833
+      }
+    }
+  },
+  "primary_envelope_boundaries": [
+    "127/171",
+    "40/27"
+  ],
+  "primary_interval_winners": [
+    "seasonal_median",
+    "persistence",
+    "boosting"
+  ],
+  "boundary_ties": "Adjacent interval winners tie at each boundary",
+  "earlier_classifier_minus_boosting": {
+    "false_positive_difference": -114,
+    "false_negative_difference": 11,
+    "pairwise_break_even_ratio": "114/11"
+  },
+  "source_sha256": {
+    "docs/receipts/evaluation.json": "43c3474b8f3121706a9a518b3281eaa94da9fca4259fae38195452c36bd84ea4",
+    "docs/receipts/earlier-year-summary.json": "bd8441e574098b52592189fc214ed86ad0efad87746e1a00e30d7c46660b8552"
+  },
+  "limits": "No measured costs, new forecasts, threshold tuning, uncertainty inference or prospective policy validation. Primary and earlier-year cohorts differ."
+}

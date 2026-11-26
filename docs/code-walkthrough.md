@@ -100,6 +100,29 @@ Thresholding a regression prediction at 120 mg/L produces an event decision. It 
 
 A single reading above the long-term guideline is an observation, not proof of chronic exposure or ecological harm. A monitoring deployment would require operational validation and a clear cost for missed events relative to extra sampling.
 
+## A cost example for the event-detection tradeoff
+
+This is arithmetic on the already inspected confusion counts, not another experiment or a selected operating threshold. Suppose a false alarm costs one arbitrary unit and a missed exceedance costs `r` units, with `r >= 0`. Ignore other costs for this illustration. The total is `false positives + r × false negatives`.
+
+| Primary method | False alarms | Missed events | Cost at r = 0.5 | Cost at r = 1 | Cost at r = 2 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Seasonal median | 146 | 458 | 375.0 | 604 | 1,062 |
+| Persistence | 273 | 287 | 416.5 | 560 | 847 |
+| Ridge | 312 | 286 | 455.0 | 598 | 884 |
+| Boosting | 313 | 260 | 443.0 | 573 | 833 |
+
+For these four fixed primary decisions, the least observed cost is:
+
+- Seasonal median when `r < 127/171`, approximately 0.743.
+- Persistence between `127/171` and `40/27`, approximately 0.743–1.481.
+- Boosting when `r > 40/27`, approximately 1.481.
+
+The adjacent methods tie at each boundary. Ridge is never the minimum among these four under this particular two-error cost model. For example, the persistence/boosting boundary solves `273 + 287r = 313 + 260r`, giving `r = 40/27`. Comparing only boosting with the median would miss the intermediate range where persistence is cheaper.
+
+The earlier-year classifier comparison is a different cohort. Against thresholded boosting alone, the classifier removes 114 false alarms but adds 11 misses, so its cost difference is `-114 + 11r`. Its observed cost is lower for `r < 114/11`, approximately 10.36. This is only that pairwise comparison, not a claim that it beats every earlier-year baseline.
+
+These are hypothetical error costs, not measured monitoring costs. They omit sampling capacity, uneven consequences, true-positive benefits and uncertainty in future error rates. The observed thresholds remain concentration greater than 120 mg/L and classifier score at least 0.5; no threshold is optimized using these calculations. Do not interpret the arithmetic boundaries as concentration thresholds or deploy them as validated policy. Source counts and derived values are recorded in `docs/receipts/event-cost-arithmetic.json`.
+
 ## Questions the group should be able to answer
 
 - What information is available immediately before the visit, and what is unavailable?
