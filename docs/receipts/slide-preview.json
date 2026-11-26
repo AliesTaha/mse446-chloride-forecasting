@@ -1,8 +1,8 @@
 {
-  "status": "rendered and visually reviewed",
+  "status": "generated and visually reviewed",
   "pages": 17,
-  "pdf_sha256": "3d861adfe8a68ba18cc7fae7cba8b40069f6d645f63cdaaa4378388a2cf2c1e5",
-  "specification_sha256": "008d976beb7acbb8ea5df6828624340b5bfd1c61f8357349222936ba1919c440",
+  "pdf_sha256": "4e38874c58d57d8f929668022e6b0d9b89d25b4aa8276f23074f7966d4697b72",
+  "specification_sha256": "ac16293541891ab11f416c5a9c38c1616b3749874268e59aca8e62c6fce774be",
   "image_sha256": {
     "final-01.png": "2ff3010912664659c023ed589570340554e21c394caef9530947e3c38df3004e",
     "final-02.png": "b120b86a41c8615ecd6821e6c7f0c4264765e7b8872c55cd66e234128325a64d",
@@ -19,80 +19,11 @@
     "final-13.png": "75c647dfbb5d6f934eb73e22dbfc9e87c055f9aff4f121a8ee8cf17545977872",
     "final-14.png": "374375824676adfd2b7007274c18e4ebcedd29f354e75fcc49d1cf6dbd6c927f",
     "final-15.png": "57fc29c2d014ccac5e826cc45e79fdd7963c10d2588732372ff473a01cd9064c",
-    "final-16.png": "4be8b111be9d6fd6726bedfd7b4fa42611b3d9c39a8b5f33f1ca5c05848e449a",
+    "final-16.png": "30ed63eeb667176cd189fa30c66ae243b0443a8a12eb266113aa04b7a6bf7e3a",
     "final-17.png": "986c5cf4fa8959b404e810a713d23ff391ce3e04ce8f30fdf258077b3420efb8"
   },
   "limits": "Raster 1280x720 previews without selectable slide text or speaker notes. No native PowerPoint execution is implied. Slide 14 remains group-owned unfinished content.",
-  "pptx_sha256": "754fef8d322144ef94e490e5e99e278f69fa82759c1e8c673f28482a9484fd67",
-  "review": "All 17 PDF pages reviewed in contact sheets; uncertainty page inspected at full size. Poppler rendered pages at 1280x720. Rasterization introduces small pixel differences; no byte-identical image claim.",
-  "pixel_comparison": [
-    {
-      "page": 1,
-      "mean_absolute_pixel_difference": 1.0468974247685185
-    },
-    {
-      "page": 2,
-      "mean_absolute_pixel_difference": 1.423993778935185
-    },
-    {
-      "page": 3,
-      "mean_absolute_pixel_difference": 1.5339333767361112
-    },
-    {
-      "page": 4,
-      "mean_absolute_pixel_difference": 1.419992042824074
-    },
-    {
-      "page": 5,
-      "mean_absolute_pixel_difference": 1.73298828125
-    },
-    {
-      "page": 6,
-      "mean_absolute_pixel_difference": 1.4432291666666666
-    },
-    {
-      "page": 7,
-      "mean_absolute_pixel_difference": 1.3447927517361111
-    },
-    {
-      "page": 8,
-      "mean_absolute_pixel_difference": 1.342224392361111
-    },
-    {
-      "page": 9,
-      "mean_absolute_pixel_difference": 1.7267621527777777
-    },
-    {
-      "page": 10,
-      "mean_absolute_pixel_difference": 1.6443974247685185
-    },
-    {
-      "page": 11,
-      "mean_absolute_pixel_difference": 1.8017867476851852
-    },
-    {
-      "page": 12,
-      "mean_absolute_pixel_difference": 1.8764847366898147
-    },
-    {
-      "page": 13,
-      "mean_absolute_pixel_difference": 2.0515610532407407
-    },
-    {
-      "page": 14,
-      "mean_absolute_pixel_difference": 1.5141124131944443
-    },
-    {
-      "page": 15,
-      "mean_absolute_pixel_difference": 1.500671657986111
-    },
-    {
-      "page": 16,
-      "mean_absolute_pixel_difference": 1.5342762586805556
-    },
-    {
-      "page": 17,
-      "mean_absolute_pixel_difference": 1.8533394820601852
-    }
-  ]
+  "pptx_sha256": "0b161f75345ae02e0bd200b4505f887f1025fcea043e34167f1b1c67129f2929",
+  "visual_review": "Changed slide 16 reviewed at full size in final-export PNG and rendered PDF. Other 16 slide renders and PDF pages are pixel-identical to the prior reviewed versions.",
+  "native_powerpoint_verified": false
 }

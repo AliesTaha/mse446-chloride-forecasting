@@ -1,7 +1,7 @@
 {
   "status": "planning estimate only; not a measured recording",
-  "script_sha256": "7e3ed29ad17e16b368cce5b1d2b5dad993f58662fcf6b2f7dc37ac44eb8e7f52",
-  "technical_words": 1066,
+  "script_sha256": "b656162a241e4817e38e21bc9d61a34d28b063d2c21d43fbbc968d12d4275497",
+  "technical_words": 1067,
   "technical_seconds_planned": 540,
   "group_owned_seconds_planned": 60,
   "slides": [
@@ -80,8 +80,8 @@
     {
       "slide": 13,
       "planned_seconds": 30,
-      "draft_word_count": 70,
-      "words_per_planned_minute": 140.0
+      "draft_word_count": 71,
+      "words_per_planned_minute": 142.0
     },
     {
       "slide": 14,

@@ -14,7 +14,7 @@ The course asks each presented experiment to have a purpose, code explanation, i
 
 Slides 3–5 establish provenance, cleaning, temporal splits, shared features and model definitions before these results. Slide 13 concludes and identifies future work. Slide 14 must contain the group's truthful contributions and AI reflection.
 
-Appendices support discussion; do not quietly add their full narration to the ten-minute plan. If presenting an appendix result, replace other material and explain its purpose, code and limitations. The physical-source appendix is a feasibility audit, not a fitted physical-feature experiment.
+Appendices support discussion; do not quietly add their full narration to the ten-minute plan. If presenting an appendix result, replace other material and explain its purpose, code and limitations. The physical-source appendix is an inventory feasibility audit; it points to the separate fitted weather pilot in report Appendix E. The pilot is not part of the timed main narration.
 
 Before recording, check these distinctions aloud: pooled models versus a station-specific baseline; validation-selected settings versus inspected test outcomes; concentration thresholds versus classifier probabilities; common measured targets versus substituted labels; and planned runtime versus actual recorded duration.
 

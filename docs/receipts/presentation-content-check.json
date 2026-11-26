@@ -4,7 +4,7 @@
   "main_narration_notes": 14,
   "source_notes": 17,
   "native_chart_data_sets": 7,
-  "pptx_sha256": "754fef8d322144ef94e490e5e99e278f69fa82759c1e8c673f28482a9484fd67",
-  "specification_sha256": "008d976beb7acbb8ea5df6828624340b5bfd1c61f8357349222936ba1919c440",
+  "pptx_sha256": "0b161f75345ae02e0bd200b4505f887f1025fcea043e34167f1b1c67129f2929",
+  "specification_sha256": "ac16293541891ab11f416c5a9c38c1616b3749874268e59aca8e62c6fce774be",
   "scope": "Slide count, titles, body/code text, source notes, exact narration text and chart labels/numeric caches and zero-based bar axes; package/layout/workbook checks are separate."
 }

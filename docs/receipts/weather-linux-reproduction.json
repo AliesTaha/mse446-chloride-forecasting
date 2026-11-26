@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "workflow": "https://github.com/AliesTaha/mse446-chloride-forecasting/actions/runs/45890333569",
+  "revision": "df1094d0875293f578eeefbfa80afb260642aafe",
+  "source_mode": "fresh PWQMN downloads; pinned weather response replay",
+  "weather_forecasts": 179,
+  "weather_stations_evaluated": 4,
+  "scientific_differences": [],
+  "reference_sha256": "59ef978f184244f313ba6a59aebe5e57e4be54da3a7fddd253789a04040b3f44",
+  "linux_summary_sha256": "20843c15c06bc88f7b9e03d64b30cc2b20c66243fb1735476fcdefef79135bf0",
+  "limits": "Full scientific pipeline and weather verifier passed. Does not establish historical weather publication times or include the later report/presentation edits."
+}

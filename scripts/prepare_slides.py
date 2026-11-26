@@ -239,7 +239,7 @@ def prepare():
         "Next: validated river matching and complete antecedent weather data\n"
         "Archived values do not prove historical publication timing\n\n"
         "Strong baselines and the right metric matter more than complexity",
-        "Primary evaluation and physical-source-summary.json. Physical covariates not fitted. "
+        "Primary evaluation and physical-source-summary.json. Physical covariates omitted from primary models; separate retrospective weather pilot in report Appendix E. "
         "Station proximity alone does not establish hydrologic connectivity; missing rainfall is not zero. "
         "No operational readiness or causation claim. Further prospective validation needed.",
     )
@@ -281,10 +281,13 @@ def prepare():
         "Distance does not establish river connectivity or historical coverage\n\n"
         f"Pilot precipitation: {physical['pilot']['nonnull_total_precipitation']} of 365 daily rows in 2019\n"
         "Missing days cannot become zero-rain days\n\n"
-        "No rainfall or streamflow features were fitted",
+        "Inventory audit only; weather pilot is in report Appendix E\n"
+        "No streamflow features were fitted",
         "docs/physical-driver-feasibility.md; physical-source-summary.json; "
         "scripts/audit_physical_sources.py. https://api.weather.gc.ca/collections . "
-        "Pilot selected by training coverage, not test outcomes.",
+        "Pilot selected by training coverage, not test outcomes. "
+        "Separate weather experiment: docs/weather-results.md; docs/receipts/weather-summary.json. "
+        "It uses a different fixed pilot and complete prior-day windows; do not conflate the two cohorts.",
         appendix=True,
     )
     add(
@@ -330,6 +333,7 @@ def prepare():
         OUT / "seasonal-errors.csv",
         RECEIPTS / "earlier-year-summary.json",
         RECEIPTS / "physical-source-summary.json",
+        RECEIPTS / "weather-summary.json",
     ]
     payload = {
         "main_slide_count": 14,

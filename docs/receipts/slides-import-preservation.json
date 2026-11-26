@@ -1,0 +1,27 @@
+{
+  "source_sha256": "754fef8d322144ef94e490e5e99e278f69fa82759c1e8c673f28482a9484fd67",
+  "restored_original_parts": {
+    "ppt/slides/charts/chart1.xml": "2c0904ff60e700ee603782e99e31daee6a2fea910a5a327e0512c94f77d63dfd",
+    "ppt/slides/charts/chart2.xml": "f1bb3ff5aaee33c29429810af9f5ab35d1fd0726a785f29f82e5f26273cfc5a3",
+    "ppt/slides/charts/chart3.xml": "80d314d6eaf6aa2d069be17e54705d0674eb7f1f45fd2d1d15446cc8d5df061b",
+    "ppt/slides/charts/chart4.xml": "c3513f0aed017c1943bd1fd7109b9a2cf401e9bbb0ca5a92d40f85f737da2b32",
+    "ppt/slides/charts/chart5.xml": "46e7bbc42592c28276ef00bd074a33911c1560c2f881ec304ad687f64770ff92",
+    "ppt/slides/charts/chart6.xml": "9c37067932dbce3ab2ee097f8ff6f2eef067cfb00b037a129801dd145ab0e497",
+    "ppt/slides/charts/chart7.xml": "b77a7263fae73fdd5fbcfdf6ebea2d411b06e7ac21fd63ef08ec4c1772199279",
+    "ppt/embeddings/chart-data-snapshot-001.xlsx": "b883304e7d71e430ab5fc3c65ab686dbb6f0dd774180c94b2db4bd1f83a597ba",
+    "ppt/slides/charts/_rels/chart1.xml.rels": "08d9a730b9d55a57141192c8ffdf07d56687ac3b98e8afe58707157f5369d5af",
+    "ppt/embeddings/chart-data-snapshot-002.xlsx": "61145a5f4c5a0a40ece883eda01e71e9f00926a735d7da8a9ca494115cbf4786",
+    "ppt/slides/charts/_rels/chart2.xml.rels": "68115ab9999b1dc383cf32895a0c7fc443ded8adddc8a60d4cc8b69bd8bab27b",
+    "ppt/embeddings/chart-data-snapshot-003.xlsx": "8dbd3166a849f8a28f2cd8d61dde51842c1df62b18a01a5705c018eaf65c2de3",
+    "ppt/slides/charts/_rels/chart3.xml.rels": "2347e0511cd42389af538e25bd0e4b052e45c1454cc31e4b8b8621b26e832702",
+    "ppt/embeddings/chart-data-snapshot-004.xlsx": "c7dd1f03d42a9d30ab9a34b60d39b36dc0e96a5f445cfc312f391ea252b5740d",
+    "ppt/slides/charts/_rels/chart4.xml.rels": "b26a16710c090f64a3bb1d3c2567db511dc2b35118f9602092f5fe9f20b873a3",
+    "ppt/embeddings/chart-data-snapshot-005.xlsx": "03412e9acc640d70ae210c630ee8dff956972bf6e46ca70f7cf251c850246e85",
+    "ppt/slides/charts/_rels/chart5.xml.rels": "97be2ac01612291c9e931471306e1ba5b03d17e154cf410b2c2f382448588d3d",
+    "ppt/embeddings/chart-data-snapshot-006.xlsx": "0abdb3bc9e384000b705ddac30393aa059578f458422a0fc5c00deb992efe0e3",
+    "ppt/slides/charts/_rels/chart6.xml.rels": "486a38c14fb3de21f75f0d9768271ff6d62736f45107d0561a0eb727b52d15e6",
+    "ppt/embeddings/chart-data-snapshot-007.xlsx": "efd2883623a1dcd92f92bb1aaa02eb5c194296a2054480debedb692cd4e23d25",
+    "ppt/slides/charts/_rels/chart7.xml.rels": "4a3a347e326542a5301de0d4d47c39fb6dcbdade0e83ed32c066a0efe2825664"
+  },
+  "scope": "Imported export dropped chart workbook relationships. Original unchanged charts, relationships and embedded workbook bytes restored after exact chart-owner mapping check. No snapshots substituted."
+}

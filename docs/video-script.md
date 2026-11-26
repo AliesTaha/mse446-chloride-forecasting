@@ -54,7 +54,7 @@ This is the feature builder's actual indexing logic. Dates are sorted within a s
 
 ## Slide 13 — Conclusion and next research steps (8:30–9:00)
 
-The seasonal median is the strongest tested benchmark for average absolute error. Event detection needs explicit costs for missed events and unnecessary sampling. Physical drivers remain absent: nearby gauges do not prove river connectivity, and the pilot had substantial missing rainfall. Next steps are validated river matching, antecedent weather data, and prospective availability checks. The broader lesson is to test strong baselines and choose metrics that match the monitoring decision.
+The seasonal median is the strongest tested benchmark for average absolute error. Event detection needs explicit costs for missed events and unnecessary sampling. Primary models omit physical drivers: nearby gauges do not prove river connectivity, and the pilot had substantial missing rainfall. Next steps are validated river matching, antecedent weather data, and prospective availability checks. The broader lesson is to test strong baselines and choose metrics that match the monitoring decision.
 
 ## Slide 14 — AI reflection and actual contributions (9:00–10:00)
 

@@ -228,11 +228,11 @@
     {
       "title": "Conclusion and next research steps",
       "body": "Choose the historical median for lower average absolute error\nChoose event thresholds with explicit sampling and missed-event costs\n\nNext: validated river matching and complete antecedent weather data\nArchived values do not prove historical publication timing\n\nStrong baselines and the right metric matter more than complexity",
-      "source": "Primary evaluation and physical-source-summary.json. Physical covariates not fitted. Station proximity alone does not establish hydrologic connectivity; missing rainfall is not zero. No operational readiness or causation claim. Further prospective validation needed.",
+      "source": "Primary evaluation and physical-source-summary.json. Physical covariates omitted from primary models; separate retrospective weather pilot in report Appendix E. Station proximity alone does not establish hydrologic connectivity; missing rainfall is not zero. No operational readiness or causation claim. Further prospective validation needed.",
       "chart": null,
       "code": null,
       "appendix": false,
-      "narration": "The seasonal median is the strongest tested benchmark for average absolute error. Event detection needs explicit costs for missed events and unnecessary sampling. Physical drivers remain absent: nearby gauges do not prove river connectivity, and the pilot had substantial missing rainfall. Next steps are validated river matching, antecedent weather data, and prospective availability checks. The broader lesson is to test strong baselines and choose metrics that match the monitoring decision."
+      "narration": "The seasonal median is the strongest tested benchmark for average absolute error. Event detection needs explicit costs for missed events and unnecessary sampling. Primary models omit physical drivers: nearby gauges do not prove river connectivity, and the pilot had substantial missing rainfall. Next steps are validated river matching, antecedent weather data, and prospective availability checks. The broader lesson is to test strong baselines and choose metrics that match the monitoring decision."
     },
     {
       "title": "AI reflection and actual contributions",
@@ -283,8 +283,8 @@
     },
     {
       "title": "Appendix · Physical-source feasibility",
-      "body": "411 of 438 sites have a flow gauge within 10 km\nDistance does not establish river connectivity or historical coverage\n\nPilot precipitation: 164 of 365 daily rows in 2019\nMissing days cannot become zero-rain days\n\nNo rainfall or streamflow features were fitted",
-      "source": "docs/physical-driver-feasibility.md; physical-source-summary.json; scripts/audit_physical_sources.py. https://api.weather.gc.ca/collections . Pilot selected by training coverage, not test outcomes.",
+      "body": "411 of 438 sites have a flow gauge within 10 km\nDistance does not establish river connectivity or historical coverage\n\nPilot precipitation: 164 of 365 daily rows in 2019\nMissing days cannot become zero-rain days\n\nInventory audit only; weather pilot is in report Appendix E\nNo streamflow features were fitted",
+      "source": "docs/physical-driver-feasibility.md; physical-source-summary.json; scripts/audit_physical_sources.py. https://api.weather.gc.ca/collections . Pilot selected by training coverage, not test outcomes. Separate weather experiment: docs/weather-results.md; docs/receipts/weather-summary.json. It uses a different fixed pilot and complete prior-day windows; do not conflate the two cohorts.",
       "chart": null,
       "code": null,
       "appendix": true
@@ -323,11 +323,11 @@
   "sources": [
     {
       "path": "docs/video-script.md",
-      "sha256": "7e3ed29ad17e16b368cce5b1d2b5dad993f58662fcf6b2f7dc37ac44eb8e7f52"
+      "sha256": "b656162a241e4817e38e21bc9d61a34d28b063d2c21d43fbbc968d12d4275497"
     },
     {
       "path": "results/evaluation.json",
-      "sha256": "872b816edee7069c9d21e0cbebbb60a672d64ac3ee98aade134335a93cdaab0b"
+      "sha256": "d5fd5f01a89b968cb4254b8d52290335fd48b752bdf77c3e91893b459b0c2030"
     },
     {
       "path": "results/data-audit.json",
@@ -344,6 +344,10 @@
     {
       "path": "docs/receipts/physical-source-summary.json",
       "sha256": "a6698258570ee5f5713463c0a86e843d84b366126d7d8f2ffa5e623068baa4a2"
+    },
+    {
+      "path": "docs/receipts/weather-summary.json",
+      "sha256": "59ef978f184244f313ba6a59aebe5e57e4be54da3a7fddd253789a04040b3f44"
     }
   ]
 }
