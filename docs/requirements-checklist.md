@@ -1,6 +1,6 @@
 # Final-deliverable requirements and evidence
 
-Source reviewed: *Fall 2026 MSE 446/623 Project Instructions*, saved course-audit text dated November 1, 2026. This is an audit against that document, not a new live check for later course announcements. The source states the final deadline as Thursday December 10, 2026, 6:30 p.m. and a final weight of 25% (proposal 5%). The group should verify any later announcement before submission.
+Source refreshed live on November 26, 2026: [Fall 2026 MSE 446/623 Project Instructions](https://learn.uwaterloo.ca/d2l/le/content/1292940/viewContent/6706992/View), both PDF pages, and the [course dropbox](https://learn.uwaterloo.ca/d2l/lms/dropbox/user/folders_list.d2l?ou=1292940&isprv=0). Both show the final deadline as Thursday December 10, 2026, 6:30 p.m.; the instructions assign 25% to the final deliverable and 5% to the proposal. The final dropbox is marked Not Submitted. The current requirements agree with the earlier saved course audit. This is a dated observation, not a guarantee against later changes.
 
 The instructions describe three grading dimensions, without numeric subweights: technical quality, code quality, and presentation quality. A claim of a guaranteed grade or a fabricated point-by-point scoring rubric would not be supported.
 
@@ -27,7 +27,7 @@ The supplementary technical report is requested by the user, but is not listed a
 | Conclusions about the problem and ML; future directions | Baseline advantage, MAE/RMSE/event tradeoff, availability and hydrology limitations | Conclude from measured results without claiming operational readiness, causation or universal model superiority |
 | AI disclosure and reflection | Group completion section reserved | Actual final content covers every tool used and effectiveness/limitations; group confirms accuracy |
 
-Live proposal alignment was checked separately on November 26: see `docs/proposal-alignment.md`. This does not refresh the saved course instructions or establish instructor approval.
+Live proposal alignment was checked separately on November 26: see `docs/proposal-alignment.md`. The separate live course-instruction refresh above confirms the deliverable requirements; neither check establishes separate instructor dataset approval.
 
 ## Technical-quality acceptance checks
 
@@ -41,3 +41,9 @@ Live proposal alignment was checked separately on November 26: see `docs/proposa
 ## Scope of the final handoff
 
 The code, experiments, report, slide draft and narration are AI-assisted preparation for the group's review. Contribution credits, AI reflection, recording and course submission remain group-owned as requested. No course submission, message to teaching staff, video upload or fabricated authorship statement is part of this repository work.
+
+## Latest project feedback cross-check
+
+The live [proposal feedback](https://learn.uwaterloo.ca/d2l/lms/dropbox/user/folder_user_view_feedback.d2l?db=418238&grpid=1320731&isprv=0&bp=0&ou=1292940), dated November 12, shows 5/5. The overall feedback asks for a specific variability measure, clearer features, consideration of physically relevant data and contaminant transport, a separate exceedance classifier, and clarity about per-station versus pooled models. The implementation defines sample standard deviation, documents its ten inputs, audits physical-source feasibility, tests a dedicated classifier on shared earlier-year visits, and explains the pooled models and station-specific baseline. Physical drivers remain omitted limitations rather than claimed fitted inputs.
+
+The November 12 project announcement says Josh will mark the final and asks students to try to implement proposal feedback. No later project-specific change was visible among the newest twenty announcements through November 26. This review read the displayed overall feedback; it did not independently inspect annotations embedded in the submitted PDF. No staff message or submission was made.

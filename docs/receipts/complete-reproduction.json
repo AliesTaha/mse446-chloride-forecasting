@@ -1,0 +1,102 @@
+{
+  "status": "passed",
+  "commit": "3004d3a69495f4049ccad9391e4f9494bd5a41d9",
+  "linux_run": "https://github.com/AliesTaha/mse446-chloride-forecasting/actions/runs/45880990868",
+  "linux_physical_provenance": {
+    "git_commit": "3004d3a69495f4049ccad9391e4f9494bd5a41d9",
+    "revision_source": "git",
+    "git_worktree_status": [],
+    "audit_code_sha256": "63676dc021c158faeae56230f7cfb5c24fd990b4a3d92f61e31dc81a5eeb0b14",
+    "mode": "verified snapshot replay",
+    "feature_sha256": "537912b564f2323703ce6aef994ac55a46d524f1895e2639fda248e92322e4c8",
+    "reference_sha256": "a6698258570ee5f5713463c0a86e843d84b366126d7d8f2ffa5e623068baa4a2",
+    "proximity_sha256": {
+      "flow-proximity-only.csv": "30f09a09c2271e5b4598398dd5fb78100414c1eb78c39f047bc4d5fc15a9bd18",
+      "climate-proximity-only.csv": "6995dcb568c91c596dfcb7a6f8842385f93504cc213bb4db6e80c4ca7f3ec604"
+    }
+  },
+  "archive_verification": {
+    "status": "passed",
+    "archive_sha256": "cac26db6b07cfb7712d5af77c8332ff04a83d3f7528fac0d7d159512d502ebe5",
+    "source_revision": "3004d3a69495f4049ccad9391e4f9494bd5a41d9",
+    "extracted_root": "/var/folders/cl/qyg89mfj7330rvlh8rqk9lhr0000gn/T/mse446-complete-archive-_67jychq/mse446-chloride-forecasting",
+    "git_directory_present": false,
+    "acquisition": "Previously checksum-verified official source cache copied into new extracted archive; no fresh network download claimed",
+    "commands_completed": [
+      [
+        "bash",
+        "scripts/reproduce.sh"
+      ],
+      [
+        "bash",
+        "scripts/reproduce_exploratory.sh"
+      ],
+      [
+        "uv",
+        "run",
+        "python",
+        "scripts/audit_physical_sources.py",
+        "--snapshot-dir",
+        "docs/source-snapshots/physical",
+        "--output",
+        "results/physical-source-replay"
+      ]
+    ],
+    "primary": {
+      "status": "passed",
+      "reference": "docs/receipts/evaluation.json",
+      "scenarios": [
+        "primary",
+        "lag30",
+        "censor_half",
+        "lag30_common",
+        "censor_half_common"
+      ],
+      "relative_tolerance": 1e-10,
+      "absolute_tolerance": 1e-12,
+      "scope": "All scientific fields in the committed evaluation receipt; provenance excluded",
+      "artifact_verification": {
+        "hashed_files": 15,
+        "recomputed_scenarios": [
+          "primary",
+          "lag30",
+          "censor_half",
+          "lag30_common",
+          "censor_half_common"
+        ]
+      },
+      "summary_only": false
+    },
+    "exploratory": {
+      "status": "passed",
+      "forecast_rows": 13814,
+      "folds": 5,
+      "relative_tolerance": 1e-10,
+      "absolute_tolerance": 1e-12,
+      "artifact_sha256": {
+        "earlier-year-predictions.csv": "a5e577168eb6f2c3d06ce3d66b92e2708057f6b1b577f76c52be83eb03e88643",
+        "classifier-pr-curve.csv": "f9e67faadf8d601d31d67c87451d6887aed70ce252cd0db58cf872eae93c0102"
+      },
+      "reference_sha256": {
+        "earlier-year-summary.json": "bd8441e574098b52592189fc214ed86ad0efad87746e1a00e30d7c46660b8552",
+        "diagnostics-summary.json": "cbd7e27d588cdc1bdafaf0d4de258d28f3d76a173241c762048ae057c92f85f9"
+      },
+      "scope": "Backtest hashes, all forecast metrics and PR curve recomputed from CSV; both scientific summaries compared with committed references. Diagnostics input integrity is established by the preceding primary verifier, not this function."
+    },
+    "physical": {
+      "git_commit": "3004d3a69495f4049ccad9391e4f9494bd5a41d9",
+      "revision_source": "archive-marker",
+      "git_worktree_status": null,
+      "audit_code_sha256": "63676dc021c158faeae56230f7cfb5c24fd990b4a3d92f61e31dc81a5eeb0b14",
+      "mode": "verified snapshot replay",
+      "feature_sha256": "537912b564f2323703ce6aef994ac55a46d524f1895e2639fda248e92322e4c8",
+      "reference_sha256": "a6698258570ee5f5713463c0a86e843d84b366126d7d8f2ffa5e623068baa4a2",
+      "proximity_sha256": {
+        "flow-proximity-only.csv": "7d67a46c8a8bfd49b78429057df7c533b34ced92af37385b68f324631d40b7e6",
+        "climate-proximity-only.csv": "8018f349f42acab4f6cb90b557bb570c30ebff3aaaf8c5d22e48d6e24a180116"
+      }
+    },
+    "tests_passed": 50
+  },
+  "limitations": "Physical replay uses pinned historical snapshots, not a new API inventory; current group reflection, contributions, video and submission remain unfinished."
+}
