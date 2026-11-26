@@ -61,18 +61,22 @@
     {
       "path": "docs/receipts/prediction-source-audit.json",
       "sha256": "f05c7c212e8e18999df86923fef0f00acf288264846c74921540a9a5f909f69c"
+    },
+    {
+      "path": "docs/receipts/station-model-summary.json",
+      "sha256": "4845da903af7732add8d0aa7f17fe9008fa5f92dffbf333e5cb9a74404390f40"
     }
   ],
   "status": "built successfully; layout review is separate",
-  "builder_sha256": "a34d4bd950647645f8f63d9d63b6ace5a6dea88665e986aee679aa483a5a0b7f",
+  "builder_sha256": "6859454b2a7c9df7ad0bf92d7310095eec0a40f2449c4cdd069a94df83501ce0",
   "builder_provenance": {
-    "git_commit": "591b617830c4f78952a7f58a07379ed379f9775b",
+    "git_commit": "e045536bf0189d965d0b9911fe209623ae3f637f",
     "revision_source": "git",
     "git_worktree_status": []
   },
   "output_sha256": {
-    "technical-report.pdf": "3c4e2a522c42feac74f31b306b47f98fcc03c3ceae6f0435ce49d595be14bb61",
-    "report-content.json": "e5ae45bdf15092fc505a2adc84141951bd47a8c74c8fd9f167e72cf8bc7d878e",
+    "technical-report.pdf": "bd485f4e43612cbc1ed29cd04eb22cb6d9e8e569d0059299147a95790c525d66",
+    "report-content.json": "68e011e95c69f212a8a7914dafc238f80b9e7a39292e10833dc040101f05275e",
     "figures/mae.png": "cb3634e522e78ec03f2c83d09ff164473297fc4a44481c81f10ab4b0f0e25961",
     "figures/seasonal.png": "a5582d15f628f2786948c700eaa13f1e203191cd481a513205e7e891610571ff",
     "figures/importance.png": "04611d5ee0390ecf2e8aa149cda348b9bd892ad981e63a1560b7a60b246a5304",

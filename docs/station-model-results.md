@@ -1,6 +1,6 @@
 # Station-specific versus pooled Ridge: exploratory results
 
-The first clean run at revision `16e5479f65ed9e74f8420c81b829d36692b9ed40` followed the [committed protocol](station-model-protocol.md). It compared the same eight history/calendar predictors and the same rows for pooled Ridge, station-specific Ridge, persistence and the seasonal median. The source snapshot, common cohorts, features, baselines, raw/clipped outputs and metrics passed reconstruction. Fresh Linux replay is a separate check.
+The first clean run at revision `16e5479f65ed9e74f8420c81b829d36692b9ed40` followed the [committed protocol](station-model-protocol.md). It compared the same eight history/calendar predictors and the same rows for pooled Ridge, station-specific Ridge, persistence and the seasonal median. The source snapshot, common cohorts, features, baselines, raw/clipped outputs and metrics passed reconstruction. A fresh public-download Linux replay also passed; aligned predictions matched within the original tolerances. See `docs/receipts/station-model-linux-reproduction.json`.
 
 Across **13,658 visits at 422 stations**, local Ridge achieved MAE **26.514 mg/L**, versus **36.861** for pooled Ridge, a 28.1% decrease. The seasonal median remained lower at **23.413**. These are descriptive results from already inspected years, not a replacement for the original hypothesis test.
 

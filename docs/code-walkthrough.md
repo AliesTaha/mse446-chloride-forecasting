@@ -144,4 +144,15 @@ Each model-fitting stage prints a small error table. MAE and RMSE are both in mg
 
 A printed table indicates that a fit reached scoring. The full runner must still exit successfully after its verification commands. For a skipped weather fold, read its coverage status; a skipped fit has no measured error and must not be treated as a zero-error result.
 
-Report generation is another separate step. `results/report-sources.json` records 15 numeric input hashes, the report builder revision, and hashes of the PDF, prose and figures. `scripts/verify_report.py` checks that the committed delivered PDF and current builder agree with the saved build receipt. That check catches a stale export; it does not review the reasoning or the group's video.
+Report generation is another separate step. `results/report-sources.json` records 16 numeric input hashes, the report builder revision, and hashes of the PDF, prose and figures. `scripts/verify_report.py` checks that the committed delivered PDF and current builder agree with the saved build receipt. That check catches a stale export; it does not review the reasoning or the group's video.
+
+
+## Station-specific versus pooled Ridge
+
+This supplementary comparison uses eight shared history/calendar predictors. Coordinates are excluded from both variants, because they are constant inside a station. The pooled pipeline fits all eligible station histories together. A local pipeline fits only one station's history, including its own imputer and scaler. Both then forecast the same common station/date rows. Each station needs 24 fitting feature rows; having many future visits cannot rescue a short fitting history.
+
+The numerical Ridge alpha stays at the original 0.1. Ridge minimizes a sum of squared errors plus a coefficient penalty. Dividing that objective by the fitting sample count changes the penalty to alpha divided by that count. Thus equal alpha with different local/global sample sizes does not mean equal regularization per observation. Local scaling also differs. This compares two specified fitting procedures, not a perfectly isolated causal effect of pooling.
+
+Local Ridge lowers MAE from 36.86 to 26.51 mg/L on the common 13,658 visits, but the median remains lower at 23.41. Local Ridge's RMSE is slightly worse than pooled Ridge's. Explain both facts when discussing the result. There is no new parameter search, untouched confirmation or transport-physics model.
+
+The station-isolation test changes station B's fitting labels and requires station A's local forecasts to stay unchanged. The temporal test changes the last forecast target and requires all forecasts to stay unchanged. These are useful correctness checks, not evidence of prospective accuracy. See `docs/station-model-results.md` and report Appendix F.

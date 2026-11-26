@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "run_url": "https://github.com/AliesTaha/mse446-chloride-forecasting/actions/runs/45895803906",
+  "revision": "32c13d3e75cbbe0825335cb9a8a52dec1ed3a2c3",
+  "forecast_rows": 13658,
+  "maximum_absolute_prediction_differences": {
+    "target": 0.0,
+    "persistence": 0.0,
+    "seasonal_median": 0.0,
+    "ridge_pooled": 1.4097167877480388e-11,
+    "ridge_station": 1.2732925824820995e-11,
+    "ridge_pooled_raw": 1.4097167877480388e-11,
+    "ridge_station_raw": 1.2732925824820995e-11
+  },
+  "relative_tolerance": 1e-10,
+  "absolute_tolerance": 1e-12,
+  "linux_verification_sha256": "8f505b1718587af295a0adaad6a36d5d529ca1a5c8517b6079cd5a8cca60b297",
+  "linux_summary_sha256": "7fa8fb199a42865bc1f82efee26ccba55e0f66341f056db49119c5ea9e26640a",
+  "reference_summary_sha256": "4845da903af7732add8d0aa7f17fe9008fa5f92dffbf333e5cb9a74404390f40",
+  "scope": "Fresh Linux public-download full replay, frozen scientific summary comparison and aligned local/Linux targets, baselines and raw/clipped Ridge predictions. No numeric tolerance relaxed; retrospective interpretation remains."
+}
