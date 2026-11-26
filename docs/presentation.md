@@ -30,3 +30,9 @@ The builder rejects an existing build directory or final export before writing p
 The classifier comparison is now main slide 10, with its purpose, implementation, same-cohort chart and tradeoff explained in the narration. Main slide 11 illustrates availability/censoring sensitivity on the same 10,630 uncensored visits. All seven bar charts start at zero. The final reflection/contribution section is slide 14; slides 15–17 are optional appendices.
 
 `docs/video-evidence-map.md` maps each main experiment to the course's purpose/code/illustration/insight requirement. `docs/receipts/narration-plan.json` records word counts and the planned timing, not a measured video duration. The latest final export was reimported and rendered; all 17 slides matched the reviewed authoring renders pixel-for-pixel.
+
+## PDF visual preview
+
+`deliverables/chloride-slides-visual-preview.pdf` provides the 17 reviewed slide images with slide-title bookmarks for reading without presentation software. It is a raster preview at 1280×720, without editable charts, selectable slide text or speaker notes. Use the PPTX and `docs/video-script.md` for editing and recording. Slide 14 is still unfinished group content in both versions.
+
+The optional `scripts/build_slide_preview.py <reviewed-final-render-directory> <new-output.pdf>` packages the final-export PNG renders. It does not render PowerPoint itself and refuses existing PDF/receipt paths. The generated receipt binds image and specification hashes; `docs/receipts/slide-preview.json` records the subsequent visual review and original PPTX hash. A newly edited deck requires new reviewed renders and a new preview.

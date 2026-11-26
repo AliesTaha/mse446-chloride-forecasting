@@ -245,3 +245,9 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - Reviewed the presentation's uncertainty claim against the implementation. Added a hand-calculable two-station case with unequal visit counts: paired visit-weighted difference 7.5 mg/L, versus 5 under equal station weighting. Whole-station bootstrap draws give only 0, 7.5 or 10. The test checks the intended interval endpoints, row-order invariance and replication invariance.
 - This is a correctness test with an analytical answer, not another experimental result. It strengthens the earlier constant-error fixture, which could not distinguish station weighting from visit weighting. The existing implementation passes without any change to the scientific computation.
 - Added the worked table and explanation to the group code walkthrough. All 71 tests, lint and formatting pass. Fresh Linux run 45885342818 has passed primary reproduction with the strengthened date checks; remaining stages are still running at this checkpoint.
+
+### Pass 29: portable slide preview and Linux date-gate confirmation
+
+- Full-data Linux workflow 45885342818 at 2db1ab5 completed successfully after adding the explicit holdout-date checks. All primary, exploratory, historical-selection and physical snapshot stages passed. This verifies the changed gate on fresh public downloads without changing scientific references.
+- Neither PowerPoint nor Keynote is installed at their standard application paths; native application validation remains unclaimed. Added a bookmarked 17-page PDF from the reviewed final-export slide renders for browser/PDF-viewer reading.
+- Re-rendered every PDF page with Poppler and reviewed both contact sheets plus the uncertainty page at full size. Saved the input image hashes, PPTX/specification hashes and pixel-difference measurements. Clearly documented raster resolution and the absence of editable text/charts/notes. Slide 14 still requires group-authored content.
