@@ -94,6 +94,18 @@ def inspect_archive(path: Path, revision: str) -> int:
         ]:
             if hashlib.sha256(archive.read(PREFIX + member)).hexdigest() != expected:
                 raise ValueError(f"Archive report binding differs: {member}")
+        for entry in report["inputs"]:
+            member = Path(entry["path"])
+            if member.is_absolute() or ".." in member.parts:
+                raise ValueError(f"Invalid report input path: {member}")
+            if member.parts[:2] == ("docs", "receipts"):
+                name = PREFIX + member.as_posix()
+                if name not in names:
+                    raise ValueError(f"Archive missing committed report input: {member}")
+                if hashlib.sha256(archive.read(name)).hexdigest() != entry["sha256"]:
+                    raise ValueError(f"Archive report input differs: {member}")
+            elif not member.parts or member.parts[0] != "results":
+                raise ValueError(f"Unrecognized report input location: {member}")
         forbidden = [".git/", ".venv/", "data/", "results/"]
         if any(name.startswith(PREFIX + path) for path in forbidden for name in names):
             raise ValueError(

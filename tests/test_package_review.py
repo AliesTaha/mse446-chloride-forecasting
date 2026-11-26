@@ -32,6 +32,7 @@ def repo(tmp_path, monkeypatch):
             {
                 "output_sha256": {"technical-report.pdf": fixture_hash},
                 "builder_sha256": fixture_hash,
+                "inputs": [{"path": "docs/receipts/weather-summary.json", "sha256": fixture_hash}],
             }
         )
     )
@@ -147,3 +148,28 @@ def test_stale_report_binding_never_publishes(repo, tmp_path, changed):
     with pytest.raises(ValueError, match="Archive report binding differs"):
         packager.package(output)
     assert not output.exists() and not output.with_suffix(".json").exists()
+
+
+def test_changed_report_input_prevents_archive_publication(repo, tmp_path):
+    (repo / "docs/receipts/weather-summary.json").write_text('{"changed": true}')
+    subprocess.run(["git", "-C", str(repo), "add", "."], check=True)
+    subprocess.run(
+        [
+            "git",
+            "-C",
+            str(repo),
+            "-c",
+            "user.name=Test",
+            "-c",
+            "user.email=test@example.invalid",
+            "commit",
+            "-qm",
+            "Changed input",
+        ],
+        check=True,
+    )
+    output = tmp_path / "stale-report.zip"
+    with pytest.raises(ValueError, match="Archive report input differs"):
+        packager.package(output)
+    assert not output.exists()
+    assert not output.with_suffix(".json").exists()

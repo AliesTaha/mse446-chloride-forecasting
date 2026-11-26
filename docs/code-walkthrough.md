@@ -193,7 +193,7 @@ Each model-fitting stage prints a small error table. MAE and RMSE are both in mg
 
 A printed table indicates that a fit reached scoring. The full runner must still exit successfully after its verification commands. For a skipped weather fold, read its coverage status; a skipped fit has no measured error and must not be treated as a zero-error result.
 
-Report generation is another separate step. `results/report-sources.json` records 17 numeric input hashes, the report builder revision, and hashes of the PDF, prose and figures. `scripts/verify_report.py` checks that the committed delivered PDF and current builder agree with the saved build receipt. That check catches a stale export; it does not review the reasoning or the group's video.
+Report generation is another separate step. `results/report-sources.json` records 17 numeric input hashes, the report builder revision, and hashes of the PDF, prose and figures. `scripts/verify_report.py` checks that the committed delivered PDF, current builder and 11 committed extension inputs agree with the saved build receipt. Generated primary inputs are verified by the scientific replay rather than required to preserve old run-provenance bytes. That check catches a stale export; it does not review the reasoning or the group's video.
 
 
 ## Station-specific versus pooled Ridge
