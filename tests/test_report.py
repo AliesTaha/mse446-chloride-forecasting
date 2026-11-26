@@ -44,6 +44,7 @@ def test_report_renders_and_reads_changed_metrics(tmp_path):
         "weather-source-quality.json",
         "prediction-source-audit.json",
         "station-model-summary.json",
+        "station-gap-coverage.json",
     ]:
         shutil.copyfile(RECEIPTS / name, local_receipts / name)
     historical_path = local_receipts / "historical-selection-summary.json"
@@ -54,12 +55,18 @@ def test_report_renders_and_reads_changed_metrics(tmp_path):
     station = json.loads(station_path.read_text())
     station["pooled_descriptive"]["metrics"]["ridge_station"]["mae"] = 77.25
     station_path.write_text(json.dumps(station))
+    gap_path = local_receipts / "station-gap-coverage.json"
+    gap = json.loads(gap_path.read_text())
+    above = next(group for group in gap["pooled"]["groups"] if group["gap_group"] == "above")
+    above["metrics"]["ridge_station"]["squared_error_share"] = 0.1234
+    gap_path.write_text(json.dumps(gap))
     build(root=tmp_path, receipts=local_receipts)
     assert (tmp_path / "technical-report.pdf").read_bytes().startswith(b"%PDF-")
     sections = json.loads((tmp_path / "report-content.json").read_text())
     text = "\n".join(p for _, paragraphs in sections for p in paragraphs)
     assert "boosting MAE 99.25 mg/L" in text
     assert "local Ridge 77.25" in text
+    assert "contribute 12.3% of local Ridge squared error" in text
     assert "179 forecasts at 4 sites" in text
     assert "2,000 test exceedances" in text
     assert "detected 1,500" in text
@@ -68,7 +75,7 @@ def test_report_renders_and_reads_changed_metrics(tmp_path):
     assert "not a nested historical model-selection simulation" in text
     assert len([heading for heading, _ in sections if heading.startswith("Appendix")]) == 6
     sources = json.loads((tmp_path / "report-sources.json").read_text())
-    assert len(sources["inputs"]) == 16
+    assert len(sources["inputs"]) == 17
     assert len(sources["output_sha256"]) == 10
     for name, checksum in sources["output_sha256"].items():
         assert hashlib.sha256((tmp_path / name).read_bytes()).hexdigest() == checksum

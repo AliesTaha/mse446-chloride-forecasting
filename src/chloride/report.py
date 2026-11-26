@@ -93,6 +93,12 @@ def exploratory_sections(receipts: Path) -> list[tuple[str, list[str]]]:
         for fold in station_models["folds"]
     )
     station_groups = station_models["station_year_comparison"]
+    gap_coverage = json.loads((receipts / "station-gap-coverage.json").read_text())
+    above_gap = next(
+        group for group in gap_coverage["pooled"]["groups"] if group["gap_group"] == "above"
+    )
+    gap_2020 = next(fold for fold in gap_coverage["folds"] if fold["forecast_year"] == 2020)
+    above_2020 = next(group for group in gap_2020["groups"] if group["gap_group"] == "above")
     return [
         (
             "Appendix A: exploratory temporal comparisons",
@@ -284,6 +290,7 @@ def exploratory_sections(receipts: Path) -> list[tuple[str, list[str]]]:
                 f"Five expanding 2016-2020 forecast folds require at least 24 feature-eligible fitting rows per station. That extra gate removes {sum(fold['forecast_rows_before_gate'] for fold in station_models['folds']) - station_models['pooled_descriptive']['rows']} visits from the earlier-year cohort. All methods use the same eligible station histories and forecast rows; each local estimator is fitted only to its own station's history. There are {station_models['pooled_descriptive']['rows']:,} forecasts at {station_models['pooled_descriptive']['stations']} stations. Earlier forecast observations may become later history, but models are not refitted during a forecast year.",
                 f"Pooled descriptive MAE is {station_metrics['ridge_pooled']['mae']:.2f} mg/L for pooled Ridge, versus local Ridge {station_metrics['ridge_station']['mae']:.2f} and the median {station_metrics['seasonal_median']['mae']:.2f}. Local Ridge improves on pooled Ridge in {local_wins} of five years; the median beats local Ridge in {median_local_wins}. Local Ridge RMSE is {station_metrics['ridge_station']['rmse']:.2f}, versus {station_metrics['ridge_pooled']['rmse']:.2f} pooled and {station_metrics['seasonal_median']['rmse']:.2f} for the median. The MAE gain therefore does not imply improvement on every metric.",
                 f"Local Ridge has lower MAE in {station_groups['local_lower_mae']:,} of {station_groups['groups']:,} station/year groups and higher MAE in {station_groups['local_higher_mae']}. These overlapping groups are not independent significance trials. Local/global scaling and effective regularization per observation differ. The comparison supports considering station-specific predictive structure, but does not identify a causal pooling effect or model contaminant-transport physics.",
+                f"A post-inspection diagnostic finds {above_gap['rows']} forecasts ({above_gap['rows'] / gap_coverage['pooled']['rows']:.1%}) with elapsed days above their station's fitting maximum. These contribute {above_gap['metrics']['ridge_station']['squared_error_share']:.1%} of local Ridge squared error; {above_2020['rows']} occur in 2020. Every forecast is retained. The pattern varies by year and does not identify a causal gap effect: stations and targets differ across groups. See station-gap-coverage.json for all groups and reconciled error totals.",
                 "The extra fitting-history gate and omitted coordinates also prevent treating a difference from the older full-cohort Ridge table as a pure pooling effect. Results remain exploratory after outcome inspection. Reproduce with bash scripts/reproduce_station_models.sh; see docs/station-model-results.md and station-model-summary.json. The verifier reconstructs shared cohorts, features, baselines and metrics, but does not independently refit Ridge.",
             ],
         ),
@@ -569,6 +576,7 @@ def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
             "weather-source-quality.json",
             "prediction-source-audit.json",
             "station-model-summary.json",
+            "station-gap-coverage.json",
         ]
     ]
     source_manifest = {
