@@ -6,6 +6,12 @@ on:
     branches: [quality-audit]
     paths:
       - .github/workflows/reproduction.yml
+      - src/chloride/weather_data.py
+      - src/chloride/weather_experiment.py
+      - src/chloride/verify_weather.py
+      - scripts/reproduce_weather.sh
+      - docs/receipts/weather-*.json
+      - docs/source-snapshots/weather/**
       - src/chloride/data.py
       - src/chloride/experiment.py
       - src/chloride/verify.py
@@ -68,3 +74,8 @@ jobs:
             results/historical-selection/summary.json
             results/historical-selection/verification.json
             results/historical-selection/predictions.csv
+            results/weather/summary.json
+            results/weather/verification.json
+            results/weather/predictions.csv
+            results/weather/cohort.csv
+            results/weather/coverage.csv

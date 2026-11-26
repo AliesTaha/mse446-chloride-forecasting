@@ -15,6 +15,7 @@ run_stage bash scripts/reproduce_exploratory.sh
 run_stage bash scripts/reproduce_historical_selection.sh
 run_stage uv run python scripts/audit_physical_sources.py \
     --snapshot-dir docs/source-snapshots/physical --output results/physical-source-replay
+run_stage bash scripts/reproduce_weather.sh
 run_stage uv run python scripts/verify_slides.py deliverables/chloride-slides-draft.pptx \
     --specification docs/receipts/slides-content.json --receipt results/presentation-content-check.json
 
