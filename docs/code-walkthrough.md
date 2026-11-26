@@ -27,7 +27,7 @@ The April measurement is never included in these features. Under the 30-day dela
 3. `data.py`: choose stations from the original training history and build features using strictly earlier dates. In the backtests, derive eligibility independently in each fold.
 4. `experiment.py`: fit the historical baselines and preprocessing/model pipelines. Validation selects only the small declared parameter grid. Frozen evaluation refits through 2022 and scores 2023–2025. The fitted estimators do not learn from test labels; earlier observed test labels may become later historical features.
 5. `experiment.py`: compute errors, exceedance decisions, seasonal breakdowns, and paired station-bootstrap differences. The uncertainty unit is a station, not a visit.
-6. `verify.py`: compare the reproduced scientific outputs with the committed receipt. Code and environment provenance can change; the scientific outputs must match within the stated numerical tolerance.
+6. `verify.py`: check artifact hashes, recompute scientific summaries from saved predictions, and compare with the committed receipt. Code and environment provenance can change; scientific outputs must match within the stated tolerance. `provenance.py` distinguishes a checkout from an exported archive and records when revision information is unavailable.
 7. `report.py`: build the report and figures. `backtest.py` and `diagnostics.py` write the exploratory extensions separately.
 
 ## Why these baselines?
@@ -74,3 +74,7 @@ A single reading above the long-term guideline is an observation, not proof of c
 - What did each person actually review, implement, reproduce, or explain?
 
 If any answer is unclear, trace one station through the exported data and inspect its features and predictions before recording. Do not claim work or understanding merely because it appears in a generated script.
+
+## Why the calendar values are fixed
+
+Sine and cosine encode month around a circle. The original experiment calculated twelve values, one per month. A Linux reproduction differed from macOS by one floating-point rounding unit for a few entries, even though all source data and every other feature were identical. The code now uses those twelve original values as a fixed lookup. This preserves the frozen data bytes and original experiment on both architectures; it is not an outcome-driven feature change. The near-zero entries are retained intentionally rather than rounded after test inspection.

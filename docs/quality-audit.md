@@ -18,7 +18,7 @@ The initial deliverable is a working first draft, not the completion standard fo
 | Further analysis | Training-only temporal backtests, feature ablation, error distribution and station heterogeneity | Five earlier-year folds, loss and feature ablations, classifier comparisons and station/error diagnostics implemented |
 | Software quality | Clear API, explicit configuration, typed public interfaces, useful errors, modular tests | Input contracts and resolved estimator manifest added; broader interface review pending |
 | Reproduction | Source hashes, clean environment, one command, automated numeric comparison | Fresh clone at 1882c5c downloaded all seven sources and passed full primary reproduction, numerical verification and 35 tests |
-| CI | Unit tests plus miniature offline end-to-end pipeline/report generation | 39 passing tests; fresh Linux full-data reproduction and ordinary CI passed; committed PPTX verified |
+| CI | Unit tests plus miniature offline end-to-end pipeline/report generation | 43 passing tests; Gitless archive reproduction, fresh Linux full-data reproduction and ordinary CI passed; committed PPTX verified |
 | Reporting | All figures/tables generated from one result source; no stale hardcoded findings | Report and slide charts derive from saved outputs; script refreshed; source hashes and PPTX content checks recorded |
 | Slides | Editable charts, readable rendering, source notes, sufficient method/code detail | 17-slide local PPTX: 13 main plus 4 optional appendices; six editable charts, actual code excerpt and narration notes; rendered and validated |
 | Teaching handoff | Team can explain data flow, assumptions, metrics, negative result and limitations | Worked walkthrough, oral-defense questions and updated timed narration committed; group rehearsal still required |
@@ -150,3 +150,9 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - Replaced unconditional Git calls with explicit checkout, archive-marker and unavailable provenance modes. Exact source hashes remain recorded; an archive revision marker does not claim that extracted files are unedited. An unrelated enclosing repository is never accepted as the project's Git root.
 - Added Git export-substitution for SOURCE_REVISION and tests that create a real archive, extract it without .git, handle missing Git executables, preserve dirty status, and reject parent-repository attribution. All 43 tests pass.
 - Added a review-package command that requires a clean committed revision, checks required deliverables and the expanded revision, refuses output overwrite, and excludes local data/environments/results/Git internals. Full execution of the extracted project is still required before calling that package verified.
+
+### Pass 14: extracted review archive verified
+
+- Exported revision 4f174cc as a 582,805-byte ZIP with source, tests, dependencies, instructions and reviewed deliverables. The archive excludes Git internals, environments, raw data and generated result folders. Its expanded SOURCE_REVISION equals the packaged commit.
+- Extracted it into a new directory without .git, installed a new environment, supplied the previously verified raw-data cache, and ran the complete reproduction command. It exited zero, recorded archive-marker provenance, passed all five scientific comparisons and 15 artifact checks, generated a report and passed 43 tests.
+- A fresh public-download Linux run at the same code revision also passed (45879168407). Packaging and execution receipts distinguish these acquisition paths. The ZIP remains a review draft because the group owns the final reflection, contribution statement and recording.

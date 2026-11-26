@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "package": {
+    "status": "packaged; extracted execution must be verified separately",
+    "revision": "4f174cc984b8eef13c16d163366c970bd9b97635",
+    "archive": "results/review/mse446-review-4f174cc.zip",
+    "members": 76,
+    "bytes": 582805,
+    "sha256": "8c4194eef9c3de9d5c0f523692678fbbdb5a82b662a30a86cd30964b238feb49",
+    "group_work_pending": [
+      "AI reflection",
+      "actual contributions",
+      "rehearsal",
+      "video",
+      "submission"
+    ]
+  },
+  "command": "bash scripts/reproduce.sh",
+  "exit_code": 0,
+  "extracted_project": "/var/folders/cl/qyg89mfj7330rvlh8rqk9lhr0000gn/T/mse446-source-archive-gn7mj1pe/mse446-chloride-forecasting",
+  "git_directory_present": false,
+  "source_acquisition": "Copied previously checksum-verified raw snapshot to save redundant downloads; download stage reverified every cached source. Fresh public downloads separately passed on Linux at the same code commit.",
+  "provenance": {
+    "git_commit": "4f174cc984b8eef13c16d163366c970bd9b97635",
+    "revision_source": "archive-marker",
+    "git_worktree_status": null
+  },
+  "verification": {
+    "status": "passed",
+    "reference": "docs/receipts/evaluation.json",
+    "scenarios": [
+      "primary",
+      "lag30",
+      "censor_half",
+      "lag30_common",
+      "censor_half_common"
+    ],
+    "relative_tolerance": 1e-10,
+    "absolute_tolerance": 1e-12,
+    "scope": "All scientific fields in the committed evaluation receipt; provenance excluded",
+    "artifact_verification": {
+      "hashed_files": 15,
+      "recomputed_scenarios": [
+        "primary",
+        "lag30",
+        "censor_half",
+        "lag30_common",
+        "censor_half_common"
+      ]
+    },
+    "summary_only": false
+  },
+  "tests_passed": 43,
+  "linux_run": "https://github.com/AliesTaha/mse446-chloride-forecasting/actions/runs/45879168407",
+  "log_sha256": "11568a8e0facd4cc35c9c03ec58b20b0ce33fb5fb0bc79adc338fe14e63a359f",
+  "report_generated": true,
+  "limitations": [
+    "Group-owned reflection, contributions, video and submission are incomplete.",
+    "Archive-generated report was not separately visually reviewed; the bundled report draft was reviewed previously.",
+    "Exploratory fits are not rerun by the primary reproduction command."
+  ]
+}
