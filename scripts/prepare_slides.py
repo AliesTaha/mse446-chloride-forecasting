@@ -27,7 +27,7 @@ def prepare():
     pooled = earlier["pooled_descriptive_regression"]
     slides = []
 
-    def add(title, body, source, chart=None, code=None, appendix=False):
+    def add(title, body, source, chart=None, code=None, appendix=False, code_source=None):
         slides.append(
             {
                 "title": title,
@@ -35,6 +35,7 @@ def prepare():
                 "source": source,
                 "chart": chart,
                 "code": code,
+                "code_source": code_source,
                 "appendix": appendix,
             }
         )
@@ -232,6 +233,7 @@ def prepare():
         'side = "left" if availability_days == 0 else "right"\n'
         "idx = np.searchsorted(dates, cutoff, side=side) - 1\n"
         "good = idx >= 2",
+        code_source={"path": "src/chloride/data.py", "function": "build_features"},
     )
     add(
         "Conclusion and next research steps",
@@ -361,6 +363,7 @@ def prepare():
         slides[expected_number - 1]["narration"] = body.strip()
     inputs = [
         narration_path,
+        ROOT / "src/chloride/data.py",
         OUT / "evaluation.json",
         OUT / "data-audit.json",
         OUT / "seasonal-errors.csv",

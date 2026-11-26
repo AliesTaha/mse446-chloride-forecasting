@@ -1,6 +1,7 @@
 """Verify semantic integrity of the committed deck without an authoring runtime."""
 
 import importlib.util
+import json
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
@@ -91,3 +92,24 @@ def test_deck_verifier_checks_actual_playback_order(tmp_path, mutation):
     }[mutation]
     with pytest.raises(ValueError, match=message):
         module.verify(output, SPECIFICATION)
+
+
+def test_displayed_code_is_bound_to_current_implementation(tmp_path):
+    source = tmp_path / "src/chloride/data.py"
+    source.parent.mkdir(parents=True)
+    source.write_text((ROOT / "src/chloride/data.py").read_text())
+    module.verify(DECK, SPECIFICATION, source_root=tmp_path)
+    source.write_text(source.read_text().replace("good = idx >= 2", "good = idx >= 3"))
+    with pytest.raises(ValueError, match="code excerpt differs from current source"):
+        module.verify(DECK, SPECIFICATION, source_root=tmp_path)
+
+
+def test_code_slide_requires_a_source_location(tmp_path):
+    content = json.loads(SPECIFICATION.read_text())
+    for slide in content["slides"]:
+        if slide.get("code"):
+            slide.pop("code_source")
+    changed = tmp_path / "spec.json"
+    changed.write_text(json.dumps(content))
+    with pytest.raises(ValueError, match="code source missing"):
+        module.verify(DECK, changed)

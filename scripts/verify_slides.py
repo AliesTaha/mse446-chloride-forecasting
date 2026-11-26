@@ -1,6 +1,7 @@
 """Check a generated PPTX against its evidence-derived slide specification."""
 
 import argparse
+import ast
 import hashlib
 import json
 import posixpath
@@ -23,8 +24,11 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def verify(pptx: Path, specification: Path):
+def verify(pptx: Path, specification: Path, *, source_root=None):
     content = json.loads(specification.read_text())
+    source_root = (
+        Path(source_root) if source_root is not None else Path(__file__).resolve().parents[1]
+    )
     chart_count = 0
     with zipfile.ZipFile(pptx) as package:
         actual_slides = [
@@ -70,6 +74,27 @@ def verify(pptx: Path, specification: Path):
                         " ".join(slide[field].split()) in normalized_text,
                         f"Slide {index} {field} mismatch",
                     )
+            if slide.get("code"):
+                location = slide.get("code_source")
+                require(isinstance(location, dict), f"Slide {index} code source missing")
+                path = source_root / location["path"]
+                require(path.is_file(), f"Slide {index} code source file missing")
+                source = path.read_text()
+                functions = [
+                    node
+                    for node in ast.parse(source).body
+                    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+                    and node.name == location["function"]
+                ]
+                require(len(functions) == 1, f"Slide {index} code source function missing")
+                actual_code = ast.get_source_segment(source, functions[0])
+                # Ignore display indentation, but require the consecutive lines of
+                # the excerpt to occur inside the named implementation function.
+                normalize = lambda value: "\n".join(line.strip() for line in value.splitlines())
+                require(
+                    normalize(slide["code"]) in normalize(actual_code),
+                    f"Slide {index} code excerpt differs from current source function",
+                )
             rels_path = posixpath.join(
                 posixpath.dirname(slide_path), "_rels", posixpath.basename(slide_path) + ".rels"
             )
@@ -145,7 +170,7 @@ def verify(pptx: Path, specification: Path):
         "native_chart_data_sets": chart_count,
         "pptx_sha256": hashlib.sha256(pptx.read_bytes()).hexdigest(),
         "specification_sha256": hashlib.sha256(specification.read_bytes()).hexdigest(),
-        "scope": "Displayed slide order/count, titles, body/code text, source notes, exact narration text and chart labels/numeric caches and zero-based bar axes; package/layout/workbook checks are separate.",
+        "scope": "Displayed slide order/count, titles, body/code text, source notes, exact narration text, code excerpt against its source function and chart labels/numeric caches and zero-based bar axes; package/layout/workbook checks are separate.",
     }
 
 
