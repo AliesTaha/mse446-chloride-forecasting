@@ -109,3 +109,27 @@ def test_resolved_estimator_manifest_records_scientific_defaults():
     assert record["boosting"][-1]["parameters"]["loss"] == "squared_error"
     assert record["ridge"][0]["parameters"]["strategy"] == "median"
     json.dumps(record, allow_nan=False)
+
+
+def test_cluster_interval_preserves_visit_weighting_and_station_blocks():
+    # An analytical two-station example: A has one paired error difference of
+    # zero; B has three differences of ten. Two whole-station draws yield only
+    # 0 (AA), 7.5 (AB or BA), or 10 (BB), with probabilities 1/4, 1/2, 1/4.
+    # Equal station weighting would incorrectly report a point difference of 5.
+    frame = pd.DataFrame(
+        {
+            "station": ["A", "B", "B", "B"],
+            "target": [20.0, 20.0, 20.0, 20.0],
+            "boosting": [20.0, 20.0, 20.0, 20.0],
+            "ridge": [20.0, 30.0, 30.0, 30.0],
+        }
+    )
+    result = cluster_interval(frame, "ridge")
+    assert result["difference_comparator_minus_boosting"] == 7.5
+    assert result["ci95_low"] == 0.0
+    assert result["ci95_high"] == 10.0
+    # The resampling unit is the station, not the order of rows in a CSV.
+    assert cluster_interval(frame.iloc[[2, 0, 3, 1]], "ridge") == result
+    # Duplicating every visit leaves this visit-weighted estimand and its
+    # station-block bootstrap unchanged; it does not create new stations.
+    assert cluster_interval(pd.concat([frame, frame], ignore_index=True), "ridge") == result

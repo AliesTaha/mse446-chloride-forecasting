@@ -52,6 +52,21 @@ Each replicate samples station IDs with replacement and includes all paired erro
 
 The reported difference is comparator MAE minus boosting MAE. Positive values favor boosting. Negative values favor the comparator. The original median comparison interval is entirely negative, so it does not support the proposed boosting improvement. Stations can still be spatially correlated; station resampling does not resolve that limitation. The interval also does not account for every possible model-selection decision.
 
+### A hand-checkable bootstrap example
+
+This is a teaching example, not another study result. Suppose station A has one visit where the two models have equal absolute error, and station B has three visits where the comparator's absolute error is 10 mg/L larger. Across all four visits the difference is `(0 + 10 + 10 + 10) / 4 = 7.5 mg/L`. Giving each station equal weight would instead produce 5 mg/L, which answers a different question.
+
+A bootstrap replicate draws two stations with replacement. There are four equally likely ordered draws:
+
+| Draw | Included visits | Paired mean error difference |
+| --- | ---: | ---: |
+| A, A | 2 | 0 mg/L |
+| A, B | 4 | 7.5 mg/L |
+| B, A | 4 | 7.5 mg/L |
+| B, B | 6 | 10 mg/L |
+
+The code keeps each station's visits together, preserves the pairing of model errors, and divides by the number of visits in that replicate. It does not average station means or resample individual visits as if independent. An analytical regression test checks the 7.5 mg/L point difference, interval endpoints, row-order invariance and invariance to duplicating every visit. The example verifies the weighting logic; it does not remove the real study's spatial-dependence limitation.
+
 ## Concentration prediction versus event prediction
 
 Thresholding a regression prediction at 120 mg/L produces an event decision. It does not produce a calibrated probability. The dedicated classifier produces a probability-like score, uses a fixed 0.5 decision threshold, and has separate probability metrics. Compare these methods on identical visits and include both missed events and false alarms.
