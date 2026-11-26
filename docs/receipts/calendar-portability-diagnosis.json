@@ -23,5 +23,5 @@
   "repair": "Use twelve frozen calendar values from the original feature snapshot; retain near-zero values and the strict byte checksum.",
   "linux_table_after_repair_byte_identical": true,
   "mac_full_data_rebuild_preserves_frozen_hash": true,
-  "linux_end_to_end_after_repair": "pending"
+  "linux_end_to_end_after_repair": "passed: GitHub Actions run 45878624804, commit 3d9883192dc9ad946bfa93b6c7673a24a31f2726"
 }

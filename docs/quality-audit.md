@@ -18,7 +18,7 @@ The initial deliverable is a working first draft, not the completion standard fo
 | Further analysis | Training-only temporal backtests, feature ablation, error distribution and station heterogeneity | Five earlier-year folds, loss and feature ablations, classifier comparisons and station/error diagnostics implemented |
 | Software quality | Clear API, explicit configuration, typed public interfaces, useful errors, modular tests | Input contracts and resolved estimator manifest added; broader interface review pending |
 | Reproduction | Source hashes, clean environment, one command, automated numeric comparison | Fresh clone at 1882c5c downloaded all seven sources and passed full primary reproduction, numerical verification and 35 tests |
-| CI | Unit tests plus miniature offline end-to-end pipeline/report generation | 38 passing tests including offline pipeline, report rendering and prediction/artifact consistency; CI also checks the committed PPTX |
+| CI | Unit tests plus miniature offline end-to-end pipeline/report generation | 39 passing tests; fresh Linux full-data reproduction and ordinary CI passed; committed PPTX verified |
 | Reporting | All figures/tables generated from one result source; no stale hardcoded findings | Report and slide charts derive from saved outputs; script refreshed; source hashes and PPTX content checks recorded |
 | Slides | Editable charts, readable rendering, source notes, sufficient method/code detail | 17-slide local PPTX: 13 main plus 4 optional appendices; six editable charts, actual code excerpt and narration notes; rendered and validated |
 | Teaching handoff | Team can explain data flow, assumptions, metrics, negative result and limitations | Worked walkthrough, oral-defense questions and updated timed narration committed; group rehearsal still required |
@@ -138,3 +138,9 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - Downloaded the failed runner's feature table rather than weakening the check. Shape, dtypes, schema metadata and all non-calendar columns are identical. Only month_sin and month_cos differ, with maximum absolute difference 5.55e-17: a platform libm rounding difference.
 - Replaced runtime trigonometry with the twelve original frozen values. Repairing those two columns in the Linux table reproduces the exact original Parquet bytes. The local full-data rebuild and strict artifact/prediction verification also pass unchanged.
 - Added a mathematical-equivalence and exact-value regression test. A new Linux end-to-end run is still required; do not treat this local repair proof as a completed cross-platform reproduction.
+
+### Pass 12: verified full-data Linux reproduction
+
+- GitHub Actions run 45878624804 at 3d98831 completed successfully on Ubuntu x86_64 with fresh public downloads. Primary feature bytes match the original Mac snapshot. All five scientific views agree within the unchanged reference tolerances, strict 15-artifact verification passes, and all 39 tests pass.
+- Downloaded the run's evaluation, verification and feature artifacts and independently compared them with the local results. No scientific differences found. The Linux-generated PDF was not separately visually reviewed, and exploratory fits were not rerun by this workflow.
+- Packaging review identified a remaining issue: evaluate currently calls Git directly, so a plain source ZIP without .git would fail. Fix archive provenance and verify an extracted archive before calling the review package reproducible. This is pending work, not a reason to submit a broken archive.
