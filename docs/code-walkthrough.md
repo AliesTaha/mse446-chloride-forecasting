@@ -1,0 +1,76 @@
+# Understanding and explaining the project
+
+This guide is for the group to read alongside the code and generated results. It does not substitute for running the pipeline or checking the claims. Speaking assignments and actual contributions are separate.
+
+## The prediction task
+
+One example is one station visit. The target is that visit's measured chloride concentration. The predictors contain information from earlier visits, the station's coordinates, and the current visit date. We know the planned date at prediction time; we do not know the new laboratory measurement. The intended population is established monitoring stations, not new stations.
+
+The data are irregularly sampled. “Previous reading” means the last valid observed visit, not yesterday or last month. The elapsed-days predictor tells the model how old that information is. Performance is measured only at observed visits and cannot establish what happened between them.
+
+## A small worked feature example
+
+Suppose a station has earlier valid readings of 10, 20, and 30 mg/L, collected on January 1, February 1, and March 1. A new visit is planned for April 1.
+
+- lag1 = 30, lag2 = 20, lag3 = 10 mg/L.
+- lag_mean = (30 + 20 + 10) / 3 = 20 mg/L.
+- lag_std uses the sample standard deviation: sqrt(((30−20)^2 + (20−20)^2 + (10−20)^2) / 2) = 10 mg/L.
+- days_since = 31 days from March 1 to April 1.
+- Month is encoded as sine and cosine so December and January remain neighbors around the annual cycle.
+
+The April measurement is never included in these features. Under the 30-day delay scenario, the March 1 reading is available by April 1. A March 20 reading would not yet be available, even if it appears earlier in the file. The feature builder finds eligible historical dates rather than relying on row order.
+
+## Follow the pipeline
+
+1. `download.py`: read the pinned official resource manifest. Check a cached file's SHA-256 or download to a temporary file and verify it before publishing it. A changed source is an error, not an invitation to silently replace the study data.
+2. `data.py`: read bounded chunks, identify chloride, adapt the pre/post-March-2021 schemas, normalize station keys, interpret quality codes, and retain source-record ordinals. Apply the declared censoring rule and resolve duplicate station/date observations. Export an audit explaining every record's disposition.
+3. `data.py`: choose stations from the original training history and build features using strictly earlier dates. In the backtests, derive eligibility independently in each fold.
+4. `experiment.py`: fit the historical baselines and preprocessing/model pipelines. Validation selects only the small declared parameter grid. Frozen evaluation refits through 2022 and scores 2023–2025. The fitted estimators do not learn from test labels; earlier observed test labels may become later historical features.
+5. `experiment.py`: compute errors, exceedance decisions, seasonal breakdowns, and paired station-bootstrap differences. The uncertainty unit is a station, not a visit.
+6. `verify.py`: compare the reproduced scientific outputs with the committed receipt. Code and environment provenance can change; the scientific outputs must match within the stated numerical tolerance.
+7. `report.py`: build the report and figures. `backtest.py` and `diagnostics.py` write the exploratory extensions separately.
+
+## Why these baselines?
+
+Persistence asks whether a new model can improve on simply repeating the latest measurement. The seasonal median asks whether long-run station-specific seasonality already provides a strong forecast. A median is a natural comparator for absolute error: in a fixed sample, a median minimizes the sum of absolute deviations.
+
+The seasonal baseline has station-specific information that the pooled ML models only represent indirectly through coordinates and historical values. This is a meaningful design difference, not proof that every ML approach is inferior. A model with explicit station effects could be a future comparison. The original study tests these implementations and features, not all possible algorithms.
+
+The original median is fitted on rows that already have sufficient history for the feature matrix. A separate exploratory sensitivity permits all valid historical visits. This distinction is disclosed instead of silently changing the original comparator after seeing its performance.
+
+## Why can MAE and RMSE disagree?
+
+MAE averages error magnitudes. RMSE squares each error before averaging, then returns to concentration units by taking a square root. A few large misses can therefore influence RMSE much more strongly. A model can improve the most extreme misses while becoming slightly worse on many ordinary visits.
+
+Both original ML estimators optimize squared-error objectives, even though the validation selection criterion is MAE. The exploratory absolute-error booster addresses that mismatch. It improves boosting in the earlier-year checks but still does not beat the seasonal median there. That is an observed result for the declared settings, not a universal theorem about boosting.
+
+## What does the bootstrap interval mean?
+
+Each replicate samples station IDs with replacement and includes all paired errors from each selected station. We divide the sum of paired error differences by the corresponding number of visits. This preserves within-station dependence and the original visit-weighted estimand.
+
+The reported difference is comparator MAE minus boosting MAE. Positive values favor boosting. Negative values favor the comparator. The original median comparison interval is entirely negative, so it does not support the proposed boosting improvement. Stations can still be spatially correlated; station resampling does not resolve that limitation. The interval also does not account for every possible model-selection decision.
+
+## Concentration prediction versus event prediction
+
+Thresholding a regression prediction at 120 mg/L produces an event decision. It does not produce a calibrated probability. The dedicated classifier produces a probability-like score, uses a fixed 0.5 decision threshold, and has separate probability metrics. Compare these methods on identical visits and include both missed events and false alarms.
+
+A single reading above the long-term guideline is an observation, not proof of chronic exposure or ecological harm. A monitoring deployment would require operational validation and a clear cost for missed events relative to extra sampling.
+
+## Questions the group should be able to answer
+
+- What information is available immediately before the visit, and what is unavailable?
+- Why is a random row split inappropriate here?
+- Why may an earlier test measurement be used for a later test feature without retraining the model?
+- How is station eligibility prevented from depending on future observations?
+- How are censored readings, approximate results, and unreliable measurements distinguished?
+- Which duplicate rule is used, and where can a specific decision be inspected?
+- Why does the median baseline deserve serious consideration?
+- What does a negative comparator-minus-boosting interval mean?
+- Why can lower RMSE coexist with higher MAE?
+- Why are permutation importance rankings not causal explanations?
+- What did the dedicated classifier trade away to reduce false alarms?
+- Why are the earlier-year extensions exploratory even though their forecast years are chronological?
+- Which TA suggestions were implemented, and which remain limitations or future work?
+- What did each person actually review, implement, reproduce, or explain?
+
+If any answer is unclear, trace one station through the exported data and inspect its features and predictions before recording. Do not claim work or understanding merely because it appears in a generated script.
