@@ -15,6 +15,7 @@ from sklearn.metrics import average_precision_score, precision_recall_curve
 from sklearn.pipeline import make_pipeline
 from threadpoolctl import threadpool_limits
 
+from chloride.console import print_scores
 from chloride.data import FEATURES, build_features, clean_records, eligible_stations, read_records
 from chloride.download import sha256_file
 from chloride.experiment import SEED, median_predict, predictions, score
@@ -182,7 +183,18 @@ def run():
         forecast, metadata = run_fold(visits, year, configs)
         forecasts.append(forecast)
         folds.append(metadata)
-        print(json.dumps(metadata), flush=True)
+        print_scores(
+            f"Exploratory {metadata['forecast_year']}: {metadata['forecast_rows']:,} visits "
+            f"at {metadata['forecast_stations']:,} stations; later-selected fixed settings",
+            metadata["regression"],
+        )
+        classifier = metadata["event_comparison"]["classifier"]
+        print(
+            f"Classifier: {classifier['true_positive']} detections, "
+            f"{classifier['false_positive']} false alarms, "
+            f"{classifier['false_negative']} missed exceedances.",
+            flush=True,
+        )
     combined = pd.concat(forecasts, ignore_index=True)
     if combined.duplicated(["station", "date"]).any():
         raise ValueError("Overlapping forecast visits across folds")
@@ -218,6 +230,9 @@ def run():
     (output / "earlier-year-summary.json").write_text(
         json.dumps(receipt, indent=2, allow_nan=False)
     )
+
+    print_scores("Pooled earlier-year errors (descriptive)", pooled)
+    print(f"Full results and provenance: {output / 'earlier-year-summary.json'}", flush=True)
 
 
 if __name__ == "__main__":

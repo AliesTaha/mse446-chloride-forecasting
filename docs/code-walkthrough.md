@@ -129,3 +129,17 @@ Both boosting versions use the same fixed structural settings and the same fitti
 For this pilot, `weather_minus_history_mae` means weather-model MAE minus original-feature boosting MAE. **Negative favors weather; positive favors the original features.** This direction differs from the primary comparator-minus-boosting interval, so always name the subtraction. The pooled difference is +0.166 mg/L, with mixed annual results. It provides no consistent improvement here; it does not establish that weather is harmful or that hydrology is irrelevant. The seasonal median remains better on this identical subset.
 
 A useful rehearsal question is: “Why did we retain the sparse result instead of switching to a weather station with better observed coverage?” The answer is that station selection and the 25 km rule were fixed before this extension ran. Switching after inspecting outcomes would define a new experiment requiring its own disclosed protocol. More complete, representative data and reviewed spatial matching remain valid future work.
+
+
+## Reading the run output
+
+Each model-fitting stage prints a small error table. MAE and RMSE are both in mg/L; the rounded terminal values are for reading, while the JSON receipts retain full precision. Fold headings name the forecast year and cohort size. Do not compare rows from different cohorts as if only the model changed.
+
+- `results/evaluation.json`: frozen primary test and its two sensitivities, including shared-cohort comparisons and paired station intervals.
+- `results/exploratory/earlier-year-summary.json`: fixed-setting earlier-year models, ablations and event decisions.
+- `results/historical-selection/summary.json`: earlier-only parameter selection, every candidate trial, selected settings and comparison with the fixed-setting forecasts.
+- `results/weather/summary.json`: the restricted complete-case pilot, yearly coverage gates and weather-minus-history differences.
+
+A printed table indicates that a fit reached scoring. The full runner must still exit successfully after its verification commands. For a skipped weather fold, read its coverage status; a skipped fit has no measured error and must not be treated as a zero-error result.
+
+Report generation is another separate step. `results/report-sources.json` records 15 numeric input hashes, the report builder revision, and hashes of the PDF, prose and figures. `scripts/verify_report.py` checks that the committed delivered PDF and current builder agree with the saved build receipt. That check catches a stale export; it does not review the reasoning or the group's video.

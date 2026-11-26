@@ -13,6 +13,7 @@ import pandas as pd
 from threadpoolctl import threadpool_limits
 
 from chloride.backtest import FOLD_END_YEARS, temporal_fold
+from chloride.console import print_scores
 from chloride.data import FEATURES, clean_records, read_records
 from chloride.download import sha256_file
 from chloride.experiment import make_model, predictions, score
@@ -123,11 +124,13 @@ def run():
         )
         forecasts.append(forecast)
         folds.append(fold)
+        print_scores(
+            f"Earlier-only selection, {fold['forecast_year']}: "
+            f"{fold['forecast_rows']:,} visits at {fold['forecast_stations']:,} stations",
+            fold["regression"],
+        )
         print(
-            json.dumps(
-                {key: fold[key] for key in ["forecast_year", "selected_configs", "regression"]}
-            ),
-            flush=True,
+            f"Selected settings: {json.dumps(fold['selected_configs'], sort_keys=True)}", flush=True
         )
     combined = pd.concat(forecasts, ignore_index=True)
     output = Path("results/historical-selection")
@@ -163,7 +166,14 @@ def run():
         "caveat": "Selection labels precede each forecast year, but data design and all outcomes have already been inspected. This is not untouched confirmation or a replacement for the original test.",
     }
     (output / "summary.json").write_text(json.dumps(receipt, indent=2, allow_nan=False) + "\n")
-    print(json.dumps(receipt["pooled_comparison"], indent=2))
+    print_scores(
+        "Pooled earlier-only selection errors (retrospective)",
+        {
+            name: values["historical_selection"]
+            for name, values in receipt["pooled_comparison"].items()
+        },
+    )
+    print(f"Full comparison, trials and provenance: {output / 'summary.json'}", flush=True)
 
 
 if __name__ == "__main__":

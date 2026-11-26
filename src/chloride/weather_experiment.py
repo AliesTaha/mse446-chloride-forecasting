@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 
+from chloride.console import print_scores
 from chloride.data import FEATURES
 from chloride.download import sha256_file
 from chloride.experiment import make_model, median_predict, score, validate_predictions
@@ -134,7 +135,14 @@ def main():
         folds.append(result)
         if prediction is not None:
             predictions.append(prediction)
-        print(json.dumps(result), flush=True)
+        if result["status"] == "evaluated":
+            print_scores(
+                f"Weather pilot {year}: {result['forecast_rows']:,} visits "
+                f"at {result['forecast_stations']:,} stations; identical complete-case rows",
+                result["metrics"],
+            )
+        else:
+            print(f"Weather pilot {year}: {result['status']}", flush=True)
     pooled = pd.concat(predictions, ignore_index=True) if predictions else None
     if pooled is not None:
         pooled.to_csv(OUT / "predictions.csv", index=False)
@@ -166,14 +174,20 @@ def main():
     }
     (OUT / "summary.json").write_text(json.dumps(receipt, indent=2) + "\n")
     print(
-        json.dumps(
-            {
-                key: receipt[key]
-                for key in ["available_primary_rows", "weather_complete_rows", "pooled"]
-            },
-            indent=2,
-        )
+        f"Weather coverage: {receipt['weather_complete_rows']:,} complete rows out of "
+        f"{receipt['available_primary_rows']:,} matched primary rows.",
+        flush=True,
     )
+    if receipt["pooled"] is not None:
+        print_scores(
+            "Pooled weather-pilot errors (restricted subset)", receipt["pooled"]["metrics"]
+        )
+        print(
+            f"Weather minus history MAE: {receipt['pooled']['weather_minus_history_mae']:+.3f} mg/L "
+            "(negative favors weather).",
+            flush=True,
+        )
+    print(f"Full coverage, results and provenance: {OUT / 'summary.json'}", flush=True)
 
 
 if __name__ == "__main__":

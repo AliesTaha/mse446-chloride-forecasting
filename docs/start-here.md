@@ -26,9 +26,9 @@ For the additional historical-selection audit, run `bash scripts/reproduce_histo
 uv run python scripts/audit_physical_sources.py --snapshot-dir docs/source-snapshots/physical --output results/physical-source-replay
 ```
 
-The complete runner covers the original study, exploratory backtests/source reconciliation, earlier-only selection, physical inventory feasibility, the weather pilot and slide-content verification. To run the weather stage separately after primary preparation, use `bash scripts/reproduce_weather.sh`. It uses pinned responses and compares identical complete-case cohorts. Report generation reads committed extension receipts; successfully generating the PDF alone does not establish that the extensions were rerun. The archive excludes bulk raw data, but includes the small physical response snapshots required for the last command.
+The complete runner covers the original study, exploratory backtests/source reconciliation, earlier-only selection, physical inventory feasibility, the weather pilot, slide-content verification and the delivered-report integrity check. To run the weather stage separately after primary preparation, use `bash scripts/reproduce_weather.sh`. It uses pinned responses and compares identical complete-case cohorts. Report generation reads committed extension receipts; successfully generating the PDF alone does not establish that the extensions were rerun. The archive excludes bulk raw data, but includes the small physical response snapshots required for the last command.
 
-For a single command covering every stage above plus slide-content verification, run `bash scripts/reproduce_all.sh`. It stops on any failed command. This is the same entry point used by full-data Linux CI.
+For a single command covering every stage above plus slide-content and report-export verification, run `bash scripts/reproduce_all.sh`. It stops on any failed command. This is the same entry point used by full-data Linux CI.
 
 ## Understand the main choices
 
