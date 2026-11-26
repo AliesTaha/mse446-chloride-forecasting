@@ -7,3 +7,6 @@ __pycache__/
 data/
 results/
 *.egg-info/
+
+# Temporary embedded chart-workbook staging from the presentation runtime.
+.chart-data-*/

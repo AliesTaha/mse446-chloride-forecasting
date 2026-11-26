@@ -1,8 +1,8 @@
 # Presentation draft and reproducible content
 
-The current reviewed file is `deliverables/chloride-slides-draft.pptx`. It contains **13 main slides and four optional appendix slides**. The main narration is `docs/video-script.md`; it has 1,033 technical words, with a planned final minute for the group's own AI reflection and actual contribution summary. Timing must be verified by rehearsal. The deck includes the narration and source references in speaker notes.
+The current reviewed file is `deliverables/chloride-slides-draft.pptx`. It contains **14 main slides and three optional appendix slides**. The main narration is `docs/video-script.md`; it has 1,066 technical words, with a planned final minute for the group's own AI reflection and actual contribution summary. Timing must be verified by rehearsal. The deck includes the narration and source references in speaker notes.
 
-The group must replace slide 13 before recording. No student contributions or personal reflection have been invented. Submit a copy of the slides actually used in the video, after completing this section.
+The group must replace slide 14 before recording. No student contributions or personal reflection have been invented. Submit a copy of the slides actually used in the video, after completing this section.
 
 ## Cloud-deck status
 
@@ -13,7 +13,7 @@ The earlier Spaces page (`page_da0efa6aaa6081918a4888a893839f76`) is an **older 
 1. `uv run python scripts/prepare_slides.py` generates `results/slides-content.json` from current primary results and the committed exploratory receipts. It records input hashes. Charts retain six decimal places in their editable data; displayed labels use one decimal (integer event counts). This presentation rounding does not alter experiment results.
 2. `scripts/slides.mjs` renders those values and editable text/charts using Artifact Tool. It can be called by a connected Artifact Session or the local builder. It no longer contains manually copied chart values.
 3. `scripts/build_slides.mjs` combines slide content and narration, renders previews, exports a PPTX and runs package/layout/font/native-chart checks. It intentionally embeds workbook snapshots for the new literal-data charts; there are no source workbook formulas to preserve.
-4. `uv run python scripts/verify_slides.py deliverables/chloride-slides-draft.pptx` checks slide titles, sources, narration presence and chart values against the generated specification. The separate finalizer checks workbook relationships and structural/layout requirements.
+4. `uv run python scripts/verify_slides.py deliverables/chloride-slides-draft.pptx` checks slide count, titles, body/code text, sources, exact narration, chart labels/values and zero-based bar axes against the generated specification. The separate finalizer checks workbook relationships and structural/layout requirements.
 
 The optional local presentation builder needs the Codex bundled Artifact Tool runtime; it is not part of the Python experiment dependencies. The committed PPTX can be opened and edited without that runtime. The scientific reproduction command still works without the presentation builder.
 
@@ -24,3 +24,9 @@ node results/deck-build/build.mjs <absolute-repository-root> <presentation-skill
 ```
 
 The finalizer refuses to overwrite an existing final output; supply a new output name for a revision. Render and visually review the revised export before replacing the committed draft. Font choice is Arial, verified available on the authoring host. The file has not been opened in native PowerPoint; Artifact Tool import/render and OOXML/workbook validation are the checks actually performed.
+
+## Recording structure
+
+The classifier comparison is now main slide 10, with its purpose, implementation, same-cohort chart and tradeoff explained in the narration. Main slide 11 illustrates availability/censoring sensitivity on the same 10,630 uncensored visits. All seven bar charts start at zero. The final reflection/contribution section is slide 14; slides 15–17 are optional appendices.
+
+`docs/video-evidence-map.md` maps each main experiment to the course's purpose/code/illustration/insight requirement. `docs/receipts/narration-plan.json` records word counts and the planned timing, not a measured video duration. The latest final export was reimported and rendered; all 17 slides matched the reviewed authoring renders pixel-for-pixel.

@@ -1,6 +1,6 @@
 # Ten-minute video script — draft for group rehearsal
 
-Slides 1–13 are the main presentation. Slides 14–17 are optional supporting material, not extra narration within the ten-minute target. The times below are a rehearsal plan, not a measured recording. Allow the last minute for the group's own AI reflection and contribution summary. All members must appear visibly and speak; assign speaking parts yourselves. Speaking assignments do not establish project contributions.
+Slides 1–14 are the main presentation. Slides 15–17 are optional supporting material, not extra narration within the ten-minute target. The times below are a rehearsal plan, not a measured recording. Allow the last minute for the group's own AI reflection and contribution summary. All members must appear visibly and speak; assign speaking parts yourselves. Speaking assignments do not establish project contributions.
 
 Read the code walkthrough before recording. The first-person narration below is a script for presenting the group project, not a claim that any member independently wrote AI-assisted code. Complete the disclosure accurately and only describe checks the group has actually performed.
 
@@ -36,22 +36,26 @@ The bootstrap code resamples whole stations, preserving the pairing of model err
 
 The secondary evaluation thresholds regression predictions above 120 milligrams per litre, the Canadian long-term freshwater guideline. One exceedance does not establish prolonged exposure. Boosting detects 1,174 of the 1,434 test exceedances; the median detects 976. Boosting raises 313 false alarms, compared with 146. That means 198 additional detections at the cost of 167 additional false alarms. The plotted recall and precision make the tradeoff visible. A sampling decision needs explicit costs for missed high concentrations and unnecessary follow-up visits.
 
-## Slide 9 — Earlier-year comparisons are exploratory (5:50–6:45)
+## Slide 9 — Earlier-year comparisons are exploratory (5:50–6:25)
 
-The backtest module expands the fitting window and forecasts each year from 2016 through 2020, deriving station eligibility separately within each fold. It compares the original methods with absolute-error boosting and fixed feature ablations. The median beats both boosting losses in every fold. These are exploratory stability checks: settings selected on later validation years are reused, so the earlier years are not independent confirmation. A dedicated classifier was also evaluated on the same earlier-year visits. Compared with thresholded squared-error regression, it produces 114 fewer false alarms but 11 fewer detections. The appendix illustrates that tradeoff; it does not replace the primary result.
+The backtest module asks whether the median's advantage persists across earlier years and whether changing the boosting loss helps. It expands the fitting window and forecasts each year from 2016 through 2020, deriving station eligibility separately. With fixed structural settings, it compares squared-error and absolute-error boosting. The median beats both losses in every fold. These are exploratory stability checks: the settings were selected on later validation years, so this is not independent confirmation.
 
-## Slide 10 — Availability and censoring sensitivity (6:45–7:30)
+## Slide 10 — A classifier changes the detection tradeoff (6:25–7:05)
 
-The sensitivity code delays both available history and fitting labels by thirty days. Boosting MAE rises to 26.83, showing that result availability matters. A separate half-limit analysis substitutes hypothetical values for censored or trace readings. It evaluates both the expanded cohort and the shared uncensored visits, so a cohort change is not confused with a model change. The median remains the strongest MAE comparator. These substitutions do not recover unknown concentrations, and neither sensitivity is used to retune the primary model.
+The TA suggested predicting exceedances directly. In run_fold, the classifier learns a binary label: whether concentration exceeds 120 milligrams per litre. Predict_proba gives a score, and a fixed threshold of 0.5 produces an alarm. The chart compares all methods on the same earlier-year visits. Against thresholded squared-error regression, the classifier produces 114 fewer false alarms but misses 11 more events. It offers a different cost tradeoff, not an unconditional improvement. No threshold was selected using these outcomes.
 
-## Slide 11 — Code: find only available history (7:30–8:20)
+## Slide 11 — Availability and censoring sensitivity (7:05–7:45)
 
-This is the feature builder's actual indexing logic. Dates are sorted within a station. The cutoff subtracts the availability delay. At zero delay, searchsorted uses the left boundary, so today's measurements are excluded. With a positive delay, the right boundary allows a result exactly old enough to be available. Subtracting one selects the latest eligible reading; requiring an index of at least two ensures three readings exist. The reproduction command runs download, cleaning, frozen evaluation, result verification, report generation, and tests. A fresh public-download clone reproduced the saved predictions exactly; that verifies computation, not every scientific assumption.
+The sensitivity code delays both available history and fitting labels by thirty days. Boosting MAE rises to 26.83, showing that result availability matters. A separate half-limit analysis substitutes hypothetical values for censored or trace readings. The chart compares all three scenarios on the same uncensored visits; the full substituted-label cohort is reported separately. This prevents cohort changes from masquerading as model effects. The median remains the strongest MAE comparator. These substitutions do not recover unknown concentrations, and neither sensitivity is used to retune the primary model.
 
-## Slide 12 — Conclusion and next research steps (8:20–9:00)
+## Slide 12 — Code: find only available history (7:45–8:30)
 
-For average absolute error in this cohort, use the historical seasonal median as the benchmark. For high-concentration detection, compare explicit costs and thresholds. Physical drivers remain absent from the fitted models. The official-source audit found nearby gauges, but proximity does not prove river connectivity. The weather pilot also had many missing precipitation days. Next steps are validated river matching, complete antecedent weather data, and prospective availability checks. The main machine-learning lesson is to compare strong baselines and select metrics that reflect the real monitoring decision.
+This is the feature builder's actual indexing logic. Dates are sorted within a station. The cutoff subtracts the availability delay. At zero delay, searchsorted uses the left boundary, excluding today's measurements. With a positive delay, the right boundary permits a result exactly old enough. Subtracting one selects the latest eligible reading; an index of at least two ensures three readings exist. Reproduction runs download, cleaning, frozen evaluation, verification, report generation, and tests. Fresh Linux and extracted-archive runs passed, including the separate exploratory and physical-audit commands. That verifies computation, not every scientific assumption.
 
-## Slide 13 — AI reflection and actual contributions (9:00–10:00)
+## Slide 13 — Conclusion and next research steps (8:30–9:00)
+
+The seasonal median is the strongest tested benchmark for average absolute error. Event detection needs explicit costs for missed events and unnecessary sampling. Physical drivers remain absent: nearby gauges do not prove river connectivity, and the pilot had substantial missing rainfall. Next steps are validated river matching, antecedent weather data, and prospective availability checks. The broader lesson is to test strong baselines and choose metrics that match the monitoring decision.
+
+## Slide 14 — AI reflection and actual contributions (9:00–10:00)
 
 [GROUP-AUTHORED SECTION — replace before recording. Name every AI tool used and explain its role in code, experimental design, debugging, analysis, report, slides and narration. Reflect on effectiveness and limitations using actual examples you reviewed. State each member's truthful contribution. Only claim reproduction, code review, corrections or checks after performing them. Confirm that all members are visible and audible. Rehearse this final section so the entire video is ten minutes.]

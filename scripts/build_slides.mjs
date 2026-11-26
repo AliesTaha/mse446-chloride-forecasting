@@ -10,15 +10,10 @@ if(!root||!skillDir||!python)throw new Error('Expected root, skill directory, bu
 const {addBatch}=await import(pathToFileURL(path.join(root,'scripts/slides.mjs')));
 const {finalizePresentation,resolvePresentationFont}=await import(pathToFileURL(path.join(skillDir,'container_tools/artifact_tool_utils.mjs')));
 const input=JSON.parse(await fs.readFile(path.join(root,'results/slides-content.json'),'utf8'));
-const script=await fs.readFile(path.join(root,'docs/video-script.md'),'utf8');
-for(const part of script.split(/^## Slide /m).slice(1)){
- const number=Number(part.match(/^\d+/)?.[0]);
- if(number&&input.slides[number-1])input.slides[number-1].narration=part.slice(part.indexOf('\n')).trim();
-}
 const fontFamily=resolvePresentationFont({fontFamily:'Arial'});
 const presentation=Presentation.create({slideSize:{width:1280,height:720}});
 await addBatch({presentation,input:{slides:input.slides,start:0,end:input.slides.length,fontFamily}});
-const build=path.join(root,'results/deck-build');
+const build=path.join(root,'results/deck-build',path.basename(outputName,'.pptx'));
 await fs.mkdir(build,{recursive:true});
 for(const [index,slide] of presentation.slides.items.entries()){
  const png=await presentation.export({slide,format:'png',scale:1});

@@ -1,10 +1,10 @@
 {
   "status": "passed",
   "slides": 17,
-  "main_narration_notes": 13,
+  "main_narration_notes": 14,
   "source_notes": 17,
-  "native_chart_data_sets": 6,
-  "pptx_sha256": "f33bbf321be16d82aebc2355359b160c07a396a51fecbb74ca30706b665a7bbb",
-  "specification_sha256": "d278b0c01c2f7c6998407f214496d07b8ab0cf3cfbeb1df4eb6962e0b7baed0d",
-  "scope": "Titles, source notes, narration presence and chart numeric caches; package/layout/workbook checks are separate."
+  "native_chart_data_sets": 7,
+  "pptx_sha256": "754fef8d322144ef94e490e5e99e278f69fa82759c1e8c673f28482a9484fd67",
+  "specification_sha256": "008d976beb7acbb8ea5df6828624340b5bfd1c61f8357349222936ba1919c440",
+  "scope": "Slide count, titles, body/code text, source notes, exact narration text and chart labels/numeric caches and zero-based bar axes; package/layout/workbook checks are separate."
 }

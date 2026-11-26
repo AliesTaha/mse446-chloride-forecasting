@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -151,7 +152,7 @@ def prepare():
         f"Dedicated classifier: {events['classifier']['true_positive']} detections and "
         f"{events['classifier']['false_positive']} false alarms, versus "
         f"{events['boosting']['true_positive']} and {events['boosting']['false_positive']} for regression. "
-        "See appendix for same-cohort tradeoff. No test-set retuning.",
+        "The next main slide shows the same-cohort tradeoff. No test-set retuning.",
         chart(
             ["Season median", "Squared-error HGB", "Absolute-error HGB"],
             [
@@ -167,15 +168,56 @@ def prepare():
         ),
     )
     add(
+        "A classifier changes the detection tradeoff",
+        f"{events['classifier']['visits']:,} earlier-year visits; {events['classifier']['events']:,} exceedances\n"
+        "Classifier threshold fixed at 0.5; no threshold selection here",
+        "docs/receipts/earlier-year-summary.json pooled_event_comparison; backtest.py. "
+        "Regression >120 mg/L, classifier >=0.5. Same cohort; different costs imply different choices.",
+        chart(
+            ["Season median", "Regression HGB", "Classifier"],
+            [
+                (
+                    label,
+                    [events[k][metric] for k in ["seasonal_median", "boosting", "classifier"]],
+                    color,
+                )
+                for label, metric, color in [
+                    ("Missed events", "false_negative", "#CC743D"),
+                    ("False alarms", "false_positive", "#256460"),
+                ]
+            ],
+            "Count",
+        ),
+    )
+    sensitivity_views = [
+        primary,
+        result["lag30_common"]["sensitivity"],
+        result["censor_half_common"]["sensitivity"],
+    ]
+    if any(view["rows"] != primary["rows"] for view in sensitivity_views):
+        raise ValueError("Sensitivity chart requires the complete shared primary cohort")
+    add(
         "Availability and censoring sensitivity",
-        f"30-day availability delay: boosting MAE {result['lag30']['metrics']['boosting']['mae']:.2f} mg/L\n"
-        "Delay both prior features and fitting labels\n\n"
-        f"Half-limit substitution: {result['censor_half']['rows']:,} test visits\n"
-        "Hypothetical values; also compare the shared uncensored cohort\n\n"
-        "The median remains the strongest MAE comparator",
-        "results/evaluation.json lag30/censor_half and common-cohort views. "
+        f"Same {primary['rows']:,} uncensored test visits in all three comparisons\n"
+        "Delay affects history and fitting labels; half-limit values are hypothetical",
+        "results/evaluation.json primary, lag30_common and censor_half_common sensitivity views. "
         "data.py prepare/build_features/clean_records; experiment.py evaluate. "
-        "Lagged refit cutoff 2022-12-02. Half legacy bound is a proxy, not recovered truth.",
+        "Lagged refit cutoff 2022-12-02. Censor sensitivity uses substituted fitting/history values "
+        "but measured uncensored targets on this chart. Its full cohort is separately reported.",
+        chart(
+            ["Primary", "30-day delay", "Half-limit history"],
+            [
+                (
+                    label,
+                    [view["metrics"][model]["mae"] for view in sensitivity_views],
+                    color,
+                )
+                for label, model, color in [
+                    ("Season median", "seasonal_median", "#256460"),
+                    ("Boosting", "boosting", "#CC743D"),
+                ]
+            ],
+        ),
     )
     add(
         "Code: find only available history",
@@ -234,29 +276,6 @@ def prepare():
         appendix=True,
     )
     add(
-        "Appendix · Classifier tradeoff on the same visits",
-        f"{events['classifier']['visits']:,} earlier-year visits; {events['classifier']['events']:,} exceedances\n"
-        "Classifier threshold fixed at 0.5; no threshold selection here",
-        "docs/receipts/earlier-year-summary.json pooled_event_comparison; backtest.py. "
-        "Regression >120 mg/L, classifier >=0.5. Same cohort; different costs imply different choices.",
-        chart(
-            ["Season median", "Regression HGB", "Classifier"],
-            [
-                (
-                    label,
-                    [events[k][metric] for k in ["seasonal_median", "boosting", "classifier"]],
-                    color,
-                )
-                for label, metric, color in [
-                    ("Missed events", "false_negative", "#CC743D"),
-                    ("False alarms", "false_positive", "#256460"),
-                ]
-            ],
-            "Count",
-        ),
-        appendix=True,
-    )
-    add(
         "Appendix · Physical-source feasibility",
         f"{physical['flow_proximity_only']['within_10_km']} of {physical['eligible_training_stations']} sites have a flow gauge within 10 km\n"
         "Distance does not establish river connectivity or historical coverage\n\n"
@@ -295,7 +314,17 @@ def prepare():
         ),
         appendix=True,
     )
+    narration_path = ROOT / "docs/video-script.md"
+    narration_parts = re.split(r"^## Slide ", narration_path.read_text(), flags=re.MULTILINE)[1:]
+    if len(narration_parts) != 14:
+        raise ValueError("Expected narration for all 14 main slides")
+    for expected_number, part in enumerate(narration_parts, 1):
+        heading, body = part.split("\n", 1)
+        if int(heading.split()[0]) != expected_number:
+            raise ValueError("Narration slide order is inconsistent")
+        slides[expected_number - 1]["narration"] = body.strip()
     inputs = [
+        narration_path,
         OUT / "evaluation.json",
         OUT / "data-audit.json",
         OUT / "seasonal-errors.csv",
@@ -303,7 +332,7 @@ def prepare():
         RECEIPTS / "physical-source-summary.json",
     ]
     payload = {
-        "main_slide_count": 13,
+        "main_slide_count": 14,
         "slides": slides,
         "sources": [
             {"path": str(p.relative_to(ROOT)), "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
@@ -313,7 +342,7 @@ def prepare():
     (OUT / "slides-content.json").write_text(
         json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
     )
-    print(f"Prepared {len(slides)} slides: 13 main + 4 optional appendices")
+    print(f"Prepared {len(slides)} slides: 14 main + 3 optional appendices")
 
 
 if __name__ == "__main__":

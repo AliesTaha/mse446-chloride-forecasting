@@ -8,7 +8,7 @@ The instructions describe three grading dimensions, without numeric subweights: 
 
 | Requirement | Current evidence | Remaining action |
 |---|---|---|
-| Ten-minute video or accessible video link | Timed narration draft in `docs/video-script.md` | Narration refreshed for 13 main slides; rehearse, record, verify actual duration and evaluator access |
+| Ten-minute video or accessible video link | Timed narration draft in `docs/video-script.md` | Narration refreshed for 14 main slides; rehearse, record, verify actual duration and evaluator access |
 | Every team member visibly participates | `docs/team-review.md` states this requirement | Group records visible, audible participation; no video has been produced or checked |
 | Copy of slides actually used | Reviewed local PPTX in `deliverables/`; data-derived source and narration documented in `docs/presentation.md` | Content refreshed and rendered; group completes its section and uses the exact reviewed deck for recording |
 | Commented code and reproducibility instructions | `src/chloride/`, `README.md`, `scripts/reproduce.sh`, pinned `uv.lock`, checksum manifest, tests and CI | Clean-checkout, fresh-download Linux and extracted-archive runs passed; group reviews code and packages its final reviewed revision |

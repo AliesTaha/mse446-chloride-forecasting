@@ -19,7 +19,7 @@ export async function addBatch({presentation,input}) {
      textStyle:{fontSize:19,typeface:input.fontFamily,bold:true}},
     xAxis:{textStyle:{fontSize:19,typeface:input.fontFamily}},
     legend:{position:'bottom',textStyle:{fontSize:20,typeface:input.fontFamily}},
-    yAxis:{title:opts.unit,textStyle:{fontSize:18,typeface:input.fontFamily},
+    yAxis:{title:opts.unit,min:0,...(opts.unit==='Percent'?{max:100}:{}),textStyle:{fontSize:18,typeface:input.fontFamily},
      majorGridlines:{style:'solid',fill:'#D8DFDA',width:1}}});
    text(s,d.body,75,530,1110,115,27);
   } else if(d.code){

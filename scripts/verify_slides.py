@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import posixpath
+import re
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
@@ -25,11 +26,24 @@ def verify(pptx: Path, specification: Path):
     content = json.loads(specification.read_text())
     chart_count = 0
     with zipfile.ZipFile(pptx) as package:
+        actual_slides = [
+            name for name in package.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", name)
+        ]
+        require(
+            len(actual_slides) == len(content["slides"]),
+            "PPTX slide count differs from specification",
+        )
         for index, slide in enumerate(content["slides"], 1):
             slide_path = f"ppt/slides/slide{index}.xml"
             tree = ET.fromstring(package.read(slide_path))
             text = " ".join(n.text or "" for n in tree.findall(".//a:t", NS))
-            require(slide["title"] in text, f"Slide {index} title mismatch")
+            normalized_text = " ".join(text.split())
+            for field in ["title", "body", "code"]:
+                if slide.get(field):
+                    require(
+                        " ".join(slide[field].split()) in normalized_text,
+                        f"Slide {index} {field} mismatch",
+                    )
             rels = ET.fromstring(package.read(f"ppt/slides/_rels/slide{index}.xml.rels"))
             targets = {r.get("Id"): r.get("Target") for r in rels}
 
@@ -49,6 +63,13 @@ def verify(pptx: Path, specification: Path):
             require(slide["source"] in notes, f"Slide {index} source notes missing")
             if index <= content["main_slide_count"]:
                 require("NARRATION DRAFT" in notes, f"Slide {index} narration missing")
+                require(
+                    bool(slide.get("narration")), f"Slide {index} specification narration missing"
+                )
+                require(
+                    " ".join(slide["narration"].split()) in " ".join(notes.split()),
+                    f"Slide {index} narration differs from script",
+                )
             charts = tree.findall(".//c:chart", NS)
             require(
                 len(charts) == int(slide["chart"] is not None),
@@ -59,10 +80,30 @@ def verify(pptx: Path, specification: Path):
             chart_count += 1
             chart_path = resolve(targets[charts[0].get(f"{{{NS['r']}}}id")])
             chart = ET.fromstring(package.read(chart_path))
+            minimum = chart.find(".//c:valAx/c:scaling/c:min", NS)
+            require(
+                minimum is not None and float(minimum.get("val")) == 0,
+                f"Slide {index} bar axis must start at zero",
+            )
             values = [
                 [float(n.text) for n in series.findall(".//c:val/c:numRef/c:numCache/c:pt/c:v", NS)]
                 for series in chart.findall(".//c:ser", NS)
             ]
+            for series, specification_series in zip(
+                chart.findall(".//c:ser", NS), slide["chart"]["series"], strict=True
+            ):
+                label = series.findtext("c:tx/c:v", namespaces=NS)
+                categories = [
+                    node.text for node in series.findall("c:cat/c:strRef/c:strCache/c:pt/c:v", NS)
+                ]
+                require(
+                    label == specification_series["name"],
+                    f"Slide {index} chart series label mismatch",
+                )
+                require(
+                    categories == slide["chart"]["categories"],
+                    f"Slide {index} chart category labels mismatch",
+                )
             expected = [series["values"] for series in slide["chart"]["series"]]
             require(
                 values == expected, f"Slide {index} chart values differ from source specification"
@@ -75,7 +116,7 @@ def verify(pptx: Path, specification: Path):
         "native_chart_data_sets": chart_count,
         "pptx_sha256": hashlib.sha256(pptx.read_bytes()).hexdigest(),
         "specification_sha256": hashlib.sha256(specification.read_bytes()).hexdigest(),
-        "scope": "Titles, source notes, narration presence and chart numeric caches; package/layout/workbook checks are separate.",
+        "scope": "Slide count, titles, body/code text, source notes, exact narration text and chart labels/numeric caches and zero-based bar axes; package/layout/workbook checks are separate.",
     }
 
 

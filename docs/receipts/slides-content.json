@@ -1,5 +1,5 @@
 {
-  "main_slide_count": 13,
+  "main_slide_count": 14,
   "slides": [
     {
       "title": "Forecasting chloride in Ontario streams",
@@ -7,7 +7,8 @@
       "source": "Original Group 7 proposal; results/evaluation.json. AI-assisted draft for team review.",
       "chart": null,
       "code": null,
-      "appendix": false
+      "appendix": false,
+      "narration": "Can recent measurements predict chloride at a stream's next monitoring visit? We compare historical baselines with machine learning using Ontario's monitoring network. The main finding is that a station-and-season median gives the lowest average absolute error. More complex models offer different tradeoffs, rather than a universal improvement."
     },
     {
       "title": "Question and hypothesis",
@@ -15,7 +16,8 @@
       "source": "docs/experiment-plan.md. Predict a new laboratory result, rather than retrieve an existing value. No new-station generalization or causal claim.",
       "chart": null,
       "code": null,
-      "appendix": false
+      "appendix": false,
+      "narration": "The target is chloride concentration at an established station, conditional on the date of its next visit. A database can retrieve old measurements, but the new laboratory result does not exist yet. Forecasts could help prioritize sampling. The proposal requires boosting to reduce mean absolute error by at least five percent compared with the strongest historical or linear comparator, with a paired confidence interval excluding zero. We do not claim performance at new stations, or that a high predicted concentration proves ecological damage."
     },
     {
       "title": "Official data and quality controls",
@@ -23,7 +25,8 @@
       "source": "results/data-audit.json; src/chloride/data.py normalize_source_frame and clean_records. https://data.ontario.ca/dataset/provincial-stream-water-quality-monitoring-network . Contains information licensed under the Open Government Licence – Ontario.",
       "chart": null,
       "code": null,
-      "appendix": false
+      "appendix": false,
+      "narration": "The download module verifies checksums for the official files. In data.py, separate adapters handle the legacy and modern schemas. Cleaning excludes unreliable, approximate, unknown-quality, and below-limit records from the primary analysis. Same-station, same-day duplicates are ranked by quality and then combined by median. From 50,909 chloride records, this leaves 50,425 visits. Eligibility requires at least 24 valid readings during the original training period, giving 438 eligible stations and 416 in testing. Every input row has an audit decision. Below-limit readings are never silently treated as zero; substitution is a separate sensitivity analysis."
     },
     {
       "title": "Temporal evaluation",
@@ -31,7 +34,8 @@
       "source": "src/chloride/data.py build_features; src/chloride/experiment.py select/evaluate. Earlier test labels may inform later features; fitted models stay fixed. Main assumption is immediate release; lag30 also restricts fitting labels.",
       "chart": null,
       "code": null,
-      "appendix": false
+      "appendix": false,
+      "narration": "The experiment module uses 2010 through 2020 for training, 2021 and 2022 for validation, and 2023 through 2025 for testing. Settings are selected using validation MAE, then frozen before final fitting through 2022. All four methods predict the same 10,630 test visits. Features contain only earlier observations at that station. An earlier test measurement can become history for a later forecast, but the models stay fixed. The main analysis assumes earlier laboratory results are available. A thirty-day-delay sensitivity examines that assumption. Tests alter future targets and verify that earlier features remain unchanged."
     },
     {
       "title": "Features and models",
@@ -39,7 +43,8 @@
       "source": "src/chloride/data.py build_features; experiment.py make_model and median_predict. Ten predictors, ddof=1. Ridge alpha 0.1. HGB 7 leaves, min leaf 30, l2=0, 200 iterations, lr=.08, seed446, no internal early stopping. Median uses eligible fitting rows with station median fallback.",
       "chart": null,
       "code": null,
-      "appendix": false
+      "appendix": false,
+      "narration": "The ten predictors are three prior readings, their mean and sample standard deviation, elapsed days, two coordinates, and two cyclic month terms. Sample standard deviation uses a denominator of two for three readings. The first baseline repeats the last reading. The second uses the station's fitting-period seasonal median, with an overall station-median fallback. Ridge is a regularized linear model; histogram gradient boosting captures nonlinear interactions. Both ML models are pooled across stations. The model-building code fits imputation, and Ridge scaling, only on training data. Both original models optimize squared-error objectives, although settings are selected using validation MAE. That distinction motivates the later loss comparison."
     },
     {
       "title": "The median has the lowest test MAE",
@@ -67,7 +72,8 @@
         "unit": "MAE (mg/L)"
       },
       "code": null,
-      "appendix": false
+      "appendix": false,
+      "narration": "The evaluation code computes absolute errors on identical test rows. The station-season median achieves 22.50 milligrams per litre, versus 24.58 for boosting, 26.53 for the last reading, and 31.97 for Ridge. Boosting's MAE is 9.22 percent higher than the strongest comparator, so the proposed improvement hypothesis is not supported. A negative result is still useful: it shows that recent seasonal history provides a demanding benchmark, and that extra model complexity does not automatically improve the chosen objective."
     },
     {
       "title": "Uncertainty and the choice of metric",
@@ -75,7 +81,8 @@
       "source": "results/evaluation.json; experiment.py cluster_interval. 2,000 station replicates, seed446. Resamples whole stations and preserves pairing. Does not account for between-station spatial dependence or all model-selection uncertainty.",
       "chart": null,
       "code": null,
-      "appendix": false
+      "appendix": false,
+      "narration": "The bootstrap code resamples whole stations, preserving the pairing of model errors and the repeated visits within each station. With 2,000 replicates, the interval for median error minus boosting error is minus 3.63 to minus 0.57 milligrams per litre. That favors the median for MAE. Equal-station MAE also favors it. However, boosting has lower root mean squared error: 98.05 versus 104.90. Large errors and typical absolute errors therefore support different priorities. The bootstrap does not account for all spatial dependence or model-selection uncertainty, so this is a conditional comparison rather than a universal guarantee."
     },
     {
       "title": "More detections, more false alarms",
@@ -107,12 +114,13 @@
         "unit": "Percent"
       },
       "code": null,
-      "appendix": false
+      "appendix": false,
+      "narration": "The secondary evaluation thresholds regression predictions above 120 milligrams per litre, the Canadian long-term freshwater guideline. One exceedance does not establish prolonged exposure. Boosting detects 1,174 of the 1,434 test exceedances; the median detects 976. Boosting raises 313 false alarms, compared with 146. That means 198 additional detections at the cost of 167 additional false alarms. The plotted recall and precision make the tradeoff visible. A sampling decision needs explicit costs for missed high concentrations and unnecessary follow-up visits."
     },
     {
       "title": "Earlier-year comparisons are exploratory",
       "body": "2016–2020: the median beats both losses in all five folds\nLater-selected settings: descriptive stability, not new confirmation",
-      "source": "docs/receipts/earlier-year-summary.json; src/chloride/backtest.py. Five expanding folds, 2016–2020; fold-specific eligibility. Absolute-error variant isolates the loss with fixed settings. Dedicated classifier: 1311 detections and 339 false alarms, versus 1322 and 453 for regression. See appendix for same-cohort tradeoff. No test-set retuning.",
+      "source": "docs/receipts/earlier-year-summary.json; src/chloride/backtest.py. Five expanding folds, 2016–2020; fold-specific eligibility. Absolute-error variant isolates the loss with fixed settings. Dedicated classifier: 1311 detections and 339 false alarms, versus 1322 and 453 for regression. The next main slide shows the same-cohort tradeoff. No test-set retuning.",
       "chart": {
         "categories": [
           "Season median",
@@ -133,15 +141,80 @@
         "unit": "MAE (mg/L)"
       },
       "code": null,
-      "appendix": false
+      "appendix": false,
+      "narration": "The backtest module asks whether the median's advantage persists across earlier years and whether changing the boosting loss helps. It expands the fitting window and forecasts each year from 2016 through 2020, deriving station eligibility separately. With fixed structural settings, it compares squared-error and absolute-error boosting. The median beats both losses in every fold. These are exploratory stability checks: the settings were selected on later validation years, so this is not independent confirmation."
+    },
+    {
+      "title": "A classifier changes the detection tradeoff",
+      "body": "13,814 earlier-year visits; 1,706 exceedances\nClassifier threshold fixed at 0.5; no threshold selection here",
+      "source": "docs/receipts/earlier-year-summary.json pooled_event_comparison; backtest.py. Regression >120 mg/L, classifier >=0.5. Same cohort; different costs imply different choices.",
+      "chart": {
+        "categories": [
+          "Season median",
+          "Regression HGB",
+          "Classifier"
+        ],
+        "series": [
+          {
+            "name": "Missed events",
+            "values": [
+              493.0,
+              384.0,
+              395.0
+            ],
+            "fill": "#CC743D"
+          },
+          {
+            "name": "False alarms",
+            "values": [
+              223.0,
+              453.0,
+              339.0
+            ],
+            "fill": "#256460"
+          }
+        ],
+        "unit": "Count"
+      },
+      "code": null,
+      "appendix": false,
+      "narration": "The TA suggested predicting exceedances directly. In run_fold, the classifier learns a binary label: whether concentration exceeds 120 milligrams per litre. Predict_proba gives a score, and a fixed threshold of 0.5 produces an alarm. The chart compares all methods on the same earlier-year visits. Against thresholded squared-error regression, the classifier produces 114 fewer false alarms but misses 11 more events. It offers a different cost tradeoff, not an unconditional improvement. No threshold was selected using these outcomes."
     },
     {
       "title": "Availability and censoring sensitivity",
-      "body": "30-day availability delay: boosting MAE 26.83 mg/L\nDelay both prior features and fitting labels\n\nHalf-limit substitution: 10,714 test visits\nHypothetical values; also compare the shared uncensored cohort\n\nThe median remains the strongest MAE comparator",
-      "source": "results/evaluation.json lag30/censor_half and common-cohort views. data.py prepare/build_features/clean_records; experiment.py evaluate. Lagged refit cutoff 2022-12-02. Half legacy bound is a proxy, not recovered truth.",
-      "chart": null,
+      "body": "Same 10,630 uncensored test visits in all three comparisons\nDelay affects history and fitting labels; half-limit values are hypothetical",
+      "source": "results/evaluation.json primary, lag30_common and censor_half_common sensitivity views. data.py prepare/build_features/clean_records; experiment.py evaluate. Lagged refit cutoff 2022-12-02. Censor sensitivity uses substituted fitting/history values but measured uncensored targets on this chart. Its full cohort is separately reported.",
+      "chart": {
+        "categories": [
+          "Primary",
+          "30-day delay",
+          "Half-limit history"
+        ],
+        "series": [
+          {
+            "name": "Season median",
+            "values": [
+              22.500462,
+              22.570904,
+              22.506106
+            ],
+            "fill": "#256460"
+          },
+          {
+            "name": "Boosting",
+            "values": [
+              24.575491,
+              26.82667,
+              24.688584
+            ],
+            "fill": "#CC743D"
+          }
+        ],
+        "unit": "MAE (mg/L)"
+      },
       "code": null,
-      "appendix": false
+      "appendix": false,
+      "narration": "The sensitivity code delays both available history and fitting labels by thirty days. Boosting MAE rises to 26.83, showing that result availability matters. A separate half-limit analysis substitutes hypothetical values for censored or trace readings. The chart compares all three scenarios on the same uncensored visits; the full substituted-label cohort is reported separately. This prevents cohort changes from masquerading as model effects. The median remains the strongest MAE comparator. These substitutions do not recover unknown concentrations, and neither sensitivity is used to retune the primary model."
     },
     {
       "title": "Code: find only available history",
@@ -149,7 +222,8 @@
       "source": "Exact excerpt from src/chloride/data.py build_features. The side selection handles strict history at zero delay and inclusive availability at positive delay. Fresh public-download reproduction documented in docs/receipts/clean-network-reproduction.json.",
       "chart": null,
       "code": "cutoff = dates - np.timedelta64(availability_days, \"D\")\nside = \"left\" if availability_days == 0 else \"right\"\nidx = np.searchsorted(dates, cutoff, side=side) - 1\ngood = idx >= 2",
-      "appendix": false
+      "appendix": false,
+      "narration": "This is the feature builder's actual indexing logic. Dates are sorted within a station. The cutoff subtracts the availability delay. At zero delay, searchsorted uses the left boundary, excluding today's measurements. With a positive delay, the right boundary permits a result exactly old enough. Subtracting one selects the latest eligible reading; an index of at least two ensures three readings exist. Reproduction runs download, cleaning, frozen evaluation, verification, report generation, and tests. Fresh Linux and extracted-archive runs passed, including the separate exploratory and physical-audit commands. That verifies computation, not every scientific assumption."
     },
     {
       "title": "Conclusion and next research steps",
@@ -157,7 +231,8 @@
       "source": "Primary evaluation and physical-source-summary.json. Physical covariates not fitted. Station proximity alone does not establish hydrologic connectivity; missing rainfall is not zero. No operational readiness or causation claim. Further prospective validation needed.",
       "chart": null,
       "code": null,
-      "appendix": false
+      "appendix": false,
+      "narration": "The seasonal median is the strongest tested benchmark for average absolute error. Event detection needs explicit costs for missed events and unnecessary sampling. Physical drivers remain absent: nearby gauges do not prove river connectivity, and the pilot had substantial missing rainfall. Next steps are validated river matching, antecedent weather data, and prospective availability checks. The broader lesson is to test strong baselines and choose metrics that match the monitoring decision."
     },
     {
       "title": "AI reflection and actual contributions",
@@ -165,7 +240,8 @@
       "source": "Intentionally incomplete group-owned section. Do not submit unchanged. Speaking assignments are not contribution evidence; do not invent individual work.",
       "chart": null,
       "code": null,
-      "appendix": false
+      "appendix": false,
+      "narration": "[GROUP-AUTHORED SECTION — replace before recording. Name every AI tool used and explain its role in code, experimental design, debugging, analysis, report, slides and narration. Reflect on effectiveness and limitations using actual examples you reviewed. State each member's truthful contribution. Only claim reproduction, code review, corrections or checks after performing them. Confirm that all members are visible and audible. Rehearse this final section so the entire video is ten minutes.]"
     },
     {
       "title": "Appendix · Seasonal error and coverage",
@@ -201,41 +277,6 @@
           }
         ],
         "unit": "MAE (mg/L)"
-      },
-      "code": null,
-      "appendix": true
-    },
-    {
-      "title": "Appendix · Classifier tradeoff on the same visits",
-      "body": "13,814 earlier-year visits; 1,706 exceedances\nClassifier threshold fixed at 0.5; no threshold selection here",
-      "source": "docs/receipts/earlier-year-summary.json pooled_event_comparison; backtest.py. Regression >120 mg/L, classifier >=0.5. Same cohort; different costs imply different choices.",
-      "chart": {
-        "categories": [
-          "Season median",
-          "Regression HGB",
-          "Classifier"
-        ],
-        "series": [
-          {
-            "name": "Missed events",
-            "values": [
-              493.0,
-              384.0,
-              395.0
-            ],
-            "fill": "#CC743D"
-          },
-          {
-            "name": "False alarms",
-            "values": [
-              223.0,
-              453.0,
-              339.0
-            ],
-            "fill": "#256460"
-          }
-        ],
-        "unit": "Count"
       },
       "code": null,
       "appendix": true
@@ -281,8 +322,12 @@
   ],
   "sources": [
     {
+      "path": "docs/video-script.md",
+      "sha256": "7e3ed29ad17e16b368cce5b1d2b5dad993f58662fcf6b2f7dc37ac44eb8e7f52"
+    },
+    {
       "path": "results/evaluation.json",
-      "sha256": "4f136c54ed53292955a9b9a697772e481365f42fe82d97a51379a527a805988c"
+      "sha256": "872b816edee7069c9d21e0cbebbb60a672d64ac3ee98aade134335a93cdaab0b"
     },
     {
       "path": "results/data-audit.json",

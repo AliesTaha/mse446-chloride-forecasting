@@ -1,14 +1,14 @@
 {
   "schemaVersion": "presentation-finalization.v1",
-  "finalSha256": "f33bbf321be16d82aebc2355359b160c07a396a51fecbb74ca30706b665a7bbb",
-  "byteCount": 88035,
+  "finalSha256": "754fef8d322144ef94e490e5e99e278f69fa82759c1e8c673f28482a9484fd67",
+  "byteCount": 91410,
   "packageIntegrity": {
-    "chart_count": 6,
+    "chart_count": 7,
     "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
     "finding_count": 0,
     "findings": [],
     "notes_parts_skipped": 17,
-    "relationship_part_count": 50,
+    "relationship_part_count": 51,
     "slide_count": 17,
     "status": "pass",
     "exitCode": 0,
@@ -19,13 +19,13 @@
     "finding_count": 0,
     "findings": [],
     "font_policy": {
-      "checked_text_script_count": 125,
+      "checked_text_script_count": 127,
       "native_font_rendering_verified": false,
       "observed_font_families": [
         "Arial"
       ],
       "observed_font_use_counts": {
-        "Arial": 125
+        "Arial": 127
       },
       "passed": true,
       "performed": true
@@ -40,13 +40,13 @@
     "exitCode": 0,
     "findingCount": 0,
     "fontPolicy": {
-      "checked_text_script_count": 125,
+      "checked_text_script_count": 127,
       "native_font_rendering_verified": false,
       "observed_font_families": [
         "Arial"
       ],
       "observed_font_use_counts": {
-        "Arial": 125
+        "Arial": 127
       },
       "passed": true,
       "performed": true
@@ -60,13 +60,13 @@
     "scriptFonts": {},
     "referenceSha256": null,
     "referenceFontsVerifiedInEncodedText": false,
-    "checked_text_script_count": 125,
+    "checked_text_script_count": 127,
     "native_font_rendering_verified": false,
     "observed_font_families": [
       "Arial"
     ],
     "observed_font_use_counts": {
-      "Arial": 125
+      "Arial": 127
     },
     "passed": true,
     "performed": true
@@ -75,7 +75,7 @@
     "performed": true,
     "passed": true,
     "slideCount": 17,
-    "sha256": "f33bbf321be16d82aebc2355359b160c07a396a51fecbb74ca30706b665a7bbb",
+    "sha256": "754fef8d322144ef94e490e5e99e278f69fa82759c1e8c673f28482a9484fd67",
     "runtimeNodeModules": "/Users/ataha/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules",
     "nodeExecutable": "/Users/ataha/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
   },
@@ -115,7 +115,12 @@
       },
       {
         "chart": 1,
-        "slide": 14,
+        "slide": 10,
+        "status": "absent"
+      },
+      {
+        "chart": 1,
+        "slide": 11,
         "status": "absent"
       },
       {
@@ -131,10 +136,10 @@
     ],
     "finding_count": 0,
     "findings": [],
-    "native_chart_count": 6,
+    "native_chart_count": 7,
     "native_powerpoint_verified": false,
     "passed": true,
-    "presentation_sha256": "f33bbf321be16d82aebc2355359b160c07a396a51fecbb74ca30706b665a7bbb",
+    "presentation_sha256": "754fef8d322144ef94e490e5e99e278f69fa82759c1e8c673f28482a9484fd67",
     "schema_version": "presentation-native-chart-titles.v1",
     "slide_count": 17,
     "source_text_emitted": false,
@@ -157,11 +162,12 @@
       6,
       8,
       9,
-      14,
+      10,
+      11,
       15,
       17
     ],
-    "detectedChartCount": 6,
+    "detectedChartCount": 7,
     "targetApplication": "portable",
     "sourceChartOwnersExplicitlyDeclared": true,
     "validatorRan": true,
@@ -174,7 +180,8 @@
         6,
         8,
         9,
-        14,
+        10,
+        11,
         15,
         17
       ],
@@ -182,7 +189,7 @@
       "failed_slides": [],
       "formal_human_reviewed": false,
       "native_application_open_verified": false,
-      "package_sha256": "f33bbf321be16d82aebc2355359b160c07a396a51fecbb74ca30706b665a7bbb",
+      "package_sha256": "754fef8d322144ef94e490e5e99e278f69fa82759c1e8c673f28482a9484fd67",
       "passed": true,
       "results": [
         {
@@ -261,16 +268,16 @@
               "native_chart_types": [
                 "barChart"
               ],
-              "numeric_cache_point_count": 8,
+              "numeric_cache_point_count": 6,
               "series_formula_count": 4,
-              "workbook_numeric_cell_count": 8
+              "workbook_numeric_cell_count": 6
             }
           ],
           "failure_codes": [],
           "native_chart_count": 1,
           "raster_picture_count": 0,
           "required_native_chart_count": 1,
-          "slide_number": 14,
+          "slide_number": 10,
           "status": "passed"
         },
         {
@@ -286,6 +293,28 @@
               "numeric_cache_point_count": 6,
               "series_formula_count": 4,
               "workbook_numeric_cell_count": 6
+            }
+          ],
+          "failure_codes": [],
+          "native_chart_count": 1,
+          "raster_picture_count": 0,
+          "required_native_chart_count": 1,
+          "slide_number": 11,
+          "status": "passed"
+        },
+        {
+          "approved_source_figure_exception": false,
+          "charts": [
+            {
+              "cache_reference_ranges_verified": true,
+              "embedded_workbook_count": 1,
+              "embedded_workbook_sheet_count": 1,
+              "native_chart_types": [
+                "barChart"
+              ],
+              "numeric_cache_point_count": 8,
+              "series_formula_count": 4,
+              "workbook_numeric_cell_count": 8
             }
           ],
           "failure_codes": [],
@@ -321,15 +350,16 @@
       "schema_version": "owner-private.quantitative-chart-native-gate.v1",
       "slide_count": 17,
       "source_attachments_accessed": false,
-      "validated_slide_count": 6
+      "validated_slide_count": 7
     },
     "exitCode": 0,
-    "validatedSlideCount": 6,
+    "validatedSlideCount": 7,
     "requiredOwnerSlides": [
       6,
       8,
       9,
-      14,
+      10,
+      11,
       15,
       17
     ],
@@ -337,7 +367,7 @@
   },
   "chartDataPackaging": {
     "conversion": "chart_data_snapshot",
-    "converted_chart_count": 6,
+    "converted_chart_count": 7,
     "converted_charts": [
       {
         "chart_part": "ppt/slides/charts/chart1.xml",
@@ -362,45 +392,54 @@
       },
       {
         "chart_part": "ppt/slides/charts/chart4.xml",
-        "owner_slide": 14,
-        "point_count": 8,
+        "owner_slide": 10,
+        "point_count": 6,
         "series_count": 2,
         "workbook_part": "ppt/embeddings/chart-data-snapshot-004.xlsx"
       },
       {
         "chart_part": "ppt/slides/charts/chart5.xml",
-        "owner_slide": 15,
+        "owner_slide": 11,
         "point_count": 6,
         "series_count": 2,
         "workbook_part": "ppt/embeddings/chart-data-snapshot-005.xlsx"
       },
       {
         "chart_part": "ppt/slides/charts/chart6.xml",
+        "owner_slide": 15,
+        "point_count": 8,
+        "series_count": 2,
+        "workbook_part": "ppt/embeddings/chart-data-snapshot-006.xlsx"
+      },
+      {
+        "chart_part": "ppt/slides/charts/chart7.xml",
         "owner_slide": 17,
         "point_count": 5,
         "series_count": 1,
-        "workbook_part": "ppt/embeddings/chart-data-snapshot-006.xlsx"
+        "workbook_part": "ppt/embeddings/chart-data-snapshot-007.xlsx"
       }
     ],
     "detected_chart_owner_slides": [
       6,
       8,
       9,
-      14,
+      10,
+      11,
       15,
       17
     ],
     "experimental": true,
-    "input_sha256": "db3de4657fa311e6610a6e262c94215d39c9c0b2297d552970ed554e463361fb",
+    "input_sha256": "5c6fd41ee8451584fe95b4dfcb363cee63c15e2bfcf3a6aeb204052752d426b4",
     "new_formulas_describe_snapshot_only": true,
-    "output_bytes": 88035,
-    "output_sha256": "f33bbf321be16d82aebc2355359b160c07a396a51fecbb74ca30706b665a7bbb",
+    "output_bytes": 91410,
+    "output_sha256": "754fef8d322144ef94e490e5e99e278f69fa82759c1e8c673f28482a9484fd67",
     "portable_chart_validation_passed": true,
     "portable_validated_owner_slides": [
       6,
       8,
       9,
-      14,
+      10,
+      11,
       15,
       17
     ],
