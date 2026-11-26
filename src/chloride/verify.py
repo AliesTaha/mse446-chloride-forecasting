@@ -9,6 +9,11 @@ import json
 import math
 from pathlib import Path
 
+import pandas as pd
+
+from chloride.download import sha256_file
+from chloride.experiment import summarize
+
 
 def compare_values(actual, expected, path="result", *, rtol=1e-10, atol=1e-12):
     """Return actionable differences without treating booleans as numeric values."""
@@ -47,9 +52,54 @@ def compare_values(actual, expected, path="result", *, rtol=1e-10, atol=1e-12):
     return differences
 
 
-def verify(results: Path, reference: Path) -> dict:
+def verify_artifacts(results: Path, evaluation: dict) -> dict:
+    """Detect changed files and reconcile serialized predictions with their claims."""
+    hashes = evaluation.get("provenance", {}).get("artifact_sha256")
+    if not isinstance(hashes, dict) or not hashes:
+        raise ValueError("Missing artifact hashes; rerun evaluate or explicitly use --summary-only")
+    required = {"frozen-config.json", "seasonal-errors.csv", "validation-importance.csv"}
+    for scenario in ["primary", "lag30", "censor_half"]:
+        required.update(
+            {f"features_{scenario}.parquet", f"predictions_{scenario}.csv"}
+            | {f"{scenario}_{model}.joblib" for model in ["ridge", "boosting"]}
+        )
+    missing = required.difference(hashes)
+    if missing:
+        raise ValueError(f"Artifact manifest is incomplete: {sorted(missing)}")
+    for name, expected in hashes.items():
+        if Path(name).name != name or name in {"", ".", ".."}:
+            raise ValueError(f"Invalid artifact filename: {name!r}")
+        path = results / name
+        if not path.is_file():
+            raise ValueError(f"Missing run artifact: {name}")
+        if sha256_file(path) != expected:
+            raise ValueError(f"Run artifact checksum mismatch: {name}")
+    forecasts = {
+        scenario: pd.read_csv(
+            results / f"predictions_{scenario}.csv", dtype={"station": str}, parse_dates=["date"]
+        )
+        for scenario in ["primary", "lag30", "censor_half"]
+    }
+    recomputed = {scenario: summarize(pred) for scenario, pred in forecasts.items()}
+    for scenario in ["lag30", "censor_half"]:
+        primary, other = forecasts["primary"], forecasts[scenario]
+        keys = ["station", "date"]
+        shared = primary[keys].merge(other[keys], on=keys, validate="one_to_one")
+        recomputed[f"{scenario}_common"] = {
+            "primary": summarize(primary.merge(shared, on=keys, validate="one_to_one")),
+            "sensitivity": summarize(other.merge(shared, on=keys, validate="one_to_one")),
+        }
+    scientific = {key: value for key, value in evaluation.items() if key != "provenance"}
+    differences = compare_values(recomputed, scientific, "saved_predictions")
+    if differences:
+        raise ValueError("Predictions disagree with run summary:\n" + "\n".join(differences))
+    return {"hashed_files": len(hashes), "recomputed_scenarios": list(recomputed)}
+
+
+def verify(results: Path, reference: Path, *, check_artifacts: bool = True) -> dict:
     actual = json.loads((results / "evaluation.json").read_text())
     expected = json.loads((reference / "evaluation.json").read_text())
+    artifacts = verify_artifacts(results, actual) if check_artifacts else None
     # A rerun records its current code/environment, so compare scientific values separately.
     actual.pop("provenance", None)
     expected.pop("provenance", None)
@@ -63,6 +113,8 @@ def verify(results: Path, reference: Path) -> dict:
         "relative_tolerance": 1e-10,
         "absolute_tolerance": 1e-12,
         "scope": "All scientific fields in the committed evaluation receipt; provenance excluded",
+        "artifact_verification": artifacts,
+        "summary_only": not check_artifacts,
     }
 
 
@@ -70,8 +122,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, default=Path("results"))
     parser.add_argument("--reference", type=Path, default=Path("docs/receipts"))
+    parser.add_argument(
+        "--summary-only",
+        action="store_true",
+        help="Compare summary JSON only; does not establish artifact or prediction consistency",
+    )
     args = parser.parse_args()
-    receipt = verify(args.results, args.reference)
+    receipt = verify(args.results, args.reference, check_artifacts=not args.summary_only)
     (args.results / "verification.json").write_text(json.dumps(receipt, indent=2))
     print(json.dumps(receipt, indent=2))
 

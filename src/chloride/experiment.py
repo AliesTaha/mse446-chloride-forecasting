@@ -22,6 +22,7 @@ from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
 from chloride.data import FEATURES
+from chloride.download import sha256_file
 
 SEED = 446
 OUT = Path("results")
@@ -309,7 +310,6 @@ def evaluate():
             (OUT / "frozen-config.json").read_bytes()
         ).hexdigest(),
     }
-    (OUT / "evaluation.json").write_text(json.dumps(results, indent=2, allow_nan=False))
     seasonal = []
     for season, group in primary.groupby("season"):
         for model in ["persistence", "seasonal_median", "ridge", "boosting"]:
@@ -317,6 +317,24 @@ def evaluate():
                 dict(season=season, model=model, n=len(group), **score(group.target, group[model]))
             )
     pd.DataFrame(seasonal).to_csv(OUT / "seasonal-errors.csv", index=False)
+    artifact_names = ["frozen-config.json", "seasonal-errors.csv", "validation-importance.csv"]
+    for scenario in forecasts:
+        artifact_names.extend(
+            [f"features_{scenario}.parquet", f"predictions_{scenario}.csv"]
+            + [f"{scenario}_{model}.joblib" for model in ["ridge", "boosting"]]
+        )
+    results["provenance"]["artifact_sha256"] = {
+        name: sha256_file(OUT / name) for name in artifact_names
+    }
+    results["provenance"]["source_sha256"] = {
+        path.name: sha256_file(path) for path in sorted(Path(__file__).parent.glob("*.py"))
+    }
+    results["provenance"]["git_worktree_status"] = subprocess.check_output(
+        ["git", "status", "--porcelain"], text=True
+    ).splitlines()
+    # Write the run summary last, after every referenced output has been written.
+    # This manifest detects accidental stale/swapped artifacts, not malicious edits.
+    (OUT / "evaluation.json").write_text(json.dumps(results, indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":
