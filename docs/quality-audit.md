@@ -275,3 +275,10 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - Added `bash scripts/reproduce_all.sh`, which runs the primary, exploratory, historical-selection and physical-snapshot stages followed by packaged slide-content verification. It stops on any failed stage and identifies the command in the log. Full-data CI now uses this same entry point; individual commands remain available.
 - Made the sampling audit compare its scientific results against the committed reference before writing a success output. Report generation still reads committed extension receipts; that is distinguished from actual refitting in the instructions.
 - Executed all five stages successfully at clean revision 5d87aff using the verified local source cache. All 77 tests passed, all original scientific comparisons passed, complete-history reconciliation covered 48,168 feature rows, and all 17 slides passed content checks. Saved output/log hashes and scope limits. Fresh Linux execution of the new entry point is pending.
+
+### Pass 34: current single-command handoff archive
+
+- Exported clean revision de26f0f as a 1,832,533-byte ZIP with 122 members, including the current report, slide visual preview and expanded audit commands. Its SHA-256 is bc435007f021e4a6d09a5a164fefbc8f32ab39e3c46e604bada011d83a2f5b7f.
+- Extracted outside Git, copied the verified raw cache, installed a new environment, and executed `bash scripts/reproduce_all.sh` successfully. All five stages and 77 tests passed. Primary, historical, physical and both expanded audit provenance records correctly identify the archive revision.
+- Regenerated report text matches the reviewed nine-page report except for its expected revision/provenance field. The packaged PPTX passes slide-content verification. Saved archive/output/log hashes and scope limits.
+- Fresh Linux workflow 45886903991 at the same revision also completed the single-command reproduction successfully. The receipt distinguishes that acquisition path from the local cached archive run. This technical verification does not complete group-owned disclosure, contributions, recording or submission.

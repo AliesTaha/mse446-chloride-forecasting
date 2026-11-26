@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "package": {
+    "status": "packaged; extracted execution must be verified separately",
+    "revision": "de26f0f2d8e3bd8a7bee90b149b3592353ec6135",
+    "archive": "results/review/mse446-review-de26f0f.zip",
+    "members": 122,
+    "bytes": 1832533,
+    "sha256": "bc435007f021e4a6d09a5a164fefbc8f32ab39e3c46e604bada011d83a2f5b7f",
+    "group_work_pending": [
+      "AI reflection",
+      "actual contributions",
+      "rehearsal",
+      "video",
+      "submission"
+    ]
+  },
+  "execution": {
+    "root": "/var/folders/cl/qyg89mfj7330rvlh8rqk9lhr0000gn/T/mse446-single-command-9vw6m9mr/mse446-chloride-forecasting",
+    "archive": "/Users/ataha/projects/mse446-chloride-forecasting/results/review/mse446-review-de26f0f.zip",
+    "acquisition": "Existing checksum-verified official source cache copied; new extracted environment",
+    "command": [
+      "bash",
+      "scripts/reproduce_all.sh"
+    ],
+    "log": "/var/folders/cl/qyg89mfj7330rvlh8rqk9lhr0000gn/T/mse446-single-command-9vw6m9mr/reproduce-all.log",
+    "returncode": 0
+  },
+  "git_directory_present": false,
+  "provenance_checks": {
+    "evaluation.json": "correct archive provenance",
+    "exploratory/all-history-audit.json": "correct archive provenance",
+    "exploratory/sampling-coverage.json": "correct archive provenance",
+    "historical-selection/summary.json": "correct archive provenance",
+    "physical-source-replay/summary.json": "correct archive provenance"
+  },
+  "tests_passed": 77,
+  "outputs_sha256": {
+    "verification.json": "50728f2aae6f2f08a53f51bfa10372284abcbcf43dc5373bdda54457f09d4cd9",
+    "exploratory/verification.json": "6ac59e4cf29370fe024c7023ac73e53c856095257f488cd5adc374f7ac523dd2",
+    "exploratory/all-history-audit.json": "30266a67f4ea3fddba58afc72a7dc127e4446e45c797a5eeeb77c8ed33c9e64c",
+    "exploratory/sampling-coverage.json": "7d5f2fbe56d8e254eba9c801e3e7f294fb5ce124c0abd295641bcd5e36679b04",
+    "historical-selection/verification.json": "37a4fdd8f26c3a0599616e072a60b27bef689f5e4941208eedce1169797be3b1",
+    "physical-source-replay/summary.json": "ccd4a514a81d695aa2ed5d5a642547b1038a71de042183fbcc04ed07902b058d",
+    "presentation-content-check.json": "42770d00b68746e1217dd430e8eacbbccf426519765dea1f6f7a6982c9c80684"
+  },
+  "log_sha256": "2c625789140ed94a0533f1419b9506e0072310d157cccc67052ae634a88eab71",
+  "report_comparison": "Extracted text equals reviewed nine-page report except the expected source revision/provenance field. No new visual review of the regenerated PDF claimed.",
+  "limits": "Cached source replay with a new environment, not fresh downloads. Group-owned content and submission remain outstanding.",
+  "fresh_linux": {
+    "url": "https://github.com/AliesTaha/mse446-chloride-forecasting/actions/runs/45886903991",
+    "revision": "de26f0f2d8e3bd8a7bee90b149b3592353ec6135",
+    "conclusion": "success",
+    "reproduction_steps": [
+      {
+        "name": "Run bash scripts/reproduce_all.sh",
+        "conclusion": "success"
+      }
+    ]
+  }
+}
