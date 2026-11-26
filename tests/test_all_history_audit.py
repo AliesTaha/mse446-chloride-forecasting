@@ -70,3 +70,56 @@ def test_every_history_field_uses_strictly_earlier_visits(field):
         frame.loc[0, field] = pd.Timestamp("2020-04-01") if field == "history_date" else 7000
         with pytest.raises(ValueError, match=f"Independent {field} mismatch"):
             audit.reconcile_history(visits, frame)
+
+
+def test_coordinate_duplicates_conflicts_and_missing_pairs(tmp_path):
+    source = tmp_path / "stations.csv"
+    source.write_text(
+        "STATION,LATITUDE,LONGITUDE\n'1,43,-80\n00000000001,43,-80\n2,44,-81\n2,,\n3,,\n",
+        encoding="utf-8-sig",
+    )
+    pairs = audit.independent_coordinates(source)
+    assert pairs["00000000001"] == (43.0, -80.0)
+    assert "00000000002" not in pairs
+    assert all(pd.isna(value) for value in pairs["00000000003"])
+
+
+@pytest.mark.parametrize("field", [None, "latitude", "longitude", "month_sin", "month_cos", "year"])
+def test_location_and_quarter_year_encodings(field):
+    # January, April, July, October have analytically known unit-circle values.
+    frame = pd.DataFrame(
+        {
+            "station": ["1"] * 4,
+            "date": pd.to_datetime(["2023-01-01", "2023-04-01", "2023-07-01", "2023-10-01"]),
+            "latitude": [43.0] * 4,
+            "longitude": [-80.0] * 4,
+            "month_sin": [0.0, 1.0, 0.0, -1.0],
+            "month_cos": [1.0, 0.0, -1.0, 0.0],
+            "year": [2023] * 4,
+        }
+    )
+    pairs = {"1": (43.0, -80.0)}
+    if field is None:
+        assert audit.reconcile_location_calendar(pairs, frame) == 4
+    else:
+        frame.loc[2, field] += 1
+        with pytest.raises(ValueError, match=f"Independent {field} mismatch"):
+            audit.reconcile_location_calendar(pairs, frame)
+
+
+def test_missing_coordinate_is_not_silently_replaced():
+    frame = pd.DataFrame(
+        {
+            "station": ["missing"],
+            "date": pd.to_datetime(["2023-01-01"]),
+            "latitude": [float("nan")],
+            "longitude": [float("nan")],
+            "month_sin": [0.0],
+            "month_cos": [1.0],
+            "year": [2023],
+        }
+    )
+    assert audit.reconcile_location_calendar({}, frame) == 1
+    frame.loc[0, "latitude"] = 43.0
+    with pytest.raises(ValueError, match="Independent latitude mismatch"):
+        audit.reconcile_location_calendar({}, frame)

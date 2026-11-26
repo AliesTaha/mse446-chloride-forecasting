@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "command": "bash scripts/reproduce_all.sh",
+  "revision": "b1c2796842a1594a1e315636e7b51b908c9cd28a",
+  "source_mode": "verified local raw cache",
+  "outputs": {
+    "results/spatial-full-reproduction.log": "3e4b092b6f4301cfac6fb7fd7920ace74a2f9484062505020cc93739f0674e37",
+    "results/verification.json": "50728f2aae6f2f08a53f51bfa10372284abcbcf43dc5373bdda54457f09d4cd9",
+    "results/exploratory/spatial-uncertainty.json": "d88e167e8533c37e6c4d56932b93604b10fd7fbabc8086c0a8d761737d594829",
+    "results/historical-selection/verification.json": "37a4fdd8f26c3a0599616e072a60b27bef689f5e4941208eedce1169797be3b1",
+    "results/presentation-content-check.json": "42770d00b68746e1217dd430e8eacbbccf426519765dea1f6f7a6982c9c80684"
+  },
+  "limits": "Local complete replay only; Linux run 45888622343 was still running when this receipt was recorded."
+}

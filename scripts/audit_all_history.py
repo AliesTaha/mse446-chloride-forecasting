@@ -111,12 +111,62 @@ def reconcile_history(visits, features):
     return len(features)
 
 
+def independent_coordinates(path):
+    """Read catalogue pairs without the production ID adapter or pandas merge.
+
+    Conflicting raw pairs are ambiguous even if one row is blank. This matches
+    the documented conservative rule without choosing a convenient location.
+    """
+    candidates = defaultdict(set)
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            station = row["STATION"].strip().lstrip("'")
+            if not station.isdigit() or len(station) > 11:
+                raise ValueError("Invalid numeric station ID in coordinate catalogue")
+            candidates[station.zfill(11)].add((row["LATITUDE"], row["LONGITUDE"]))
+    coordinates = {}
+    for station, pairs in candidates.items():
+        if len(pairs) != 1:
+            continue
+        parsed = []
+        for value in next(iter(pairs)):
+            try:
+                parsed.append(float(value))
+            except ValueError:
+                parsed.append(float("nan"))
+        coordinates[station] = tuple(parsed)
+    return coordinates
+
+
+def reconcile_location_calendar(coordinates, features):
+    """Check spatial values and all date encodings independently of frozen lookups."""
+    for row in features.itertuples():
+        latitude, longitude = coordinates.get(row.station, (float("nan"), float("nan")))
+        angle = 2 * math.pi * (row.date.month - 1) / 12
+        expected = {
+            "latitude": latitude,
+            "longitude": longitude,
+            "month_sin": math.sin(angle),
+            "month_cos": math.cos(angle),
+            "year": row.date.year,
+        }
+        for name, value in expected.items():
+            actual = getattr(row, name)
+            if math.isnan(value) and math.isnan(actual):
+                continue
+            # Formula checks allow libm rounding; the primary snapshot checksum
+            # separately enforces the exact originally frozen calendar bits.
+            if not math.isclose(actual, value, rel_tol=0, abs_tol=1e-12):
+                raise ValueError(f"Independent {name} mismatch: {row.station}/{row.date.date()}")
+    return len(features)
+
+
 def main():
     root = Path("data/raw")
     reference = Path("docs/receipts/source-manifest.json")
     manifest = json.loads(reference.read_text())
     hashes = {item["filename"]: item["sha256"] for item in manifest["resources"]}
-    for filename in SOURCES:
+    for filename in (*SOURCES, "PWQMN-Stations.csv"):
         if sha256_file(root / filename) != hashes[filename]:
             raise ValueError(f"Raw source differs from frozen snapshot: {filename}")
     visits, counts = independent_visits(root)
@@ -131,12 +181,17 @@ def main():
     frozen = json.loads(Path("docs/receipts/frozen-config.json").read_text())
     if sha256_file(features_path) != frozen["primary_feature_sha256"]:
         raise ValueError("Primary feature snapshot differs from frozen study")
-    rows = reconcile_history(visits, pd.read_parquet(features_path))
+    features = pd.read_parquet(features_path)
+    rows = reconcile_history(visits, features)
+    location_rows = reconcile_location_calendar(
+        independent_coordinates(root / "PWQMN-Stations.csv"), features
+    )
     receipt = {
         "status": "passed",
         **counts,
         "visits_reconciled": len(visits),
         "feature_rows_reconciled": rows,
+        "location_calendar_rows_reconciled": location_rows,
         "checked_fields": [
             "target",
             "lag1",
@@ -146,14 +201,19 @@ def main():
             "lag_std",
             "days_since",
             "history_date",
+            "latitude",
+            "longitude",
+            "month_sin",
+            "month_cos",
+            "year",
         ],
         "provenance": {
             **code_provenance(),
-            "source_sha256": {name: hashes[name] for name in SOURCES},
+            "source_sha256": {name: hashes[name] for name in (*SOURCES, "PWQMN-Stations.csv")},
             "feature_sha256": sha256_file(features_path),
             "audit_code_sha256": sha256_file(Path(__file__)),
         },
-        "limits": "Primary measured visits and history-derived fields only. Coordinates/calendar encodings and sensitivity scenarios are not independently reconstructed here. Source measurement accuracy and historical release timing remain unverified.",
+        "limits": "Primary measured visits, all ten predictors and date encodings independently reconstructed. Calendar formula comparison uses 1e-12 absolute tolerance; exact frozen bits are checked separately by the feature checksum. Sensitivity scenarios are not independently reconstructed here. Source measurement accuracy, station-location accuracy and historical release timing remain unverified.",
     }
     output = Path("results/exploratory/all-history-audit.json")
     output.parent.mkdir(parents=True, exist_ok=True)
