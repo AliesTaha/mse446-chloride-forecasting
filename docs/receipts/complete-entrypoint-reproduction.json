@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "revision": "5d87aff99f54b482aac4491bbe109c78e10861f7",
+  "command": "bash scripts/reproduce_all.sh",
+  "acquisition": "Existing checksum-verified raw cache; no fresh network acquisition claimed",
+  "completed_stages": [
+    "Running: bash scripts/reproduce.sh",
+    "Running: bash scripts/reproduce_exploratory.sh",
+    "Running: bash scripts/reproduce_historical_selection.sh",
+    "Running: uv run python scripts/audit_physical_sources.py --snapshot-dir docs/source-snapshots/physical --output results/physical-source-replay",
+    "Running: uv run python scripts/verify_slides.py deliverables/chloride-slides-draft.pptx --specification docs/receipts/slides-content.json --receipt results/presentation-content-check.json"
+  ],
+  "tests_passed": 77,
+  "outputs_sha256": {
+    "verification.json": "50728f2aae6f2f08a53f51bfa10372284abcbcf43dc5373bdda54457f09d4cd9",
+    "exploratory/verification.json": "6ac59e4cf29370fe024c7023ac73e53c856095257f488cd5adc374f7ac523dd2",
+    "exploratory/all-history-audit.json": "326f4288dcb66cfff3099bcbc494211e588a7067a7a0ce90ddfdf8310feacb96",
+    "exploratory/sampling-coverage.json": "38431ba591efe149ca2f79f9b963b99d8895c2c1ccd65b54cbe898b419520c33",
+    "historical-selection/verification.json": "37a4fdd8f26c3a0599616e072a60b27bef689f5e4941208eedce1169797be3b1",
+    "physical-source-replay/summary.json": "bd4587caddf6b7e78cd314a6de33dcfb3af75f1360e09ecc01004b6a04062f4d",
+    "presentation-content-check.json": "42770d00b68746e1217dd430e8eacbbccf426519765dea1f6f7a6982c9c80684"
+  },
+  "primary_summary_only": false,
+  "historical_forecast_rows": 13814,
+  "all_history_feature_rows": 48168,
+  "slide_count": 17,
+  "log_sha256": "6f318c65885b1ff8287f6f8927efd2a59820b56b99cca3f5fe9ebffbc2704799",
+  "limits": "Technical replay; does not establish scientific assumptions or complete group-owned disclosure, contributions, video or submission. Report uses committed extension receipts."
+}
