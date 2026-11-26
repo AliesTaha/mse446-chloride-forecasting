@@ -12,7 +12,7 @@ This repository contains an AI-assisted project draft. The original hypothesis i
 
 ## Run it yourself
 
-Clone the `quality-audit` branch as shown in the README, or extract the prepared review ZIP and open its project folder. Then run `bash scripts/reproduce.sh`. The raw source files are public; the GitHub repository itself is private. The first run downloads about 190 MB. Check the final command exits successfully, reports passing tests and writes `results/verification.json` with `summary_only: false`.
+Clone the `quality-audit` branch as shown in the README, or extract the prepared review ZIP and open its project folder. Then run `bash scripts/reproduce_all.sh` for the complete technical replay. For the primary study alone, use `bash scripts/reproduce.sh`. The raw source files are public; the GitHub repository itself is private. The first run downloads about 190 MB. Check the final command exits successfully, reports passing tests and writes `results/verification.json` with `summary_only: false`.
 
 The strict verifier checks 15 artifact hashes, recomputes the five evaluation summaries from saved predictions, and compares their scientific values with the original reference. It does not prove that all scientific assumptions are valid. It does not verify your video, personal contributions or reflection. Do not use `--summary-only` as evidence of full reproduction; that mode explicitly skips artifact and prediction consistency checks.
 
@@ -26,7 +26,7 @@ For the additional historical-selection audit, run `bash scripts/reproduce_histo
 uv run python scripts/audit_physical_sources.py --snapshot-dir docs/source-snapshots/physical --output results/physical-source-replay
 ```
 
-These four stages cover the original study, exploratory backtests/source reconciliation, earlier-only selection, and physical inventory feasibility. The additional weather pilot is reproduced with `bash scripts/reproduce_weather.sh` after primary preparation and is included in the complete runner below. It uses pinned responses and compares identical complete-case cohorts. Report generation reads committed extension receipts; successfully generating the PDF alone does not establish that the extensions were rerun. The archive excludes bulk raw data, but includes the small physical response snapshots required for the last command.
+The complete runner covers the original study, exploratory backtests/source reconciliation, earlier-only selection, physical inventory feasibility, the weather pilot and slide-content verification. To run the weather stage separately after primary preparation, use `bash scripts/reproduce_weather.sh`. It uses pinned responses and compares identical complete-case cohorts. Report generation reads committed extension receipts; successfully generating the PDF alone does not establish that the extensions were rerun. The archive excludes bulk raw data, but includes the small physical response snapshots required for the last command.
 
 For a single command covering every stage above plus slide-content verification, run `bash scripts/reproduce_all.sh`. It stops on any failed command. This is the same entry point used by full-data Linux CI.
 

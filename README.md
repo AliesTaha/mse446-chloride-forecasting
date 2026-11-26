@@ -15,16 +15,16 @@ Install [uv](https://docs.astral.sh/uv/) and run:
 ```bash
 git clone --branch quality-audit https://github.com/AliesTaha/mse446-chloride-forecasting.git
 cd mse446-chloride-forecasting
-bash scripts/reproduce.sh
+bash scripts/reproduce_all.sh
 ```
 
-The repository is private; cloning requires access. A prepared review ZIP can instead be extracted and run with the same command from its project folder; it does not require a `.git` directory. The script installs pinned Python 3.12 dependencies, downloads approximately 190 MB of official data, verifies source checksums, builds features, evaluates the **committed frozen settings**, creates the report/figures, and runs tests. It does not retune on test data. Allow several minutes; actual duration depends on network and CPU.
+The repository is private; cloning requires access. A prepared review ZIP can instead be extracted and run with the same command from its project folder; it does not require a `.git` directory. The complete runner installs pinned Python 3.12 dependencies, downloads approximately 190 MB of official PWQMN data, verifies checksums, builds features and evaluates the **committed frozen settings**. It then runs exploratory comparisons and audits, earlier-only selection, pinned physical-source and weather replays, and slide-content verification. Report generation and tests are included. It does not retune on test data. Allow several minutes; actual duration depends on network and CPU.
 
 If Ontario revises a source file, checksum verification stops the run. Obtain the original snapshot or explicitly version a new study; do not silently bypass the check and call it an exact reproduction. No bulk PWQMN modeling data are committed. Four compact, compressed public API responses are included for the physical-source feasibility audit, plus seven pinned daily climate series for the separate weather pilot. No credentials are needed for public Ontario downloads.
 
 ### Complete technical replay
 
-Run `bash scripts/reproduce_all.sh` to execute the primary study, all exploratory analyses and source/coverage audits, earlier-only model selection, physical snapshot replay, the weather pilot and packaged slide-content verification. It stops on the first failed stage. This is also the full-data CI entry point. It does not rebuild the PowerPoint or verify the group-owned video, contributions or disclosure. Individual stage commands remain available below.
+For the original primary study alone, run `bash scripts/reproduce.sh`. Run `bash scripts/reproduce_all.sh` to execute the primary study, all exploratory analyses and source/coverage audits, earlier-only model selection, physical snapshot replay, the weather pilot and packaged slide-content verification. It stops on the first failed stage. This is also the full-data CI entry point. It does not rebuild the PowerPoint or verify the group-owned video, contributions or disclosure. Individual stage commands remain available below.
 
 ### Commands by stage
 
@@ -88,7 +88,7 @@ The full exploratory command has also passed on a fresh Linux runner and a clean
 
 ### Report evidence and extension scope
 
-The generated nine-page report includes the original frozen comparison plus four explicitly exploratory appendices: earlier-year model/loss/feature comparisons, same-cohort classification and station diagnostics, physical-driver source feasibility, and historical selection/source verification. Primary tables and event counts are derived from current result files; extension numbers and figures use the committed aggregate receipts. `results/report-sources.json` records the SHA-256 of every numeric input to the report. Building the report does not rerun the extensions.
+The generated ten-page report includes the original frozen comparison plus five explicitly exploratory appendices: earlier-year model/loss/feature comparisons, same-cohort classification and station diagnostics, physical-driver source feasibility, historical selection/source verification, and the weather-feature pilot with its coverage limits. Primary tables and event counts are derived from current result files; extension numbers and figures use the committed aggregate receipts. `results/report-sources.json` records the SHA-256 of every numeric input to the report. Building the report does not rerun the extensions.
 
 The report smoke test renders a temporary PDF from fixtures and changes selected metrics to check that the narrative updates, rather than retaining hardcoded event counts. Install the report dependency group when running the full test suite (`uv sync --frozen --all-groups --python 3.12`).
 

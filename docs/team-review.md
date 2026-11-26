@@ -4,7 +4,7 @@ The computed experiment and generated materials are drafts for the group to revi
 
 - Confirm course dataset eligibility and whether any instructor clarification was received. The proposal earned full credit, but the code does not infer a separate dataset approval.
 - Read the technical report and understand why the hypothesis was not supported.
-- Run `bash scripts/reproduce.sh`; inspect the output and tests.
+- Run `bash scripts/reproduce_all.sh`; inspect the output and tests. This includes the exploratory comparisons, weather pilot and packaged slide-content checks.
 - Review the delayed-results assumption, quality exclusions, pooled-model choice, and baseline design.
 - Complete your own truthful contribution breakdown. Do not describe generated implementation as a member's independent work.
 - Complete AI-use disclosure/reflection, including the actual assistance used for code, experimental design, debugging, report, slides, and script. The proposal disclosure does not cover this automatically.
