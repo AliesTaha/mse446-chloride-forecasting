@@ -20,6 +20,14 @@ Results contain three prediction CSVs, six saved ML estimators, feature tables, 
 
 After primary reproduction, run `bash scripts/reproduce_exploratory.sh` to refit and verify the exploratory backtests and regenerate diagnostics. This command has passed on both macOS and a fresh Linux runner; the receipt records numerical roundoff rather than claiming byte-identical CSVs. The report includes their committed aggregate receipts; the default primary reproduction does not refit those extensions. The presentation builder is optional and requires the bundled Codex runtime; the committed PowerPoint can be edited directly without it.
 
+For the additional historical-selection audit, run `bash scripts/reproduce_historical_selection.sh` after the exploratory command. It selects settings separately using earlier years and verifies the same outer cohorts. Appendix D describes the result and its retrospective limitations. To reproduce physical-source feasibility from the bundled public response snapshots, run:
+
+```bash
+uv run python scripts/audit_physical_sources.py --snapshot-dir docs/source-snapshots/physical --output results/physical-source-replay
+```
+
+These four stages cover the original study, exploratory backtests/source reconciliation, earlier-only selection, and physical inventory feasibility. Report generation reads committed extension receipts; successfully generating the PDF alone does not establish that the extensions were rerun. The archive excludes bulk raw data, but includes the small physical response snapshots required for the last command.
+
 ## Understand the main choices
 
 - A future concentration cannot be obtained by querying existing measurements. The forecast is conditional on the visit date and applies to established stations.
