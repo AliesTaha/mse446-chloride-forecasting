@@ -17,3 +17,15 @@ Secondary: RMSE, equal-station macro MAE, seasonal error, precision/recall and c
 Sensitivity: assume results available before later visits in primary analysis; repeat with a conservative 30-day measurement availability lag. Report primary and lagged analysis on their common test rows too. Censoring rule and duplicate handling will be frozen after reading official codes, before model fitting. Test labels are not used to choose these rules.
 
 Limitations: retrospective scheduling; unknown lab release times; irregular sampling; no rainfall, streamflow, upstream connectivity, or transport physics. Address TA feedback by stating these limitations rather than presenting omitted covariates as modeled. Optional classifier is outside the original scope; thresholded regression is the proposed secondary analysis.
+
+## Data rules frozen after schema/code audit, before model fitting
+
+The source changes schema in March 2021. Normalize station IDs as 11-digit strings and dates as calendar dates. Chloride is CLIDUR in legacy files and Chloride in modern files; both use mg/L. Preserve file, method, qualifiers, and censor flags in the audit.
+
+Primary analysis excludes below-limit/trace observations and approximate or unreliable remarks; it does not substitute zero for an unobserved concentration. Permit blank remarks and RRV (repeat-verified) only. Exclude unknown remarks conservatively (including legacy UAL, absent from current dictionary). Keep complete-case measured chloride targets only. Censoring sensitivity adds below-limit/trace observations at one half their stated detection limit, or half the reported legacy bound when no explicit limit is available. This is a substitution scenario, not recovered ground truth. Its training-only station eligibility is frozen to the primary cohort.
+
+Duplicates: after removing invalid/qualified records, prefer uncensored over censored records, then verified repeats over unmarked records; take median of equal-priority same-station same-date values. Treat a day as one visit so same-day measurements cannot leak into predictors. Report affected records. Coordinates must be unique per station; fail on conflicts. Coordinate metadata represents the current catalogue, so historical relocation cannot be excluded.
+
+For the censoring sensitivity, assess performance both on its own substituted-label cohort and on shared uncensored primary test visits. The primary hypothesis applies only to the complete-case primary analysis. Thirty-day lag sensitivity uses the same hyperparameters selected for the primary analysis, refitted on lagged training features; no sensitivity-driven retuning.
+
+Coordinate audit amendment (before fitting): station 04001311502 appears with two different river names, one with no coordinates. All ambiguous coordinate IDs are left missing rather than arbitrarily choosing a location. Training-only median imputation handles missing coordinates if such stations meet eligibility.
