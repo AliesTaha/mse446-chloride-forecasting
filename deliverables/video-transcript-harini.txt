@@ -1,0 +1,24 @@
+HARINI — VIDEO TRANSCRIPT
+
+Approximate speaking time: 2 minutes 35 seconds. Rehearse at a natural pace.
+Record yourself visibly speaking, leaving a short pause before and after each slide.
+
+SLIDE 6: The median has the lowest test MAE
+SPEAKER: Harini    TARGET: 3:35–4:15
+
+Thanks, Ali. The evaluation code computes absolute errors on identical test rows. The station-season median achieves 22.50 milligrams per litre, versus 24.58 for boosting, 26.53 for the last reading, and 31.97 for Ridge. Boosting's MAE is 9.22 percent higher than the strongest comparator, so the proposed improvement hypothesis is not supported. A negative result is still useful: it shows that recent seasonal history provides a demanding benchmark, and that extra model complexity does not automatically improve the chosen objective.
+
+SLIDE 7: Uncertainty and the choice of metric
+SPEAKER: Harini    TARGET: 4:15–5:00
+
+The bootstrap code resamples whole stations, preserving the pairing of model errors and the repeated visits within each station. With 2,000 replicates, the interval for median error minus boosting error is minus 3.63 to minus 0.57 milligrams per litre. That favors the median for MAE. Equal-station MAE also favors it. However, boosting has lower root mean squared error: 98.05 versus 104.90. Large errors and typical absolute errors therefore support different priorities. The bootstrap does not account for all spatial dependence or model-selection uncertainty, so this is a conditional comparison rather than a universal guarantee.
+
+SLIDE 8: More detections, more false alarms
+SPEAKER: Harini    TARGET: 5:00–5:45
+
+The secondary evaluation thresholds regression predictions above 120 milligrams per litre, the Canadian long-term freshwater guideline. One exceedance does not establish prolonged exposure. Boosting detects 1,174 of the 1,434 test exceedances; the median detects 976. Boosting raises 313 false alarms, compared with 146. That means 198 additional detections at the cost of 167 additional false alarms. The plotted recall and precision make the tradeoff visible. A sampling decision needs explicit costs for missed high concentrations and unnecessary follow-up visits.
+
+SLIDE 9: Earlier-year comparisons are exploratory
+SPEAKER: Harini    TARGET: 5:45–6:10
+
+We also checked earlier years and a different training loss. The backtest module forecasts 2016 through 2020 with expanding fitting histories and separately determined station eligibility. The median beats both squared-error and absolute-error boosting in every fold. These settings came from later validation years, so this is exploratory. Arfan will explain the classifier and sensitivity checks.

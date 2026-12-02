@@ -1,0 +1,24 @@
+ARFAN — VIDEO TRANSCRIPT
+
+Approximate speaking time: 2 minutes 35 seconds. Rehearse at a natural pace.
+Record yourself visibly speaking, leaving a short pause before and after each slide.
+
+SLIDE 10: A classifier changes the detection tradeoff
+SPEAKER: Arfan    TARGET: 6:10–6:50
+
+Thanks, Harini. The TA suggested predicting exceedances directly. In run_fold, the classifier learns a binary label: whether concentration exceeds 120 milligrams per litre. Predict_proba gives a score, and a fixed threshold of 0.5 produces an alarm. The chart compares all methods on the same earlier-year visits. Against thresholded squared-error regression, the classifier produces 114 fewer false alarms but misses 11 more events. It offers a different cost tradeoff, not an unconditional improvement. No threshold was selected using these outcomes.
+
+SLIDE 11: Availability and censoring sensitivity
+SPEAKER: Arfan    TARGET: 6:50–7:30
+
+The sensitivity code delays both available history and fitting labels by thirty days. Boosting MAE rises to 26.83, showing that result availability matters. A separate half-limit analysis substitutes hypothetical values for censored or trace readings. The chart compares all three scenarios on the same uncensored visits; the full substituted-label cohort is reported separately. This prevents cohort changes from masquerading as model effects. The median remains the strongest MAE comparator. These substitutions do not recover unknown concentrations, and neither sensitivity is used to retune the primary model.
+
+SLIDE 12: Code: find only available history
+SPEAKER: Arfan    TARGET: 7:30–8:15
+
+This is the feature builder's actual indexing logic. Dates are sorted within a station. The cutoff subtracts the availability delay. At zero delay, searchsorted uses the left boundary, excluding today's measurements. With a positive delay, the right boundary permits a result exactly old enough. Subtracting one selects the latest eligible reading; an index of at least two ensures three readings exist. Reproduction runs download, cleaning, frozen evaluation, verification, report generation, and tests. Fresh Linux and extracted-archive runs passed, including the separate exploratory and physical-audit commands. That verifies computation, not every scientific assumption.
+
+SLIDE 13: Conclusion and next research steps
+SPEAKER: Arfan    TARGET: 8:15–8:45
+
+The seasonal median is the strongest tested benchmark for average absolute error. Choosing an event detector requires costs for misses and false alarms. The primary models omit physical drivers. Further work needs validated river matching and prospective availability checks. The broader lesson is to test strong baselines and choose metrics that match the monitoring decision.
