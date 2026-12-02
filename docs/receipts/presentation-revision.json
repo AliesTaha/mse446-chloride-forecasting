@@ -14,10 +14,10 @@
   ],
   "sha256": {
     "deliverables/chloride-slides-visual-preview.pdf": "0c76ec67ae6489ce2a1eaec2a10bbdac909b27b48937548ae95ca5d0887026b7",
-    "deliverables/chloride-slides-draft.pptx": "956ebc8d6e1e9464adbf634c7258a2cd4bcf4dad198789958c491d1aeb5b011f",
+    "deliverables/chloride-slides-draft.pptx": "3f7b260429c7d1504101e6f2e693ea2a5b4f27ef55e2cf884738fbf6381ffb8f",
     "deliverables/README.md": "fb7035121b593fd3158845d6ab3365f1a881425656fae95ac457288eb28b55ca",
     "deliverables/technical-report-draft.pdf": "99225592dfe78c1cc08829b65c75a43f43e9c6417e0e7c2997cedfca4424b4ba",
-    "deliverables/chloride-slides-three-speakers.pptx": "956ebc8d6e1e9464adbf634c7258a2cd4bcf4dad198789958c491d1aeb5b011f",
+    "deliverables/chloride-slides-three-speakers.pptx": "3f7b260429c7d1504101e6f2e693ea2a5b4f27ef55e2cf884738fbf6381ffb8f",
     "deliverables/video-transcript-three-speakers.txt": "0630c62d02ec7670a26659a9196fa02a532a6c24469249ba4b5542a9a6f121a5"
   },
   "validation": "Package, layout, content and narration checks; LibreOffice rendering and visual inspection. Relevant existing tests passed. No experiment rerun."
