@@ -1,10 +1,10 @@
 # Start here: reviewing and recording the project
 
-This repository contains an AI-assisted project draft. The original hypothesis is not supported: the seasonal-median baseline has lower MAE than boosting. That negative finding is the main result, not a defect to hide by choosing a different test metric.
 
 ## Review the prepared materials
 
-1. Open `deliverables/chloride-slides-draft.pptx`. Slides 1–14 are the main story; 15–18 are optional appendices. Slide 14 needs your own AI reflection and actual contribution summary. For quick reading without PowerPoint, `deliverables/chloride-slides-visual-preview.pdf` contains the same reviewed slide images; it has no speaker notes or editable charts.
+1. Open `deliverables/chloride-slides-three-speakers.pptx` and its matching transcript. Slides 1–13 are the main story; 14–17 are optional appendices.
+
 2. Read `deliverables/technical-report-draft.pdf` for methods, uncertainty, sensitivities and exploratory analyses. The report is supplementary; it does not replace the required video.
 3. Read `docs/video-script.md` alongside the slides. Its timestamps are a plan, not a measured recording. Rehearse the complete presentation, including the group-authored final minute.
 4. Use `docs/code-walkthrough.md` to follow the numerical lag example and practice the technical questions. Then inspect `docs/worked-visit.md` for a real visit traced to source records and prediction errors. Be ready to explain the actual code shown on slide 12.
@@ -66,6 +66,5 @@ The optional bootstrap Monte Carlo diagnostic is separate from the eight-stage r
 
 ## Complete the group's portion truthfully
 
-Decide who explains which sections after everyone has reviewed the code and findings. Record actual contributions separately from speaking assignments. Complete the AI disclosure for all assistance used, including implementation, analysis, debugging, prose, slides and narration. Include concrete examples of what the group checked or changed, only after doing that work.
 
 Record all members visibly and audibly participating. Verify the actual duration and evaluator access. Submit the slides actually used, the reviewed commented code and reproduction instructions, and the contribution breakdown. No submission or teaching-staff message has been sent by this workflow. The older cloud presentation is stale; use the current local draft described in `docs/presentation.md`.

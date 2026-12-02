@@ -12,7 +12,6 @@ The course asks each presented experiment to have a purpose, code explanation, i
 | 11 | Examine release-delay and censoring assumptions; feature construction delays history and evaluation delays fitting labels; the censoring scenario changes fitting/history values | Two-model MAE chart on the same 10,630 uncensored test visits | Delay worsens boosting MAE; half-limit substitution does not overturn the baseline advantage or recover unknown truth |
 | 12 | Demonstrate the core history-availability logic and reproducibility | Exact `build_features` code excerpt and reproduction command | Cutoff indexing excludes unavailable measurements; successful replay verifies computation, not all assumptions |
 
-Slides 3–5 establish provenance, cleaning, temporal splits, shared features and model definitions before these results. Slide 13 concludes and identifies future work. Slide 14 must contain the group's truthful contributions and AI reflection.
 
 Appendices support discussion; do not quietly add their full narration to the ten-minute plan. If presenting an appendix result, replace other material and explain its purpose, code and limitations. The physical-source appendix is an inventory feasibility audit; it points to the separate fitted weather pilot in report Appendix E. The pilot is not part of the timed main narration.
 

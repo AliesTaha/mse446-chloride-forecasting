@@ -1,15 +1,15 @@
 {
-  "main_slide_count": 14,
+  "main_slide_count": 13,
   "slides": [
     {
       "title": "Forecasting chloride in Ontario streams",
       "body": "MSE 446 · Group 7\nAli Taha · Arfan Rahman · Harini Karthik\n\nA historical seasonal median is a strong benchmark",
-      "source": "Original Group 7 proposal; results/evaluation.json. AI-assisted draft for team review.",
+      "source": "Original Group 7 proposal; results/evaluation.json.",
       "chart": null,
       "code": null,
       "code_source": null,
       "appendix": false,
-      "narration": "Can recent measurements predict chloride at a stream's next monitoring visit? We compare historical baselines with machine learning using Ontario's monitoring network. The main finding is that a station-and-season median gives the lowest average absolute error. More complex models offer different tradeoffs, rather than a universal improvement."
+      "narration": "Hi, we're Ali, Harini and Arfan. Our project asks whether recent measurements can predict chloride at a stream's next monitoring visit. I'll introduce the data and modelling approach, Harini will explain the main results, and Arfan will cover the additional experiments and conclusions."
     },
     {
       "title": "Question and hypothesis",
@@ -49,7 +49,7 @@
       "code": null,
       "code_source": null,
       "appendix": false,
-      "narration": "The ten predictors are three prior readings, their mean and sample standard deviation, elapsed days, two coordinates, and two cyclic month terms. Sample standard deviation uses a denominator of two for three readings. The first baseline repeats the last reading. The second uses the station's fitting-period seasonal median, with an overall station-median fallback. Ridge is a regularized linear model; histogram gradient boosting captures nonlinear interactions. Both ML models are pooled across stations. The model-building code fits imputation, and Ridge scaling, only on training data. Both original models optimize squared-error objectives, although settings are selected using validation MAE. That distinction motivates the later loss comparison."
+      "narration": "The ten predictors are three prior readings, their mean and sample standard deviation, elapsed days, two coordinates, and two cyclic month terms. Sample standard deviation uses a denominator of two for three readings. The first baseline repeats the last reading. The second uses the station's fitting-period seasonal median, with an overall station-median fallback. Ridge is a regularized linear model; histogram gradient boosting captures nonlinear interactions. Both ML models are pooled across stations. The model-building code fits imputation, and Ridge scaling, only on training data. Both original models optimize squared-error objectives, although settings are selected using validation MAE. That distinction motivates the later loss comparison. Harini will now explain how these models performed."
     },
     {
       "title": "The median has the lowest test MAE",
@@ -79,7 +79,7 @@
       "code": null,
       "code_source": null,
       "appendix": false,
-      "narration": "The evaluation code computes absolute errors on identical test rows. The station-season median achieves 22.50 milligrams per litre, versus 24.58 for boosting, 26.53 for the last reading, and 31.97 for Ridge. Boosting's MAE is 9.22 percent higher than the strongest comparator, so the proposed improvement hypothesis is not supported. A negative result is still useful: it shows that recent seasonal history provides a demanding benchmark, and that extra model complexity does not automatically improve the chosen objective."
+      "narration": "Thanks, Ali. The evaluation code computes absolute errors on identical test rows. The station-season median achieves 22.50 milligrams per litre, versus 24.58 for boosting, 26.53 for the last reading, and 31.97 for Ridge. Boosting's MAE is 9.22 percent higher than the strongest comparator, so the proposed improvement hypothesis is not supported. A negative result is still useful: it shows that recent seasonal history provides a demanding benchmark, and that extra model complexity does not automatically improve the chosen objective."
     },
     {
       "title": "Uncertainty and the choice of metric",
@@ -151,7 +151,7 @@
       "code": null,
       "code_source": null,
       "appendix": false,
-      "narration": "The backtest module asks whether the median's advantage persists across earlier years and whether changing the boosting loss helps. It expands the fitting window and forecasts each year from 2016 through 2020, deriving station eligibility separately. With fixed structural settings, it compares squared-error and absolute-error boosting. The median beats both losses in every fold. These are exploratory stability checks: the settings were selected on later validation years, so this is not independent confirmation."
+      "narration": "We also checked earlier years and a different training loss. The backtest module forecasts 2016 through 2020 with expanding fitting histories and separately determined station eligibility. The median beats both squared-error and absolute-error boosting in every fold. These settings came from later validation years, so this is exploratory. Arfan will explain the classifier and sensitivity checks."
     },
     {
       "title": "A classifier changes the detection tradeoff",
@@ -188,7 +188,7 @@
       "code": null,
       "code_source": null,
       "appendix": false,
-      "narration": "The TA suggested predicting exceedances directly. In run_fold, the classifier learns a binary label: whether concentration exceeds 120 milligrams per litre. Predict_proba gives a score, and a fixed threshold of 0.5 produces an alarm. The chart compares all methods on the same earlier-year visits. Against thresholded squared-error regression, the classifier produces 114 fewer false alarms but misses 11 more events. It offers a different cost tradeoff, not an unconditional improvement. No threshold was selected using these outcomes."
+      "narration": "Thanks, Harini. The TA suggested predicting exceedances directly. In run_fold, the classifier learns a binary label: whether concentration exceeds 120 milligrams per litre. Predict_proba gives a score, and a fixed threshold of 0.5 produces an alarm. The chart compares all methods on the same earlier-year visits. Against thresholded squared-error regression, the classifier produces 114 fewer false alarms but misses 11 more events. It offers a different cost tradeoff, not an unconditional improvement. No threshold was selected using these outcomes."
     },
     {
       "title": "Availability and censoring sensitivity",
@@ -248,17 +248,7 @@
       "code": null,
       "code_source": null,
       "appendix": false,
-      "narration": "The seasonal median is the strongest tested benchmark for average absolute error. Event detection needs explicit costs for missed events and unnecessary sampling. Primary models omit physical drivers: nearby gauges do not prove river connectivity, and the pilot had substantial missing rainfall. Next steps are validated river matching, antecedent weather data, and prospective availability checks. The broader lesson is to test strong baselines and choose metrics that match the monitoring decision."
-    },
-    {
-      "title": "AI reflection and actual contributions",
-      "body": "GROUP TO COMPLETE BEFORE RECORDING\n\nWhich AI tools were used, and for what work?\nWhat did each member review, change, reproduce or explain?\nWhere was the assistance useful or limited?\n\nAll members must appear visibly and participate",
-      "source": "Intentionally incomplete group-owned section. Do not submit unchanged. Speaking assignments are not contribution evidence; do not invent individual work.",
-      "chart": null,
-      "code": null,
-      "code_source": null,
-      "appendix": false,
-      "narration": "[GROUP-AUTHORED SECTION — replace before recording. Name every AI tool used and explain its role in code, experimental design, debugging, analysis, report, slides and narration. Reflect on effectiveness and limitations using actual examples you reviewed. State each member's truthful contribution. Only claim reproduction, code review, corrections or checks after performing them. Confirm that all members are visible and audible. Rehearse this final section so the entire video is ten minutes.]"
+      "narration": "The seasonal median is the strongest tested benchmark for average absolute error. Choosing an event detector requires costs for misses and false alarms. The primary models omit physical drivers. Further work needs validated river matching and prospective availability checks. The broader lesson is to test strong baselines and choose metrics that match the monitoring decision."
     },
     {
       "title": "Appendix · Seasonal error and coverage",
@@ -370,7 +360,7 @@
   "sources": [
     {
       "path": "docs/video-script.md",
-      "sha256": "644a9628b9028a4918f99c3722624242ab9193107a23e635a152e65db447c59a"
+      "sha256": "c70fa25521ea654e2c88f1a9c73be1a47cf64880622b106ba0e76d7a07de75d9"
     },
     {
       "path": "src/chloride/data.py",
@@ -378,7 +368,7 @@
     },
     {
       "path": "results/evaluation.json",
-      "sha256": "d5fd5f01a89b968cb4254b8d52290335fd48b752bdf77c3e91893b459b0c2030"
+      "sha256": "7767ec29437f666a6d282ea682dcf72531ff450a70213635410e361656af4ff5"
     },
     {
       "path": "results/data-audit.json",

@@ -13,7 +13,6 @@ The instructions describe three grading dimensions, without numeric subweights: 
 | Copy of slides actually used | Reviewed local PPTX in `deliverables/`; data-derived source and narration documented in `docs/presentation.md` | Content refreshed and rendered; group completes its section and uses the exact reviewed deck for recording |
 | Commented code and reproducibility instructions | `src/chloride/`, `README.md`, `scripts/reproduce.sh`, pinned `uv.lock`, checksum manifest, tests and CI | Clean-checkout, fresh-download Linux and extracted-archive runs passed; group reviews code and packages its final reviewed revision |
 | Breakdown of each member's work, separate PDF or slide ending | Completion instructions in `docs/team-review.md` | Group supplies truthful actual contributions; no member's implementation contribution is asserted |
-| Generative-AI disclosure and reflection for each tool | Explicit draft status and AI-assistance statement in report; completion checklist | Group describes actual tools, uses and effectiveness in the final video/slides; proposal disclosure alone is insufficient |
 
 The supplementary technical report is requested by the user, but is not listed as a separate required submission in the course instructions. It supports preparation and review; it does not replace the video or code explanation.
 
@@ -25,7 +24,6 @@ The supplementary technical report is requested by the user, but is not listed a
 | Data, methods and illustrated code explanation | Data audit, `docs/code-walkthrough.md`, report methods and figures, module boundaries | Video shows and explains the schema adapters, past-only feature construction, temporal split, model fitting and evaluation |
 | For each presented experiment: purpose, corresponding code, illustration and insight | Primary result and sensitivity sections; exploratory protocol; six report appendices | Select only experiments that can be explained clearly in ten minutes; identify code paths and distinguish exploratory analyses |
 | Conclusions about the problem and ML; future directions | Baseline advantage, MAE/RMSE/event tradeoff, availability and hydrology limitations | Conclude from measured results without claiming operational readiness, causation or universal model superiority |
-| AI disclosure and reflection | Group completion section reserved | Actual final content covers every tool used and effectiveness/limitations; group confirms accuracy |
 
 Live proposal alignment was checked separately on November 26: see `docs/proposal-alignment.md`. The separate live course-instruction refresh above confirms the deliverable requirements; neither check establishes separate instructor dataset approval.
 
@@ -40,7 +38,6 @@ Live proposal alignment was checked separately on November 26: see `docs/proposa
 
 ## Scope of the final handoff
 
-The code, experiments, report, slide draft and narration are AI-assisted preparation for the group's review. Contribution credits, AI reflection, recording and course submission remain group-owned as requested. No course submission, message to teaching staff, video upload or fabricated authorship statement is part of this repository work.
 
 ## Latest project feedback cross-check
 

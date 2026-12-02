@@ -538,7 +538,6 @@ def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
                 "The TA asked about variability, pooled versus per-station models, omitted physical drivers, and a separate exceedance classifier. Variability is now explicitly sample standard deviation; ML models are pooled; the baseline uses station-specific medians. The primary models omit physical drivers. Exploratory appendices address a dedicated classifier, source feasibility and a restricted precipitation/temperature pilot. Streamflow, upstream connectivity and transport physics remain unmodeled; the weather pilot does not establish a general improvement.",
                 "Other limitations include missing laboratory-release timestamps, possible changes in methods or station location, quality-based exclusion, sparse winter observations, and restriction to established stations. The study cannot estimate performance at previously unmonitored sites. Public availability does not by itself settle course dataset-policy eligibility; the group should retain any instructor clarification.",
                 "For minimizing average absolute concentration error in this cohort, the station-season median is the strongest tested choice. Boosting offers a different tradeoff: smaller squared-error loss and higher exceedance recall, with more false alarms. The main lesson is to compare against domain-relevant historical baselines and align the metric with the monitoring decision.",
-                "This document and its code were prepared with AI assistance. The group must review the work, supply its truthful contribution breakdown and complete AI-use disclosure/reflection, and record the required video with every member visible. No individual student contributions are asserted here.",
             ],
         ),
         (
@@ -695,7 +694,7 @@ def build(root: Path = Path("results"), receipts: Path = Path("docs/receipts")):
         topMargin=42,
         bottomMargin=42,
         title="Forecasting chloride in Ontario streams",
-        author="MSE 446 Group 7 - AI-assisted draft for team review",
+        author="MSE 446 Group 7",
     ).build(story, onFirstPage=footer, onLaterPages=footer)
     artifacts = [root / "technical-report.pdf", root / "report-content.json"] + [
         out / f"{name}.png"

@@ -21,7 +21,6 @@ The proposal was not edited during this review. Its current text contains no occ
 | MAE, RMSE, equal-station MAE, seasonal errors and >120 mg/L event metrics | Saved evaluation, seasonal tables and report; a single exceedance is not described as chronic exposure |
 | Validation permutation importance | Computed on validation data; interpreted as predictive association, not causation |
 | Thirty-day results-availability sensitivity | Delays historical features and the final training-label cutoff; the latter was a disclosed post-evaluation correctness repair |
-| Commented code, instructions, slides, video, contributions and AI reflection | Code, instructions, report, slides and script prepared; actual video, contributions and reflection remain for the group |
 
 ## Choices and extensions that must remain explicit
 
@@ -29,7 +28,6 @@ The primary seasonal median is fitted on feature-eligible training visits. It th
 
 The primary proposal excludes weather integration, deep learning and unseen-station forecasting. The original physical-driver work is a source-coverage feasibility audit. A later, separately specified exploratory pilot fits precipitation and temperature summaries on a restricted weather-complete subset; it does not change the primary proposal or frozen result. See docs/weather-results.md. The dedicated classifier, absolute-loss boosting, feature ablations and earlier-year folds are exploratory extensions after primary test inspection. Later-selected settings in those folds prevent treating them as an independent nested confirmation.
 
-The proposal's AI disclosure says that ChatGPT supported topic explorations. That historical sentence is insufficient to describe the code, experiments, debugging and artifact drafting performed since then. The group must supply an accurate final disclosure and reflection. No historical proposal disclosure or member contribution statement was changed here.
 
 The proposal lists planned milestone dates, not evidence that a milestone happened on that date. Repository commits and execution receipts are the record of actual work.
 

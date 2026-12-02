@@ -23,7 +23,6 @@ The initial deliverable is a working first draft, not the completion standard fo
 | Slides | Editable charts, readable rendering, source notes, sufficient method/code detail | 17-slide local PPTX: 13 main plus 4 optional appendices; six editable charts, actual code excerpt and narration notes; rendered and validated |
 | Teaching handoff | Team can explain data flow, assumptions, metrics, negative result and limitations | Worked walkthrough, oral-defense questions and updated timed narration committed; group rehearsal still required |
 | Repository | Private, scoped files, clean history, appropriate dependency declarations, no bulky data | Private repository; direct joblib/threadpoolctl dependencies declared; incremental audit commits pushed |
-| User-owned work | Contributions, AI reflection, video, course submission remain truthful and user-owned | Clearly reserved for group |
 
 ## Review findings
 
@@ -114,7 +113,6 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 - Cloned the private GitHub quality-audit branch at 1882c5c into a new temporary directory with no data cache. The documented command downloaded all seven official resources, verified hashes, rebuilt features and all primary sensitivity predictions, generated the eight-page report, and passed 35 tests with exit code zero.
 - All scientific receipt fields passed comparison for primary, lag30, censor-half and both common-cohort views. Primary feature bytes, all three prediction CSVs and validation-importance bytes match the existing results exactly. The compact receipt records hashes, command, commit and limitations.
 - GitHub CI for the same code commit passed. This is same-host macOS full-data reproduction plus Linux offline CI, not full-data cross-platform equivalence. Exploratory fits are not rerun by the primary script.
-- Re-read the saved official course instructions and added a requirement-by-requirement checklist. Actual video recording/access, actual contributions and AI reflection remain group-owned. Slide/script consistency and final handoff remain unfinished; no claim of full goal completion.
 
 ### Pass 9: presentation and narration refresh
 
@@ -166,7 +164,6 @@ Official semantic source: `REMARK_VALUQUALIF_CODES_EN_2026.xlsx` from the Ontari
 ### Pass 16: live proposal alignment
 
 - Read the current group proposal through Google Docs and compared its original commitments against code and evidence. No live document edits were made. Recorded the cyclic calendar encoding, feature-eligible baseline fitting population, delayed-label correction and explicit exploratory extensions.
-- Confirmed that the current proposal does not mention Kaggle and does retain the eligibility-confirmation caveat. Its historical topic-exploration AI disclosure does not describe the later project assistance; final disclosure remains group-owned.
 - Updated the requirements checklist to reflect completed clean-checkout and archive verification rather than leaving those checks incorrectly marked pending.
 
 ### Pass 17: exploratory reproduction gate

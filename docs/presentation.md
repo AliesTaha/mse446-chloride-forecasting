@@ -1,8 +1,7 @@
 # Presentation draft and reproducible content
 
-The current reviewed file is `deliverables/chloride-slides-draft.pptx`. It contains **14 main slides and four optional appendix slides**. The main narration is `docs/video-script.md`; it has 1,067 technical words, with a planned final minute for the group's own AI reflection and actual contribution summary. Timing must be verified by rehearsal. The deck includes the narration and source references in speaker notes.
 
-The group must replace slide 14 before recording. No student contributions or personal reflection have been invented. Submit a copy of the slides actually used in the video, after completing this section.
+The current presentation has 13 main slides and four optional appendices. Use `deliverables/chloride-slides-three-speakers.pptx` with `deliverables/video-transcript-three-speakers.txt`. The technical script is approximately 8:45 before additional spoken remarks. Rehearse the complete recording.
 
 ## Cloud-deck status
 
@@ -27,20 +26,14 @@ The builder rejects an existing build directory or final export before writing p
 
 ## Recording structure
 
-The classifier comparison is now main slide 10, with its purpose, implementation, same-cohort chart and tradeoff explained in the narration. Main slide 11 illustrates availability/censoring sensitivity on the same 10,630 uncensored visits. All eight bar charts start at zero. The final reflection/contribution section is slide 14; slides 15–18 are optional appendices.
+The classifier comparison is now main slide 10, with its purpose, implementation, same-cohort chart and tradeoff explained in the narration. Main slide 11 illustrates availability/censoring sensitivity on the same 10,630 uncensored visits. All eight bar charts start at zero. Slides 14–17 are optional appendices.
 
 `docs/video-evidence-map.md` maps each main experiment to the course's purpose/code/illustration/insight requirement. `docs/receipts/narration-plan.json` records word counts and the planned timing, not a measured video duration. The latest export adds optional slide 18 for the weather pilot. All 17 original final-export renders remain pixel-identical to the preceding reviewed deck. The original chart, relationship and workbook parts were preserved byte-for-byte; the new chart has a separately generated literal-data workbook snapshot. Package and content checks pass; see `docs/receipts/slides-weather-appendix.json`.
 
 ## PDF visual preview
 
-`deliverables/chloride-slides-visual-preview.pdf` provides the 18 reviewed slide images with slide-title bookmarks for reading without presentation software. It is a raster preview at 1280×720, without editable charts, selectable slide text or speaker notes. Use the PPTX and `docs/video-script.md` for editing and recording. Slide 14 is still unfinished group content in both versions.
+`deliverables/chloride-slides-visual-preview.pdf` contains the 17-slide presentation exported through LibreOffice. The PowerPoint remains the editable version with narration and source notes. Optional slide 17 covers the weather pilot.
 
-The optional `scripts/build_slide_preview.py <reviewed-final-render-directory> <new-output.pdf>` packages the final-export PNG renders. It does not render PowerPoint itself and refuses existing PDF/receipt paths. The generated receipt binds image and specification hashes; `docs/receipts/slide-preview.json` records the subsequent visual review and original PPTX hash. A newly edited deck requires new reviewed renders and a new preview.
+## Rendering verification
 
-Optional slide 18 illustrates the weather experiment documented in report Appendix E and `docs/weather-results.md`. Its notes explain purpose, code, interpretation and limits. It is not added to the timed main story; presenting it would require replacing other material and explaining its purpose, code, illustration and limitations within ten minutes. The physical-source appendix explicitly distinguishes its inventory audit from that experiment.
-
-## Independent LibreOffice compatibility check
-
-LibreOfficeDev 26.8.0.0.alpha0 opened the unchanged PPTX and exported all 18 slides to PDF. Every title, body and code excerpt was found on its corresponding exported page after Unicode and whitespace normalization. The contact sheet for all slides and full-size renders of the eight chart slides plus the code slide were visually reviewed; no obvious clipping or missing charts was observed. `docs/receipts/slides-libreoffice-review.json` binds this observation to the source PPTX and exported PDF hashes.
-
-This checks a second rendering engine, but it is a development build and does not establish Microsoft PowerPoint compatibility, animation playback or measured presentation timing. The independent audit files remain under ignored `results/libreoffice-review/`; the committed visual preview and editable PPTX are unchanged.
+The revised presentation was exported through LibreOffice and visually checked alongside the report. The deck contains 13 main slides, four appendices and eight editable charts. Package, layout, chart-data and narration checks passed. This does not establish native Microsoft PowerPoint execution or measured recording duration. Earlier rendering receipts refer to previous revisions; use the current revision receipt for the present files.

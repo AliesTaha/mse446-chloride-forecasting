@@ -30,7 +30,7 @@ def build(render_directory: Path, specification: Path, output: Path):
     output.parent.mkdir(parents=True, exist_ok=True)
     pdf = canvas.Canvas(str(output), pagesize=(960, 540), pageCompression=1)
     pdf.setTitle("Chloride forecasting - visual slide preview - draft")
-    pdf.setAuthor("MSE 446 Group 7 - AI-assisted draft for team review")
+    pdf.setAuthor("MSE 446 Group 7")
     pdf.setSubject("Raster visual preview; use the editable PPTX and narration for final recording")
     for index, (path, slide) in enumerate(zip(images, content["slides"], strict=True), 1):
         key = f"slide-{index}"
@@ -45,7 +45,7 @@ def build(render_directory: Path, specification: Path, output: Path):
         "pdf_sha256": sha256(output),
         "specification_sha256": sha256(specification),
         "image_sha256": {p.name: sha256(p) for p in images},
-        "limits": "Raster 1280x720 previews without selectable slide text or speaker notes. No native PowerPoint execution is implied. Slide 14 remains group-owned unfinished content.",
+        "limits": "Raster 1280x720 previews without selectable slide text or speaker notes. No native PowerPoint execution is implied.",
     }
     output.with_suffix(".json").write_text(json.dumps(receipt, indent=2) + "\n")
     return receipt

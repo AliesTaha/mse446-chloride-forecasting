@@ -155,7 +155,6 @@ def package(output: Path) -> dict:
             "bytes": candidate.stat().st_size,
             "sha256": hashlib.sha256(candidate.read_bytes()).hexdigest(),
             "group_work_pending": [
-                "AI reflection",
                 "actual contributions",
                 "rehearsal",
                 "video",

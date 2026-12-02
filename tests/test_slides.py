@@ -18,8 +18,8 @@ SPECIFICATION = ROOT / "docs/receipts/slides-content.json"
 
 def test_committed_deck_matches_complete_content_specification():
     receipt = module.verify(DECK, SPECIFICATION)
-    assert receipt["slides"] == 18
-    assert receipt["main_narration_notes"] == 14
+    assert receipt["slides"] == 17
+    assert receipt["main_narration_notes"] == 13
     assert receipt["native_chart_data_sets"] == 8
 
 
@@ -29,8 +29,8 @@ def test_committed_deck_matches_complete_content_specification():
         ("ppt/slides/slide2.xml", "Target: chloride", "Target: sodium", "body mismatch"),
         (
             "ppt/notesSlides/",
-            "Can recent measurements",
-            "Can unrelated measurements",
+            "whether recent measurements",
+            "whether unrelated measurements",
             "narration differs",
         ),
         ("/charts/", ">Last reading<", ">Changed category<", "category labels mismatch"),

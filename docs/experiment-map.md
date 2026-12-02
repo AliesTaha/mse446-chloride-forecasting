@@ -32,5 +32,3 @@ The fixed-setting earlier-year models use settings selected on later validation 
 ## What the audits add
 
 Source reconstruction checks the transformation from CSV records to visits and features. Saved-estimator replay checks serialization and prediction consistency. The large-error diagnostic explains three selected local-Ridge calculations without deleting them. These are evidence about computation and selected failures; none is a new forecast comparison, a certificate of laboratory accuracy or proof of ecological causation.
-
-For the ten-minute recording, use the main slide sequence and the planned script. Keep supplementary experiments available for questions; adding every appendix would crowd out the required code explanation and the group's disclosure. If the group elects to present an extension, allocate time to its purpose, corresponding code, illustration and supported insight, then rehearse the complete revised recording.

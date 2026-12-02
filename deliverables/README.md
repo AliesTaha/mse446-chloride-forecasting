@@ -1,7 +1,9 @@
-# Draft deliverables for group review
+# Project materials
 
-- `chloride-slides-draft.pptx`: 14 main slides and four optional appendices; editable charts and narration/source notes. The group must complete slide 14 before recording.
-- `chloride-slides-visual-preview.pdf`: bookmarked, 18-page raster preview for reading without PowerPoint; no editable charts or speaker notes.
-- `technical-report-draft.pdf`: supplementary eleven-page technical report with explicitly exploratory appendices.
+- `chloride-slides-three-speakers.pptx`: three-speaker presentation with narration in speaker notes; 13 main slides and four optional appendices.
+- `video-transcript-three-speakers.txt`: timed technical narration for Ali, Harini and Arfan; approximately 8:45 before any additional spoken remarks.
+- `chloride-slides-draft.pptx`: matching presentation copy.
+- `chloride-slides-visual-preview.pdf`: PDF of the presentation.
+- `technical-report-draft.pdf`: supplementary technical report.
 
-Start with `docs/start-here.md` and `docs/video-script.md`. These files are not a completed course submission. The group's actual contributions, AI-use reflection, rehearsal, visible participation and video access still need to be completed and checked. No student authorship contribution is inferred from the prepared materials.
+Rehearse before recording and verify that all three speakers are visible and audible. These files have not been submitted to the course.

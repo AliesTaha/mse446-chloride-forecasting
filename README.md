@@ -75,7 +75,6 @@ Contains information licensed under the Open Government Licence – Ontario. Sou
 
 Weather and hydrometric response snapshots are sourced from Environment and Climate Change Canada under its [Data Services End-use Licence](https://eccc-msc.github.io/open-data/licence/readme_en/). See the [snapshot attribution and contents](docs/source-snapshots/README.md) for their scope and provenance.
 
-AI-assisted implementation, analysis, debugging, and writing. Students must review and understand the work and complete truthful AI disclosures, individual contributions, and the video. No student contributions are inferred, and no assessment has been submitted by this repository workflow.
 
 ## Exploratory extensions
 

@@ -4,7 +4,7 @@
   "inputs": [
     {
       "path": "results/evaluation.json",
-      "sha256": "d5fd5f01a89b968cb4254b8d52290335fd48b752bdf77c3e91893b459b0c2030"
+      "sha256": "7767ec29437f666a6d282ea682dcf72531ff450a70213635410e361656af4ff5"
     },
     {
       "path": "results/frozen-config.json",
@@ -72,15 +72,36 @@
     }
   ],
   "status": "built successfully; layout review is separate",
-  "builder_sha256": "95db01bb9fe32d60a4b5ef006e2bc4eed4cbc9667ed158cbbcce4e37e9cf6794",
+  "builder_sha256": "d4e75d21649b3466d5979f189e2f0b86b6e211c94e7ed569ac96b58bcd6e3b7d",
   "builder_provenance": {
-    "git_commit": "5f0a561a6a390589436a98c07ca4fe2cd074f1d7",
+    "git_commit": "d0815f674f2f1db4bad835db5228647a653c255e",
     "revision_source": "git",
-    "git_worktree_status": []
+    "git_worktree_status": [
+      " M README.md",
+      " M deliverables/README.md",
+      " M docs/experiment-map.md",
+      " M docs/presentation.md",
+      " M docs/proposal-alignment.md",
+      " M docs/quality-audit.md",
+      " M docs/receipts/slides-content.json",
+      " M docs/requirements-checklist.md",
+      " M docs/start-here.md",
+      " M docs/team-review.md",
+      " M docs/video-evidence-map.md",
+      " M docs/video-script.md",
+      " M scripts/build_slide_preview.py",
+      " M scripts/prepare_slides.py",
+      " M scripts/reproduce_all.sh",
+      " M src/chloride/report.py",
+      "?? deliverables/chloride-slides-three-speakers.pptx",
+      "?? deliverables/video-transcript-three-speakers.txt",
+      "?? docs/receipts/slides-three-speakers.json",
+      "?? scripts/prepare_three_speaker_version.py"
+    ]
   },
   "output_sha256": {
-    "technical-report.pdf": "f96784377a8af2a4509d2447c4b65c95882f03de33a6834dad2403e880f674d7",
-    "report-content.json": "d706584900b77436789c536eedee415bc1b760a00af293e0262be648d3bff56f",
+    "technical-report.pdf": "99225592dfe78c1cc08829b65c75a43f43e9c6417e0e7c2997cedfca4424b4ba",
+    "report-content.json": "646f76d489d0801daeccc00eda5f01e05b17e12d548447450bd1c016dac8437f",
     "figures/mae.png": "cb3634e522e78ec03f2c83d09ff164473297fc4a44481c81f10ab4b0f0e25961",
     "figures/seasonal.png": "a5582d15f628f2786948c700eaa13f1e203191cd481a513205e7e891610571ff",
     "figures/importance.png": "04611d5ee0390ecf2e8aa149cda348b9bd892ad981e63a1560b7a60b246a5304",
