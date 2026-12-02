@@ -14,9 +14,9 @@ The earlier Spaces page (`page_da0efa6aaa6081918a4888a893839f76`) is an **older 
 3. `scripts/build_slides.mjs` combines slide content and narration, renders previews, exports a PPTX and runs package/layout/font/native-chart checks. It intentionally embeds workbook snapshots for the new literal-data charts; there are no source workbook formulas to preserve.
 4. `uv run python scripts/verify_slides.py deliverables/chloride-slides-draft.pptx` checks displayed slide order/count, titles, body/code text, sources, exact narration, chart labels/values and zero-based bar axes against the generated specification. Code excerpts must also occur as consecutive lines inside the named current source function; this catches an implementation change even if the deck and old specification still agree. The separate finalizer checks workbook relationships and structural/layout requirements.
 
-The optional local presentation builder needs the Codex bundled Artifact Tool runtime; it is not part of the Python experiment dependencies. The committed PPTX can be opened and edited without that runtime. The scientific reproduction command still works without the presentation builder.
+The optional local presentation builder needs the optional Artifact Tool runtime; it is not part of the Python experiment dependencies. The committed PPTX can be opened and edited without that runtime. The scientific reproduction command still works without the presentation builder.
 
-To rebuild inside Codex, locate the bundled Node, Node packages, Python and presentation skill using `load_workspace_dependencies`. Set `RUNTIME_NODE_MODULES` to the returned Node-packages directory. Copy `scripts/build_slides.mjs` into a private build directory under `results/` with `node_modules` linked to that runtime, and run it with the bundled Node:
+To rebuild, supply Node, Node packages, Python and the presentation helper directory from the presentation-authoring runtime. Set `RUNTIME_NODE_MODULES` to the returned Node-packages directory. Copy `scripts/build_slides.mjs` into a private build directory under `results/` with `node_modules` linked to that runtime, and run it with the bundled Node:
 
 ```text
 node results/deck-build/build.mjs <absolute-repository-root> <presentation-skill-directory> <bundled-python> <new-output-name.pptx>

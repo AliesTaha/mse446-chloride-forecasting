@@ -57,7 +57,7 @@
   "report": "Eight-page PDF generated; main-worktree report previously rendered and reviewed. Fresh PDF has new provenance and was not separately visually reviewed.",
   "scope_exclusions": [
     "Does not rerun earlier-year exploratory fits or physical-source audit; report uses committed extension receipts.",
-    "Does not verify video, team contributions or AI reflection."
+    "Does not verify video, team contributions."
   ],
   "ci_url": "https://github.com/AliesTaha/mse446-chloride-forecasting/actions/runs/45875793369"
 }

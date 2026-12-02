@@ -8,7 +8,7 @@ The instructions describe three grading dimensions, without numeric subweights: 
 
 | Requirement | Current evidence | Remaining action |
 |---|---|---|
-| Ten-minute video or accessible video link | Timed narration draft in `docs/video-script.md` | Narration refreshed for 14 main slides; rehearse, record, verify actual duration and evaluator access |
+| Ten-minute video or accessible video link | Timed narration draft in `docs/video-script.md` | Narration refreshed for 13 main slides; rehearse, record, verify actual duration and evaluator access |
 | Every team member visibly participates | `docs/team-review.md` states this requirement | Group records visible, audible participation; no video has been produced or checked |
 | Copy of slides actually used | Reviewed local PPTX in `deliverables/`; data-derived source and narration documented in `docs/presentation.md` | Content refreshed and rendered; group completes its section and uses the exact reviewed deck for recording |
 | Commented code and reproducibility instructions | `src/chloride/`, `README.md`, `scripts/reproduce.sh`, pinned `uv.lock`, checksum manifest, tests and CI | Clean-checkout, fresh-download Linux and extracted-archive runs passed; group reviews code and packages its final reviewed revision |
@@ -47,7 +47,7 @@ The November 12 project announcement says Josh will mark the final and asks stud
 
 ## Technical handoff verification snapshot
 
-This snapshot concerns prepared technical work, not completion of the group-owned submission. The current editable deck contains 18 slides (14 main plus four optional), the visual preview has 18 pages, and the reviewed report has 11 pages. Slide 14 still displays the group-completion placeholder; no recorded video is supplied in `deliverables/`.
+This snapshot concerns prepared technical work, not completion of the group-owned submission. The current editable deck contains 17 slides (13 main plus four optional), the visual preview has 17 pages, and the reviewed report has 11 pages. No recorded video is supplied in `deliverables/`.
 
 | Check | Inspectable evidence | Scope and limit |
 | --- | --- | --- |

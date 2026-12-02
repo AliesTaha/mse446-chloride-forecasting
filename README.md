@@ -10,7 +10,21 @@ On 10,630 held-out visits at 416 stations (2023–2025), the station-season medi
 
 ## Reproduce
 
-Install [uv](https://docs.astral.sh/uv/) and run:
+**From the submitted ZIP:** extract the archive, open a terminal in the extracted `mse446-chloride-forecasting` folder, install [uv](https://docs.astral.sh/uv/), and run:
+
+```bash
+bash scripts/reproduce_all.sh
+```
+
+This path does not need GitHub access. For a quick code check before downloading data:
+
+```bash
+uv sync --frozen --all-groups --python 3.12
+uv run pytest -q
+uv run ruff check src tests scripts
+```
+
+**From GitHub instead:** with private-repository access, run:
 
 ```bash
 git clone --branch quality-audit https://github.com/AliesTaha/mse446-chloride-forecasting.git
