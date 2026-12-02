@@ -599,7 +599,7 @@ def build_pptx(spec: dict, out_paths: list[Path]):
         shp.line.fill.background()
 
     # Highlight index for single-series winner bar (lowest MAE = best)
-    winner_by_slide = {6: 1, 9: 0, 16: 4, 17: 0}
+    winner_by_slide = {6: 1, 9: 0, 17: 4, 18: 0}
 
     for idx, s in enumerate(spec["slides"], 1):
         slide = prs.slides.add_slide(blank_layout)
@@ -646,14 +646,14 @@ def build_pptx(spec: dict, out_paths: list[Path]):
                 )
                 add_rule(slide, 0.72, 5.56, 11.9, 0.012, RULE_RGB)
                 add_tb(slide, s["body"], 0.72, 5.74, 11.9, 1.05, size=19, color=INK2_RGB)
-            elif idx in (2, 3, 7, 15):
+            elif idx in (2, 3, 7, 16):
                 # Clean 2-column split: text left, custom monochrome visual right
                 add_tb(slide, s["body"], 0.72, 1.62, 5.65, 4.9, size=20, color=INK2_RGB)
                 vmap = {
                     2: "v02_problem_diagram.png",
                     3: "v03_data_funnel.png",
                     7: "v07_uncertainty_metrics.png",
-                    15: "v15_physical_coverage.png",
+                    16: "v15_physical_coverage.png",
                 }
                 slide.shapes.add_picture(str(VIS_DIR / vmap[idx]), Inches(6.72), Inches(1.55), width=Inches(5.9))
             elif idx in (4, 5, 13):
@@ -674,6 +674,13 @@ def build_pptx(spec: dict, out_paths: list[Path]):
                 add_tb(slide, s["code"], 0.96, 1.82, 5.75, 2.05, size=14.5, color=INK_RGB, font="Menlo")
                 add_tb(slide, s["body"], 0.72, 4.30, 6.15, 2.2, size=18.5, color=INK2_RGB)
                 slide.shapes.add_picture(str(VIS_DIR / "v12_searchsorted_diagram.png"), Inches(7.15), Inches(1.55), width=Inches(5.48))
+
+            elif s["title"] == "Team contributions":
+                for member, block in enumerate(s["body"].split("\n\n")):
+                    name, responsibilities = block.split("\n", 1)
+                    left = 0.72 + member * 4.06
+                    add_tb(slide, name, left, 2.35, 3.75, 0.7, size=26, bold=True)
+                    add_tb(slide, responsibilities, left, 3.35, 3.75, 2.0, size=20, color=INK2_RGB)
 
         # Minimal monochrome footer
         footer = f"{idx:02d}  |  {'Optional appendix' if s.get('appendix') else 'MSE 446 · Group 7'}"
@@ -769,7 +776,7 @@ def svg_dark_chart(ch_spec: dict, best_cat_idx=None) -> str:
 
 
 def build_slides_pdf(spec: dict, out_paths: list[Path]):
-    winner_by_slide = {6: 1, 9: 0, 16: 4, 17: 0}
+    winner_by_slide = {6: 1, 9: 0, 17: 4, 18: 0}
     pages_html = []
 
     def body_paras(text: str) -> str:
@@ -803,8 +810,8 @@ def build_slides_pdf(spec: dict, out_paths: list[Path]):
                 inner = f"""{hdr}
                 <div class="chart-wrap">{svg_dark_chart(s['chart'], best_cat_idx=winner_by_slide.get(idx))}</div>
                 <div class="bottom-body">{body_paras(s['body'])}</div>"""
-            elif idx in (2, 3, 7, 15):
-                vmap = {2: "v02_problem_diagram.png", 3: "v03_data_funnel.png", 7: "v07_uncertainty_metrics.png", 15: "v15_physical_coverage.png"}
+            elif idx in (2, 3, 7, 16):
+                vmap = {2: "v02_problem_diagram.png", 3: "v03_data_funnel.png", 7: "v07_uncertainty_metrics.png", 16: "v15_physical_coverage.png"}
                 inner = f"""{hdr}
                 <div class="split2">
                   <div class="col-txt">{body_paras(s['body'])}</div>

@@ -1,6 +1,6 @@
 # Video script
 
-Slides 1–13 form the main presentation; slides 14–17 are optional appendices. Rehearse the timing and keep all three speakers visible and audible.
+Slides 1–14 form the main presentation; slides 15–18 are optional appendices. Rehearse the timing and keep all three speakers visible and audible.
 
 ## Slide 1 — Forecasting chloride in Ontario streams (0:00–0:20)
 
@@ -53,3 +53,7 @@ This is the feature builder's actual indexing logic. Dates are sorted within a s
 ## Slide 13 — Conclusion and next research steps (8:15–8:45)
 
 The seasonal median is the strongest tested benchmark for average absolute error. Choosing an event detector requires costs for misses and false alarms. The primary models omit physical drivers. Further work needs validated river matching and prospective availability checks. The broader lesson is to test strong baselines and choose metrics that match the monitoring decision.
+
+## Slide 14 — Team contributions (8:45–9:30)
+
+To close, here's how we divided the project. I handled the overall project direction, data preparation, and primary modelling pipeline. Harini handled model evaluation, uncertainty analysis, and interpretation of the results. Arfan handled the classifier and sensitivity analyses, reproducibility, and the discussion of limitations. These parts come together in our main conclusion: the seasonal median was the strongest tested benchmark for mean absolute error, while boosting offered a different tradeoff for detecting high concentrations. Thank you for watching.

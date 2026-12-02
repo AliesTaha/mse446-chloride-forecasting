@@ -18,8 +18,8 @@ SPECIFICATION = ROOT / "docs/receipts/slides-content.json"
 
 def test_committed_deck_matches_complete_content_specification():
     receipt = module.verify(DECK, SPECIFICATION)
-    assert receipt["slides"] == 17
-    assert receipt["main_narration_notes"] == 13
+    assert receipt["slides"] == 18
+    assert receipt["main_narration_notes"] == 14
     assert receipt["native_chart_data_sets"] == 8
 
 

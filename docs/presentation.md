@@ -1,7 +1,7 @@
 # Presentation draft and reproducible content
 
 
-The current presentation has 13 main slides and four optional appendices. Use `deliverables/chloride-slides-three-speakers.pptx` with `deliverables/video-transcript-three-speakers.txt`. The technical script is approximately 8:45 before additional spoken remarks. Rehearse the complete recording.
+The current presentation has 14 main slides and four optional appendices. Use `deliverables/chloride-slides-three-speakers.pptx` with `deliverables/video-transcript-three-speakers.txt`. The technical script is approximately 8:45 before additional spoken remarks. Rehearse the complete recording.
 
 ## Cloud-deck status
 
@@ -26,13 +26,13 @@ The builder rejects an existing build directory or final export before writing p
 
 ## Recording structure
 
-The classifier comparison is now main slide 10, with its purpose, implementation, same-cohort chart and tradeoff explained in the narration. Main slide 11 illustrates availability/censoring sensitivity on the same 10,630 uncensored visits. All eight bar charts start at zero. Slides 14–17 are optional appendices.
+The classifier comparison is now main slide 10, with its purpose, implementation, same-cohort chart and tradeoff explained in the narration. Main slide 11 illustrates availability/censoring sensitivity on the same 10,630 uncensored visits. All eight bar charts start at zero. Slides 15–18 are optional appendices.
 
 `docs/video-evidence-map.md` maps each main experiment to the course's purpose/code/illustration/insight requirement. `docs/receipts/narration-plan.json` records word counts and the planned timing, not a measured video duration. The latest export adds optional slide 18 for the weather pilot. All 17 original final-export renders remain pixel-identical to the preceding reviewed deck. The original chart, relationship and workbook parts were preserved byte-for-byte; the new chart has a separately generated literal-data workbook snapshot. Package and content checks pass; see `docs/receipts/slides-weather-appendix.json`.
 
 ## PDF visual preview
 
-`deliverables/chloride-slides-visual-preview.pdf` contains the 17-slide presentation exported through LibreOffice. The PowerPoint remains the editable version with narration and source notes. Optional slide 17 covers the weather pilot.
+`deliverables/chloride-slides-visual-preview.pdf` contains the 18-slide presentation exported through LibreOffice. The PowerPoint remains the editable version with narration and source notes. Optional slide 17 covers the weather pilot.
 
 ## Rendering verification
 

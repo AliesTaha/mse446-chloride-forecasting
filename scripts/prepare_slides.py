@@ -247,6 +247,11 @@ def prepare():
         "No operational readiness or causation claim. Further prospective validation needed.",
     )
     add(
+        "Team contributions",
+        "Ali Taha\nProject direction\nData preparation\nPrimary modelling\n\nHarini Karthik\nModel evaluation\nUncertainty analysis\nResults interpretation\n\nArfan Rahman\nClassifier and sensitivity analyses\nReproducibility\nLimitations",
+        "Group contribution allocation supplied for the closing presentation.",
+    )
+    add(
         "Appendix · Seasonal error and coverage",
         f"Winter: {int(seasonal.loc[('DJF', 'boosting'), 'n']):,} visits; "
         f"summer: {int(seasonal.loc[('JJA', 'boosting'), 'n']):,}\n"
@@ -344,8 +349,8 @@ def prepare():
     )
     narration_path = ROOT / "docs/video-script.md"
     narration_parts = re.split(r"^## Slide ", narration_path.read_text(), flags=re.MULTILINE)[1:]
-    if len(narration_parts) != 13:
-        raise ValueError("Expected narration for all 13 main slides")
+    if len(narration_parts) != 14:
+        raise ValueError("Expected narration for all 14 main slides")
     for expected_number, part in enumerate(narration_parts, 1):
         heading, body = part.split("\n", 1)
         if int(heading.split()[0]) != expected_number:
@@ -362,7 +367,7 @@ def prepare():
         RECEIPTS / "weather-summary.json",
     ]
     payload = {
-        "main_slide_count": 13,
+        "main_slide_count": 14,
         "slides": slides,
         "sources": [
             {"path": str(p.relative_to(ROOT)), "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
@@ -372,7 +377,7 @@ def prepare():
     (OUT / "slides-content.json").write_text(
         json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
     )
-    print(f"Prepared {len(slides)} slides: 13 main + 4 optional appendices")
+    print(f"Prepared {len(slides)} slides: 14 main + 4 optional appendices")
 
 
 if __name__ == "__main__":

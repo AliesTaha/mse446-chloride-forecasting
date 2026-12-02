@@ -19,12 +19,21 @@ times = [
     ("6:50", "7:30"),
     ("7:30", "8:15"),
     ("8:15", "8:45"),
+    ("8:45", "9:30"),
 ]
 for i, slide in enumerate(spec["slides"]):
     slide["speaker"] = (
-        "Ali" if i < 5 else "Harini" if i < 9 else "Arfan" if i < 13 else "Optional appendix"
+        "Ali"
+        if i < 5
+        else "Harini"
+        if i < 9
+        else "Arfan"
+        if i < 13
+        else "Ali"
+        if i == 13
+        else "Optional appendix"
     )
-    slide["timing"] = "–".join(times[i]) if i < 13 else "Outside the ten-minute recording"
+    slide["timing"] = "–".join(times[i]) if i < 14 else "Outside the ten-minute recording"
 
 spec["slides"][0]["narration"] = (
     "Hi, we're Ali, Harini and Arfan. Our project asks whether recent measurements can predict chloride at a stream's next monitoring visit. I'll introduce the data and modelling approach, Harini will explain the main results, and Arfan will cover the additional experiments and conclusions."
@@ -47,19 +56,19 @@ spec["slides"][9]["narration"] = "Thanks, Harini. " + spec["slides"][9]["narrati
 spec["slides"][12]["narration"] = (
     "The seasonal median is the strongest tested benchmark for average absolute error. Choosing an event detector requires costs for misses and false alarms. The primary models omit physical drivers. Further work needs validated river matching and prospective availability checks. The broader lesson is to test strong baselines and choose metrics that match the monitoring decision."
 )
-spec["main_slide_count"] = 13
+spec["main_slide_count"] = 14
 output = ROOT / "docs/receipts/slides-three-speakers.json"
 output.write_text(json.dumps(spec, indent=2) + "\n")
 lines = [
     "MSE 446 — THREE-SPEAKER VIDEO TRANSCRIPT",
     "",
-    "Technical presentation: approximately 8:45. Timing requires rehearsal.",
-    "Ali: slides 1–5. Harini: slides 6–9. Arfan: slides 10–13.",
-    "Slides 14–17 are optional supporting material, outside this script.",
+    "Technical presentation: approximately 9:30. Timing requires rehearsal.",
+    "Ali: slides 1–5 and closing slide 14. Harini: slides 6–9. Arfan: slides 10–13.",
+    "Slides 15–18 are optional supporting material, outside this script.",
     "Keep all three speakers visible and audible.",
     "",
 ]
-for i, s in enumerate(spec["slides"][:13], 1):
+for i, s in enumerate(spec["slides"][:14], 1):
     lines += [
         "=" * 70,
         f"SLIDE {i}: {s['title']}",
@@ -73,4 +82,4 @@ lines += [
     "Run one uninterrupted rehearsal. Keep handoffs short and pause for the key figures. Verify the final recording duration.",
 ]
 (ROOT / "deliverables/video-transcript-three-speakers.txt").write_text("\n".join(lines) + "\n")
-print("Prepared three-speaker transcript and 17-slide specification")
+print("Prepared three-speaker transcript and 18-slide specification")

@@ -3,7 +3,7 @@
 
 ## Review the prepared materials
 
-1. Open `deliverables/chloride-slides-three-speakers.pptx` and its matching transcript. Slides 1–13 are the main story; 14–17 are optional appendices.
+1. Open `deliverables/chloride-slides-three-speakers.pptx` and its matching transcript. Slides 1–14 are the main story; 15–18 are optional appendices.
 
 2. Read `deliverables/technical-report-draft.pdf` for methods, uncertainty, sensitivities and exploratory analyses. The report is supplementary; it does not replace the required video.
 3. Read `docs/video-script.md` alongside the slides. Its timestamps are a plan, not a measured recording. Rehearse the complete presentation, including the group-authored final minute.

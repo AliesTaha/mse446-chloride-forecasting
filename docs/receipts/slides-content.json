@@ -1,9 +1,9 @@
 {
-  "main_slide_count": 13,
+  "main_slide_count": 14,
   "slides": [
     {
       "title": "Forecasting chloride in Ontario streams",
-      "body": "MSE 446 · Group 7\nAli Taha · Arfan Rahman · Harini Karthik\n\nA historical seasonal median is a strong benchmark",
+      "body": "MSE 446 \u00b7 Group 7\nAli Taha \u00b7 Arfan Rahman \u00b7 Harini Karthik\n\nA historical seasonal median is a strong benchmark",
       "source": "Original Group 7 proposal; results/evaluation.json.",
       "chart": null,
       "code": null,
@@ -13,7 +13,7 @@
     },
     {
       "title": "Question and hypothesis",
-      "body": "Target: chloride at the next visit to an established station\n\nKnown before sampling: recent history, location and visit date\n\nHypothesis: boosting beats the strongest comparator by ≥5% MAE, with a paired 95% interval excluding zero",
+      "body": "Target: chloride at the next visit to an established station\n\nKnown before sampling: recent history, location and visit date\n\nHypothesis: boosting beats the strongest comparator by \u22655% MAE, with a paired 95% interval excluding zero",
       "source": "docs/experiment-plan.md. Predict a new laboratory result, rather than retrieve an existing value. No new-station generalization or causal claim.",
       "chart": null,
       "code": null,
@@ -23,8 +23,8 @@
     },
     {
       "title": "Official data and quality controls",
-      "body": "50,909 chloride records from Ontario PWQMN, 2010–2025\n\n50,425 visits after exclusions and duplicate resolution\n\n438 stations eligible from training history; 416 in testing\n\nBelow-limit values are excluded, then examined in sensitivity analysis",
-      "source": "results/data-audit.json; src/chloride/data.py normalize_source_frame and clean_records. https://data.ontario.ca/dataset/provincial-stream-water-quality-monitoring-network . Contains information licensed under the Open Government Licence – Ontario.",
+      "body": "50,909 chloride records from Ontario PWQMN, 2010\u20132025\n\n50,425 visits after exclusions and duplicate resolution\n\n438 stations eligible from training history; 416 in testing\n\nBelow-limit values are excluded, then examined in sensitivity analysis",
+      "source": "results/data-audit.json; src/chloride/data.py normalize_source_frame and clean_records. https://data.ontario.ca/dataset/provincial-stream-water-quality-monitoring-network . Contains information licensed under the Open Government Licence \u2013 Ontario.",
       "chart": null,
       "code": null,
       "code_source": null,
@@ -33,7 +33,7 @@
     },
     {
       "title": "Temporal evaluation",
-      "body": "2010–2020     Train and establish station eligibility\n2021–2022     Select settings using validation MAE\n2023–2025     Evaluate frozen models, refit through 2022\n\nSame 10,630 test visits for all four methods\nOnly earlier station measurements become predictors",
+      "body": "2010\u20132020     Train and establish station eligibility\n2021\u20132022     Select settings using validation MAE\n2023\u20132025     Evaluate frozen models, refit through 2022\n\nSame 10,630 test visits for all four methods\nOnly earlier station measurements become predictors",
       "source": "src/chloride/data.py build_features; src/chloride/experiment.py select/evaluate. Earlier test labels may inform later features; fitted models stay fixed. Main assumption is immediate release; lag30 also restricts fitting labels.",
       "chart": null,
       "code": null,
@@ -43,7 +43,7 @@
     },
     {
       "title": "Features and models",
-      "body": "History: three lags, mean, sample standard deviation, elapsed days\nLocation and season: coordinates and cyclic month\n\nLast reading · Station-season median · Ridge · Gradient boosting\n\nPooled ML models; preprocessing fitted only on training data\nSquared-error training; validation selection by MAE",
+      "body": "History: three lags, mean, sample standard deviation, elapsed days\nLocation and season: coordinates and cyclic month\n\nLast reading \u00b7 Station-season median \u00b7 Ridge \u00b7 Gradient boosting\n\nPooled ML models; preprocessing fitted only on training data\nSquared-error training; validation selection by MAE",
       "source": "src/chloride/data.py build_features; experiment.py make_model and median_predict. Ten predictors, ddof=1. Ridge alpha 0.1. HGB 7 leaves, min leaf 30, l2=0, 200 iterations, lr=.08, seed446, no internal early stopping. Median uses eligible fitting rows with station median fallback.",
       "chart": null,
       "code": null,
@@ -54,7 +54,7 @@
     {
       "title": "The median has the lowest test MAE",
       "body": "Boosting MAE is 9.22% higher\nThe proposed 5% improvement hypothesis is not supported",
-      "source": "results/evaluation.json primary; experiment.py summarize. Identical 2023–2025 cohort.",
+      "source": "results/evaluation.json primary; experiment.py summarize. Identical 2023\u20132025 cohort.",
       "chart": {
         "categories": [
           "Last reading",
@@ -127,8 +127,8 @@
     },
     {
       "title": "Earlier-year comparisons are exploratory",
-      "body": "2016–2020: the median beats both losses in all five folds\nLater-selected settings: descriptive stability, not new confirmation",
-      "source": "docs/receipts/earlier-year-summary.json; src/chloride/backtest.py. Five expanding folds, 2016–2020; fold-specific eligibility. Absolute-error variant isolates the loss with fixed settings. Dedicated classifier: 1311 detections and 339 false alarms, versus 1322 and 453 for regression. The next main slide shows the same-cohort tradeoff. No test-set retuning.",
+      "body": "2016\u20132020: the median beats both losses in all five folds\nLater-selected settings: descriptive stability, not new confirmation",
+      "source": "docs/receipts/earlier-year-summary.json; src/chloride/backtest.py. Five expanding folds, 2016\u20132020; fold-specific eligibility. Absolute-error variant isolates the loss with fixed settings. Dedicated classifier: 1311 detections and 339 false alarms, versus 1322 and 453 for regression. The next main slide shows the same-cohort tradeoff. No test-set retuning.",
       "chart": {
         "categories": [
           "Season median",
@@ -229,7 +229,7 @@
     },
     {
       "title": "Code: find only available history",
-      "body": "Sorted dates at one station; require at least three earlier readings\n\nbash scripts/reproduce.sh\nDownload → clean → evaluate frozen settings → verify → report → tests",
+      "body": "Sorted dates at one station; require at least three earlier readings\n\nbash scripts/reproduce.sh\nDownload \u2192 clean \u2192 evaluate frozen settings \u2192 verify \u2192 report \u2192 tests",
       "source": "Exact excerpt from src/chloride/data.py build_features. The side selection handles strict history at zero delay and inclusive availability at positive delay. Fresh public-download reproduction documented in docs/receipts/clean-network-reproduction.json.",
       "chart": null,
       "code": "cutoff = dates - np.timedelta64(availability_days, \"D\")\nside = \"left\" if availability_days == 0 else \"right\"\nidx = np.searchsorted(dates, cutoff, side=side) - 1\ngood = idx >= 2",
@@ -251,7 +251,19 @@
       "narration": "The seasonal median is the strongest tested benchmark for average absolute error. Choosing an event detector requires costs for misses and false alarms. The primary models omit physical drivers. Further work needs validated river matching and prospective availability checks. The broader lesson is to test strong baselines and choose metrics that match the monitoring decision."
     },
     {
-      "title": "Appendix · Seasonal error and coverage",
+      "title": "Team contributions",
+      "body": "Ali Taha\nProject direction\nData preparation\nPrimary modelling\n\nHarini Karthik\nModel evaluation\nUncertainty analysis\nResults interpretation\n\nArfan Rahman\nClassifier and sensitivity analyses\nReproducibility\nLimitations",
+      "source": "Group contribution allocation supplied for the closing presentation.",
+      "chart": null,
+      "code": null,
+      "code_source": null,
+      "appendix": false,
+      "speaker": "Ali",
+      "timing": "8:45\u20139:30",
+      "narration": "To close, here's how we divided the project. I handled the overall project direction, data preparation, and primary modelling pipeline. Harini handled model evaluation, uncertainty analysis, and interpretation of the results. Arfan handled the classifier and sensitivity analyses, reproducibility, and the discussion of limitations. These parts come together in our main conclusion: the seasonal median was the strongest tested benchmark for mean absolute error, while boosting offered a different tradeoff for detecting high concentrations. Thank you for watching."
+    },
+    {
+      "title": "Appendix \u00b7 Seasonal error and coverage",
       "body": "Winter: 908 visits; summer: 3,568\nObserved-visit errors; irregular sampling may miss short peaks",
       "source": "results/seasonal-errors.csv; experiment.py evaluate. Seasonal association is not causation.",
       "chart": {
@@ -290,7 +302,7 @@
       "appendix": true
     },
     {
-      "title": "Appendix · Physical-source feasibility",
+      "title": "Appendix \u00b7 Physical-source feasibility",
       "body": "411 of 438 sites have a flow gauge within 10 km\nDistance does not establish river connectivity or historical coverage\n\nPilot precipitation: 164 of 365 daily rows in 2019\nMissing days cannot become zero-rain days\n\nInventory audit only; weather pilot is in report Appendix E\nNo streamflow features were fitted",
       "source": "docs/physical-driver-feasibility.md; physical-source-summary.json; scripts/audit_physical_sources.py. https://api.weather.gc.ca/collections . Pilot selected by training coverage, not test outcomes. Separate weather experiment: docs/weather-results.md; docs/receipts/weather-summary.json. It uses a different fixed pilot and complete prior-day windows; do not conflate the two cohorts.",
       "chart": null,
@@ -299,7 +311,7 @@
       "appendix": true
     },
     {
-      "title": "Appendix · Features and baseline definitions",
+      "title": "Appendix \u00b7 Features and baseline definitions",
       "body": "Fixed settings across feature subsets; earlier-year cohorts\nAblations describe this experiment, not causal feature effects",
       "source": "docs/receipts/earlier-year-summary.json; backtest.py. All-history median includes initial fitting visits without three lags. Original baseline and primary results are retained.",
       "chart": {
@@ -330,7 +342,7 @@
       "appendix": true
     },
     {
-      "title": "Appendix · Weather pilot",
+      "title": "Appendix \u00b7 Weather pilot",
       "body": "Same model and rows; add 7-day precipitation and temperature\n179 visits at 4 sites; only 19.4% of matched rows had complete weather\nMixed annual changes; no consistent improvement on this subset",
       "source": "docs/receipts/weather-summary.json; docs/weather-extension-protocol.md; src/chloride/weather_data.py add_weather_windows and src/chloride/weather_experiment.py run_fold. Purpose: test whether two atmospheric proxies improve the same fixed boosting model on identical complete-case cohorts. Code: use complete dates d-8 through d-2, fit only earlier years, and keep the two variants on the same rows. Illustration: pooled MAE on 179 visits at four sites. Insight: adding weather helps in three years and worsens two; the pooled difference is +0.166 mg/L, and the seasonal median remains better. Limits: post-inspection pilot, later-selected settings, sparse completeness and proximity-based matching; this does not establish that hydrology is irrelevant. No streamflow or transport-physics model.",
       "chart": {
@@ -360,7 +372,7 @@
   "sources": [
     {
       "path": "docs/video-script.md",
-      "sha256": "c70fa25521ea654e2c88f1a9c73be1a47cf64880622b106ba0e76d7a07de75d9"
+      "sha256": "9bb3035c3a58a4d21addfddcbb17dc24d81b6a6a52f84714cd280f98e9981228"
     },
     {
       "path": "src/chloride/data.py",
