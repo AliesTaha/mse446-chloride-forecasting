@@ -37,3 +37,7 @@ The classifier comparison is now main slide 10, with its purpose, implementation
 ## Rendering verification
 
 The revised presentation was exported through LibreOffice and visually checked alongside the report. The deck contains 13 main slides, four appendices and eight editable charts. Package, layout, chart-data and narration checks passed. This does not establish native Microsoft PowerPoint execution or measured recording duration. Earlier rendering receipts refer to previous revisions; use the current revision receipt for the present files.
+
+## Final monochrome presentation
+
+Use `deliverables/chloride-slides-final.pptx` or its matching PDF, and `deliverables/technical-report-final.pdf`. The optional `scripts/build_final_slides_bw.py` authoring utility requires python-pptx, matplotlib, pandas and Google Chrome on macOS, plus the generated study results. It is not required by the scientific reproduction runner. The slide PDF preserves the intended fonts across viewers; other presentation applications may substitute Helvetica Neue and Menlo.

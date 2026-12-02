@@ -13,12 +13,13 @@
     "deliverables/video-transcript-three-speakers.txt"
   ],
   "sha256": {
-    "deliverables/chloride-slides-visual-preview.pdf": "0c76ec67ae6489ce2a1eaec2a10bbdac909b27b48937548ae95ca5d0887026b7",
-    "deliverables/chloride-slides-draft.pptx": "3f7b260429c7d1504101e6f2e693ea2a5b4f27ef55e2cf884738fbf6381ffb8f",
-    "deliverables/README.md": "fb7035121b593fd3158845d6ab3365f1a881425656fae95ac457288eb28b55ca",
-    "deliverables/technical-report-draft.pdf": "99225592dfe78c1cc08829b65c75a43f43e9c6417e0e7c2997cedfca4424b4ba",
-    "deliverables/chloride-slides-three-speakers.pptx": "3f7b260429c7d1504101e6f2e693ea2a5b4f27ef55e2cf884738fbf6381ffb8f",
+    "deliverables/chloride-slides-visual-preview.pdf": "c5239754a94ea2ba650205b3caf41ad82ed5a422ee18f16fc1c9f5a5f27ffab3",
+    "deliverables/chloride-slides-draft.pptx": "192252304979649933d5d27176ba8fb41e84c0a7e112c008b9f8183310754caf",
+    "deliverables/README.md": "b3287f2cbc112d268f6b44a1f2db66efe4efbd3574418829f7cdb58bef782ab4",
+    "deliverables/technical-report-draft.pdf": "607dda3b6e0448d104cec40a209b442d8d9b4a12752a6c8c44e688d2d2a14418",
+    "deliverables/chloride-slides-three-speakers.pptx": "7c9a4b6d4b0019cb62c15b225a356ed4c92ce5e0503051dc6b0438cc84bce4ef",
     "deliverables/video-transcript-three-speakers.txt": "0630c62d02ec7670a26659a9196fa02a532a6c24469249ba4b5542a9a6f121a5"
   },
-  "validation": "Package, layout, content and narration checks; LibreOffice rendering and visual inspection. Relevant existing tests passed. No experiment rerun."
+  "validation": "Package, layout, content and narration checks; LibreOffice rendering and visual inspection. Relevant existing tests passed. No experiment rerun.",
+  "review": "Final monochrome PDFs visually inspected; final PPTX content verified against source specification. Alternate renderer substitutes fonts; use supplied PDF for consistent recording appearance."
 }

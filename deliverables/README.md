@@ -1,9 +1,10 @@
-# Project materials
+# Final Project Deliverables (MSE 446 · Group 7)
 
-- `chloride-slides-three-speakers.pptx`: three-speaker presentation with narration in speaker notes; 13 main slides and four optional appendices.
-- `video-transcript-three-speakers.txt`: timed technical narration for Ali, Harini and Arfan; approximately 8:45 before any additional spoken remarks.
-- `chloride-slides-draft.pptx`: matching presentation copy.
-- `chloride-slides-visual-preview.pdf`: PDF of the presentation.
-- `technical-report-draft.pdf`: supplementary technical report.
+Prepared technical files (video and final contribution statement are separate):
 
-Rehearse before recording and verify that all three speakers are visible and audible. These files have not been submitted to the course.
+- `chloride-slides-final.pptx`: final dark black-and-white three-speaker presentation (13 main slides + 4 appendices, custom visuals on every slide, editable native OOXML monochrome charts, speaker notes and timed narration included).
+- `chloride-slides-final.pdf`: matching 17-slide dark black-and-white vector PDF.
+- `technical-report-final.pdf`: final light-mode black-and-white technical report (11 pages, 300 DPI monochrome figures, booktabs tables, zero draft markers).
+- `video-transcript-three-speakers.txt` (plus `video-transcript-arfan.txt`, `video-transcript-harini.txt`): timed narration scripts for Ali (slides 1–5), Harini (slides 6–9), and Arfan (slides 10–13).
+
+*(Legacy filenames `chloride-slides-three-speakers.pptx`, `chloride-slides-draft.pptx`, `chloride-slides-visual-preview.pdf`, and `technical-report-draft.pdf` are maintained for repository verification compatibility; the base deck uses the base narration specification.)*

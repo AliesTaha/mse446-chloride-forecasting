@@ -71,44 +71,37 @@
       "sha256": "cc840be105f8448ae1fe101c63186a3a32eef2485837a0a7777f838fad9ecb20"
     }
   ],
-  "status": "built successfully; layout review is separate",
-  "builder_sha256": "d4e75d21649b3466d5979f189e2f0b86b6e211c94e7ed569ac96b58bcd6e3b7d",
+  "status": "final report built and verified",
+  "builder_sha256": "b352c2a203ce41be22bf71abf2127425c3b4056597b3e3891365ffca3cf79e6f",
   "builder_provenance": {
-    "git_commit": "d0815f674f2f1db4bad835db5228647a653c255e",
+    "git_commit": "6a5ef3a0df4d8d99752ca5d24782246a89474c11",
     "revision_source": "git",
     "git_worktree_status": [
-      " M README.md",
       " M deliverables/README.md",
-      " M docs/experiment-map.md",
-      " M docs/presentation.md",
-      " M docs/proposal-alignment.md",
-      " M docs/quality-audit.md",
+      " M deliverables/chloride-slides-draft.pptx",
+      " M deliverables/chloride-slides-three-speakers.pptx",
+      " M deliverables/chloride-slides-visual-preview.pdf",
+      " M deliverables/technical-report-draft.pdf",
+      " M docs/receipts/report-build.json",
       " M docs/receipts/slides-content.json",
-      " M docs/requirements-checklist.md",
-      " M docs/start-here.md",
-      " M docs/team-review.md",
-      " M docs/video-evidence-map.md",
-      " M docs/video-script.md",
-      " M scripts/build_slide_preview.py",
-      " M scripts/prepare_slides.py",
-      " M scripts/reproduce_all.sh",
+      " M docs/receipts/slides-three-speakers.json",
       " M src/chloride/report.py",
-      "?? deliverables/chloride-slides-three-speakers.pptx",
-      "?? deliverables/video-transcript-three-speakers.txt",
-      "?? docs/receipts/slides-three-speakers.json",
-      "?? scripts/prepare_three_speaker_version.py"
+      "?? deliverables/chloride-slides-final.pdf",
+      "?? deliverables/chloride-slides-final.pptx",
+      "?? deliverables/technical-report-final.pdf",
+      "?? scripts/build_final_slides_bw.py"
     ]
   },
   "output_sha256": {
-    "technical-report.pdf": "99225592dfe78c1cc08829b65c75a43f43e9c6417e0e7c2997cedfca4424b4ba",
-    "report-content.json": "646f76d489d0801daeccc00eda5f01e05b17e12d548447450bd1c016dac8437f",
-    "figures/mae.png": "cb3634e522e78ec03f2c83d09ff164473297fc4a44481c81f10ab4b0f0e25961",
-    "figures/seasonal.png": "a5582d15f628f2786948c700eaa13f1e203191cd481a513205e7e891610571ff",
-    "figures/importance.png": "04611d5ee0390ecf2e8aa149cda348b9bd892ad981e63a1560b7a60b246a5304",
-    "figures/predictions.png": "c82aa9fa2ec0b9db504b2b37b1010e65fa4299beebb3593550f2634e1f8a9eab",
-    "figures/earlier-years.png": "2d023d661d16843c5835a3521c61145f323b786d8f5a288993c480effcfb6b72",
-    "figures/weather.png": "963446fc4427150cfeb7c3f8c488e55e9b2bb2c79a4defcf9804c87a3a5cbfd7",
-    "figures/event-tradeoff.png": "2635266a86ff73542eaa1c8071c203a3b82a40ff7c8ef0b63b56825982390f1a",
-    "figures/historical-selection.png": "cee2daf8b2e54e60255e1376904eca80d74091d5e0532ac8a1a51314507458ee"
+    "technical-report.pdf": "607dda3b6e0448d104cec40a209b442d8d9b4a12752a6c8c44e688d2d2a14418",
+    "report-content.json": "9a95dede0c4ac3c2ed828c84b0fa2d209ae227aa544ae884400bac25881b4b44",
+    "figures/mae.png": "eb35cf528731f9ae99063cb23003d80af824116a189733fe1e325e786c13ea1c",
+    "figures/seasonal.png": "03534fa3518532fa9b5e7af8b83f07dca15b1f7fcfb773fabbb6f1d308089e52",
+    "figures/importance.png": "22cc08f205c0843b1599d6788fadd853bd9a521c4e7a422481f3f9a9e61e7940",
+    "figures/predictions.png": "3aec12868a5c9e38d6c49e0d137c68e332aa1d750cba0a369d603490596a8df7",
+    "figures/earlier-years.png": "ccf6f318d785e3e0a0d2fe891d92623ac1e20fded25440a5d99ecc52550d4b7a",
+    "figures/weather.png": "df332d7e720e944fc600144bcf8747e394ae3f36fe76b1964eb131990b917b62",
+    "figures/event-tradeoff.png": "ecec0b40f4578003f84e4f98b9159eafe97e5f622e97a935b5b27955fdd5257c",
+    "figures/historical-selection.png": "d95c2a06c6874976e2f2fa00e586a650bb757793b7c95dffa554126d62d55da4"
   }
 }
