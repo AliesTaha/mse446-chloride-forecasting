@@ -24,7 +24,7 @@ python -m pip install -r requirements.txt
 jupyter notebook notebooks/chloride_forecasting.ipynb
 ```
 
-Choose **Restart Kernel and Run All**. The included raw archives are verified and unpacked locally; no data download is required. The notebook rebuilds processed data, fits models, checks published values and regenerates the saved tables and figures. Saved outputs are also readable without running anything. Models use two CPU threads and no GPU.
+Choose **Restart Kernel and Run All**. The included raw archives are verified and unpacked locally; no data download is required. The notebook rebuilds processed data, fits models, checks published values and regenerates the saved tables and figures. Saved outputs are also readable without running anything. Models use two CPU threads and no GPU. The notebook uses no Unix-only modules. The measured execution excludes dependency installation; CPU-seconds are accumulated processor time, not a processor count.
 
 ## Finding
 

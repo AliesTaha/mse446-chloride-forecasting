@@ -570,8 +570,8 @@
     "brier_score": 0.03820187163852084
   },
   "runtime": {
-    "wall_seconds": 16.406065208022483,
-    "cpu_seconds": 23.863166,
+    "wall_seconds": 14.889802374993451,
+    "cpu_seconds": 21.739506,
     "python": "3.12.10",
     "machine": "arm64",
     "model_thread_limit": 2,

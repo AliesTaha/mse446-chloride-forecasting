@@ -1,5 +1,6 @@
 stage,count
-input_chloride_rows,50909
-excluded_rows,338
-retained_visits,50425
-retained_stations,522
+Chloride source records,50909
+Excluded by quality/date/censoring rules,338
+Valid source records before duplicate resolution,50571
+Rows consolidated by duplicate resolution,146
+Retained station-date visits,50425
