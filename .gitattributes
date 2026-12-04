@@ -1,4 +1,0 @@
-SOURCE_REVISION export-subst
-*.pdf binary
-*.pptx binary
-docs/receipts/presentation-validation.json export-ignore
