@@ -106,7 +106,7 @@ def verify(results: Path, reference: Path) -> dict:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, default=Path("results/exploratory"))
-    parser.add_argument("--reference", type=Path, default=Path("docs/receipts"))
+    parser.add_argument("--reference", type=Path, default=Path("reference"))
     args = parser.parse_args()
     receipt = verify(args.results, args.reference)
     (args.results / "verification.json").write_text(json.dumps(receipt, indent=2))

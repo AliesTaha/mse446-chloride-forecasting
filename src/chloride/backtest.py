@@ -189,7 +189,7 @@ def run():
     output.mkdir(parents=True, exist_ok=True)
     coords = pd.read_csv("data/raw/PWQMN-Stations.csv", dtype=str, encoding="utf-8-sig")
     visits, _ = clean_records(read_records(), coords)
-    configs = json.loads(Path("docs/receipts/frozen-config.json").read_text())["configs"]
+    configs = json.loads(Path("config/models.json").read_text())["configs"]
     forecasts = []
     folds = []
     for year in FOLD_END_YEARS:
@@ -223,7 +223,7 @@ def run():
     receipt = {
         "provenance": {
             **code_provenance(),
-            "config_sha256": sha256_file(Path("docs/receipts/frozen-config.json")),
+            "config_sha256": sha256_file(Path("config/models.json")),
             "source_sha256": sha256_file(Path(__file__)),
             "artifact_sha256": {
                 name: sha256_file(output / name)

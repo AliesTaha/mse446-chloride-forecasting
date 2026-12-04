@@ -1,7 +1,0 @@
-{
-  "status": "passed",
-  "archive_revision": "09ebc20fde23279eb8753afecb1e737a3d04bef2",
-  "archive_sha256": "c6ecef4b59621ac77025f3e37429486aa23f43f9d2aa72c6a6384d697efbdd73",
-  "log_sha256": "641ba3e8f94f6520c1347850a8bdeb21a0a7c00cedc2e8047fcb381603037286",
-  "scope": "Fresh extracted Git archive, fresh Python environment, cached checksum-verified raw data; all eight technical stages completed. Includes station-model comparison, 18-slide content check and 11-page report binding. Excludes subsequently added station-model error diagnostic. Fresh public retrieval is separately checked by Linux CI."
-}

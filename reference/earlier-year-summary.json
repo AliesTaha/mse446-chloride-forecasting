@@ -1,0 +1,764 @@
+{
+  "status": "exploratory; settings selected on later validation years",
+  "folds": [
+    {
+      "fit_end_year": 2015,
+      "forecast_year": 2016,
+      "training_rows": 15758,
+      "forecast_rows": 2854,
+      "eligible_stations": 392,
+      "forecast_stations": 377,
+      "regression": {
+        "persistence": {
+          "mae": 33.11687105816397,
+          "rmse": 231.6044227132923
+        },
+        "seasonal_median": {
+          "mae": 24.958304134548,
+          "rmse": 143.20118675442836
+        },
+        "ridge": {
+          "mae": 37.04398110150106,
+          "rmse": 191.14160964060176
+        },
+        "boosting": {
+          "mae": 30.090258102811408,
+          "rmse": 167.097264910473
+        },
+        "boosting_absolute": {
+          "mae": 27.14803860633255,
+          "rmse": 173.0272497788093
+        },
+        "history_only": {
+          "mae": 33.8583868883863,
+          "rmse": 193.8947694261402
+        },
+        "history_month": {
+          "mae": 29.231353275746173,
+          "rmse": 171.6068224943939
+        },
+        "history_location": {
+          "mae": 32.74903610821708,
+          "rmse": 186.3185072485836
+        },
+        "median_all_history": {
+          "mae": 24.866748423265598,
+          "rmse": 143.09046616881662
+        }
+      },
+      "classifier": {
+        "threshold": 0.5,
+        "events": 385,
+        "true_positive": 297,
+        "false_positive": 57,
+        "false_negative": 88,
+        "precision": 0.8389830508474576,
+        "recall": 0.7714285714285715,
+        "average_precision": 0.8800780778931382,
+        "brier_score": 0.03739644917057228
+      },
+      "event_comparison": {
+        "persistence": {
+          "visits": 2854,
+          "events": 385,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 313,
+          "false_positive": 68,
+          "false_negative": 72,
+          "precision": 0.821522309711286,
+          "recall": 0.812987012987013
+        },
+        "seasonal_median": {
+          "visits": 2854,
+          "events": 385,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 247,
+          "false_positive": 27,
+          "false_negative": 138,
+          "precision": 0.9014598540145985,
+          "recall": 0.6415584415584416
+        },
+        "ridge": {
+          "visits": 2854,
+          "events": 385,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 299,
+          "false_positive": 94,
+          "false_negative": 86,
+          "precision": 0.7608142493638677,
+          "recall": 0.7766233766233767
+        },
+        "boosting": {
+          "visits": 2854,
+          "events": 385,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 303,
+          "false_positive": 77,
+          "false_negative": 82,
+          "precision": 0.7973684210526316,
+          "recall": 0.787012987012987
+        },
+        "boosting_absolute": {
+          "visits": 2854,
+          "events": 385,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 294,
+          "false_positive": 55,
+          "false_negative": 91,
+          "precision": 0.8424068767908309,
+          "recall": 0.7636363636363637
+        },
+        "classifier": {
+          "visits": 2854,
+          "events": 385,
+          "decision_rule": "probability >= 0.5",
+          "true_positive": 297,
+          "false_positive": 57,
+          "false_negative": 88,
+          "precision": 0.8389830508474576,
+          "recall": 0.7714285714285715
+        }
+      }
+    },
+    {
+      "fit_end_year": 2016,
+      "forecast_year": 2017,
+      "training_rows": 19120,
+      "forecast_rows": 3123,
+      "eligible_stations": 414,
+      "forecast_stations": 395,
+      "regression": {
+        "persistence": {
+          "mae": 26.47873839257124,
+          "rmse": 107.23072860827268
+        },
+        "seasonal_median": {
+          "mae": 18.800368235670827,
+          "rmse": 73.881075821575
+        },
+        "ridge": {
+          "mae": 32.31807867527134,
+          "rmse": 95.68483795636472
+        },
+        "boosting": {
+          "mae": 30.80839301394793,
+          "rmse": 159.57119303958697
+        },
+        "boosting_absolute": {
+          "mae": 22.624671513785085,
+          "rmse": 87.74553286193776
+        },
+        "history_only": {
+          "mae": 28.476708067094783,
+          "rmse": 118.27444083789727
+        },
+        "history_month": {
+          "mae": 31.726456730638642,
+          "rmse": 168.88112540733505
+        },
+        "history_location": {
+          "mae": 27.436188176990257,
+          "rmse": 113.66938926758336
+        },
+        "median_all_history": {
+          "mae": 18.757829010566763,
+          "rmse": 73.85861715609124
+        }
+      },
+      "classifier": {
+        "threshold": 0.5,
+        "events": 347,
+        "true_positive": 282,
+        "false_positive": 92,
+        "false_negative": 65,
+        "precision": 0.7540106951871658,
+        "recall": 0.8126801152737753,
+        "average_precision": 0.8495927165251195,
+        "brier_score": 0.036678476177929346
+      },
+      "event_comparison": {
+        "persistence": {
+          "visits": 3123,
+          "events": 347,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 274,
+          "false_positive": 98,
+          "false_negative": 73,
+          "precision": 0.7365591397849462,
+          "recall": 0.7896253602305475
+        },
+        "seasonal_median": {
+          "visits": 3123,
+          "events": 347,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 261,
+          "false_positive": 68,
+          "false_negative": 86,
+          "precision": 0.7933130699088146,
+          "recall": 0.7521613832853026
+        },
+        "ridge": {
+          "visits": 3123,
+          "events": 347,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 267,
+          "false_positive": 144,
+          "false_negative": 80,
+          "precision": 0.6496350364963503,
+          "recall": 0.7694524495677233
+        },
+        "boosting": {
+          "visits": 3123,
+          "events": 347,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 285,
+          "false_positive": 100,
+          "false_negative": 62,
+          "precision": 0.7402597402597403,
+          "recall": 0.8213256484149856
+        },
+        "boosting_absolute": {
+          "visits": 3123,
+          "events": 347,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 275,
+          "false_positive": 85,
+          "false_negative": 72,
+          "precision": 0.7638888888888888,
+          "recall": 0.792507204610951
+        },
+        "classifier": {
+          "visits": 3123,
+          "events": 347,
+          "decision_rule": "probability >= 0.5",
+          "true_positive": 282,
+          "false_positive": 92,
+          "false_negative": 65,
+          "precision": 0.7540106951871658,
+          "recall": 0.8126801152737753
+        }
+      }
+    },
+    {
+      "fit_end_year": 2017,
+      "forecast_year": 2018,
+      "training_rows": 22703,
+      "forecast_rows": 3352,
+      "eligible_stations": 433,
+      "forecast_stations": 415,
+      "regression": {
+        "persistence": {
+          "mae": 28.562142004773268,
+          "rmse": 142.09077711949652
+        },
+        "seasonal_median": {
+          "mae": 22.78366646778043,
+          "rmse": 95.54416069571666
+        },
+        "ridge": {
+          "mae": 32.67834772264676,
+          "rmse": 117.63393077023578
+        },
+        "boosting": {
+          "mae": 29.055963413428202,
+          "rmse": 119.85435166632332
+        },
+        "boosting_absolute": {
+          "mae": 23.67843226794472,
+          "rmse": 108.60669380310524
+        },
+        "history_only": {
+          "mae": 28.76193568318159,
+          "rmse": 132.94358309572831
+        },
+        "history_month": {
+          "mae": 29.706277003949914,
+          "rmse": 128.05596003514896
+        },
+        "history_location": {
+          "mae": 28.219687825338124,
+          "rmse": 130.55373656564933
+        },
+        "median_all_history": {
+          "mae": 22.821449880668258,
+          "rmse": 94.71655940697481
+        }
+      },
+      "classifier": {
+        "threshold": 0.5,
+        "events": 411,
+        "true_positive": 304,
+        "false_positive": 91,
+        "false_negative": 107,
+        "precision": 0.769620253164557,
+        "recall": 0.7396593673965937,
+        "average_precision": 0.8390748703270904,
+        "brier_score": 0.041392699594179704
+      },
+      "event_comparison": {
+        "persistence": {
+          "visits": 3352,
+          "events": 411,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 306,
+          "false_positive": 97,
+          "false_negative": 105,
+          "precision": 0.7593052109181141,
+          "recall": 0.7445255474452555
+        },
+        "seasonal_median": {
+          "visits": 3352,
+          "events": 411,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 282,
+          "false_positive": 52,
+          "false_negative": 129,
+          "precision": 0.844311377245509,
+          "recall": 0.6861313868613139
+        },
+        "ridge": {
+          "visits": 3352,
+          "events": 411,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 301,
+          "false_positive": 117,
+          "false_negative": 110,
+          "precision": 0.7200956937799043,
+          "recall": 0.732360097323601
+        },
+        "boosting": {
+          "visits": 3352,
+          "events": 411,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 304,
+          "false_positive": 114,
+          "false_negative": 107,
+          "precision": 0.7272727272727273,
+          "recall": 0.7396593673965937
+        },
+        "boosting_absolute": {
+          "visits": 3352,
+          "events": 411,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 300,
+          "false_positive": 83,
+          "false_negative": 111,
+          "precision": 0.783289817232376,
+          "recall": 0.7299270072992701
+        },
+        "classifier": {
+          "visits": 3352,
+          "events": 411,
+          "decision_rule": "probability >= 0.5",
+          "true_positive": 304,
+          "false_positive": 91,
+          "false_negative": 107,
+          "precision": 0.769620253164557,
+          "recall": 0.7396593673965937
+        }
+      }
+    },
+    {
+      "fit_end_year": 2018,
+      "forecast_year": 2019,
+      "training_rows": 26121,
+      "forecast_rows": 3356,
+      "eligible_stations": 436,
+      "forecast_stations": 418,
+      "regression": {
+        "persistence": {
+          "mae": 28.16856376638856,
+          "rmse": 144.24299297383587
+        },
+        "seasonal_median": {
+          "mae": 22.31765494636472,
+          "rmse": 121.36159879937576
+        },
+        "ridge": {
+          "mae": 34.129510981679644,
+          "rmse": 137.47796365935832
+        },
+        "boosting": {
+          "mae": 24.31603519495636,
+          "rmse": 96.22236882006199
+        },
+        "boosting_absolute": {
+          "mae": 23.426092217864632,
+          "rmse": 131.82856646243346
+        },
+        "history_only": {
+          "mae": 28.34311543348738,
+          "rmse": 129.83102035714057
+        },
+        "history_month": {
+          "mae": 25.478239288352498,
+          "rmse": 103.15970457844482
+        },
+        "history_location": {
+          "mae": 27.23483831679273,
+          "rmse": 122.92134487058617
+        },
+        "median_all_history": {
+          "mae": 22.28915375446961,
+          "rmse": 120.8076389255464
+        }
+      },
+      "classifier": {
+        "threshold": 0.5,
+        "events": 383,
+        "true_positive": 296,
+        "false_positive": 68,
+        "false_negative": 87,
+        "precision": 0.8131868131868132,
+        "recall": 0.7728459530026109,
+        "average_precision": 0.8846324726564588,
+        "brier_score": 0.032345987462975644
+      },
+      "event_comparison": {
+        "persistence": {
+          "visits": 3356,
+          "events": 383,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 298,
+          "false_positive": 84,
+          "false_negative": 85,
+          "precision": 0.7801047120418848,
+          "recall": 0.7780678851174935
+        },
+        "seasonal_median": {
+          "visits": 3356,
+          "events": 383,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 290,
+          "false_positive": 59,
+          "false_negative": 93,
+          "precision": 0.830945558739255,
+          "recall": 0.7571801566579635
+        },
+        "ridge": {
+          "visits": 3356,
+          "events": 383,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 306,
+          "false_positive": 132,
+          "false_negative": 77,
+          "precision": 0.6986301369863014,
+          "recall": 0.7989556135770235
+        },
+        "boosting": {
+          "visits": 3356,
+          "events": 383,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 289,
+          "false_positive": 104,
+          "false_negative": 94,
+          "precision": 0.7353689567430025,
+          "recall": 0.7545691906005222
+        },
+        "boosting_absolute": {
+          "visits": 3356,
+          "events": 383,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 292,
+          "false_positive": 78,
+          "false_negative": 91,
+          "precision": 0.7891891891891892,
+          "recall": 0.762402088772846
+        },
+        "classifier": {
+          "visits": 3356,
+          "events": 383,
+          "decision_rule": "probability >= 0.5",
+          "true_positive": 296,
+          "false_positive": 68,
+          "false_negative": 87,
+          "precision": 0.8131868131868132,
+          "recall": 0.7728459530026109
+        }
+      }
+    },
+    {
+      "fit_end_year": 2019,
+      "forecast_year": 2020,
+      "training_rows": 29535,
+      "forecast_rows": 1129,
+      "eligible_stations": 438,
+      "forecast_stations": 371,
+      "regression": {
+        "persistence": {
+          "mae": 55.862798937112494,
+          "rmse": 232.59789594007174
+        },
+        "seasonal_median": {
+          "mae": 37.2651904340124,
+          "rmse": 168.3676617588108
+        },
+        "ridge": {
+          "mae": 64.55340676388164,
+          "rmse": 209.94233882037105
+        },
+        "boosting": {
+          "mae": 46.26826523167495,
+          "rmse": 148.3623831108563
+        },
+        "boosting_absolute": {
+          "mae": 43.07611158761663,
+          "rmse": 174.6606308716243
+        },
+        "history_only": {
+          "mae": 52.73943762385614,
+          "rmse": 212.45626083528364
+        },
+        "history_month": {
+          "mae": 54.10593812044932,
+          "rmse": 168.590524626299
+        },
+        "history_location": {
+          "mae": 50.57324220091783,
+          "rmse": 204.85131642086108
+        },
+        "median_all_history": {
+          "mae": 37.3682019486271,
+          "rmse": 168.58921069247936
+        }
+      },
+      "classifier": {
+        "threshold": 0.5,
+        "events": 180,
+        "true_positive": 132,
+        "false_positive": 31,
+        "false_negative": 48,
+        "precision": 0.8098159509202454,
+        "recall": 0.7333333333333333,
+        "average_precision": 0.8536498600833146,
+        "brier_score": 0.05238515926714226
+      },
+      "event_comparison": {
+        "persistence": {
+          "visits": 1129,
+          "events": 180,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 131,
+          "false_positive": 37,
+          "false_negative": 49,
+          "precision": 0.7797619047619048,
+          "recall": 0.7277777777777777
+        },
+        "seasonal_median": {
+          "visits": 1129,
+          "events": 180,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 133,
+          "false_positive": 17,
+          "false_negative": 47,
+          "precision": 0.8866666666666667,
+          "recall": 0.7388888888888889
+        },
+        "ridge": {
+          "visits": 1129,
+          "events": 180,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 149,
+          "false_positive": 66,
+          "false_negative": 31,
+          "precision": 0.6930232558139535,
+          "recall": 0.8277777777777777
+        },
+        "boosting": {
+          "visits": 1129,
+          "events": 180,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 141,
+          "false_positive": 58,
+          "false_negative": 39,
+          "precision": 0.7085427135678392,
+          "recall": 0.7833333333333333
+        },
+        "boosting_absolute": {
+          "visits": 1129,
+          "events": 180,
+          "decision_rule": "concentration > 120 mg/L",
+          "true_positive": 137,
+          "false_positive": 36,
+          "false_negative": 43,
+          "precision": 0.791907514450867,
+          "recall": 0.7611111111111111
+        },
+        "classifier": {
+          "visits": 1129,
+          "events": 180,
+          "decision_rule": "probability >= 0.5",
+          "true_positive": 132,
+          "false_positive": 31,
+          "false_negative": 48,
+          "precision": 0.8098159509202454,
+          "recall": 0.7333333333333333
+        }
+      }
+    }
+  ],
+  "pooled_descriptive_regression": {
+    "persistence": {
+      "mae": 31.167782684233387,
+      "rmse": 167.50281151682708
+    },
+    "seasonal_median": {
+      "mae": 23.40276893007094,
+      "rmse": 116.53681909768927
+    },
+    "ridge": {
+      "mae": 36.45650343302501,
+      "rmse": 145.49825810937583
+    },
+    "boosting": {
+      "mae": 29.921042632881786,
+      "rmse": 138.05503917023958
+    },
+    "boosting_absolute": {
+      "mae": 25.681073675093927,
+      "rmse": 132.30046830705737
+    },
+    "history_only": {
+      "mae": 31.608290455706776,
+      "rmse": 151.66574587362928
+    },
+    "history_month": {
+      "mae": 31.03185336077186,
+      "rmse": 146.35391338268093
+    },
+    "history_location": {
+      "mae": 30.56599581266238,
+      "rmse": 146.04598042825418
+    },
+    "median_all_history": {
+      "mae": 23.384899377443173,
+      "rmse": 116.22750608793213
+    }
+  },
+  "pooled_classifier": {
+    "threshold": 0.5,
+    "events": 1706,
+    "true_positive": 1311,
+    "false_positive": 339,
+    "false_negative": 395,
+    "precision": 0.7945454545454546,
+    "recall": 0.768464243845252,
+    "average_precision": 0.8596390628546428,
+    "brier_score": 0.03820187163852084
+  },
+  "configs": {
+    "ridge": {
+      "alpha": 0.1
+    },
+    "boosting": {
+      "max_leaf_nodes": 7,
+      "l2_regularization": 0.0,
+      "min_samples_leaf": 30
+    }
+  },
+  "features": [
+    "lag1",
+    "lag2",
+    "lag3",
+    "lag_mean",
+    "lag_std",
+    "days_since",
+    "latitude",
+    "longitude",
+    "month_sin",
+    "month_cos"
+  ],
+  "ablations": {
+    "history_only": [
+      "lag1",
+      "lag2",
+      "lag3",
+      "lag_mean",
+      "lag_std",
+      "days_since"
+    ],
+    "history_month": [
+      "lag1",
+      "lag2",
+      "lag3",
+      "lag_mean",
+      "lag_std",
+      "days_since",
+      "month_sin",
+      "month_cos"
+    ],
+    "history_location": [
+      "lag1",
+      "lag2",
+      "lag3",
+      "lag_mean",
+      "lag_std",
+      "days_since",
+      "latitude",
+      "longitude"
+    ]
+  },
+  "caveat": "Overlapping stations across folds; no independence or confirmatory significance claim",
+  "pooled_event_comparison": {
+    "persistence": {
+      "visits": 13814,
+      "events": 1706,
+      "decision_rule": "concentration > 120 mg/L",
+      "true_positive": 1322,
+      "false_positive": 384,
+      "false_negative": 384,
+      "precision": 0.7749120750293084,
+      "recall": 0.7749120750293084
+    },
+    "seasonal_median": {
+      "visits": 13814,
+      "events": 1706,
+      "decision_rule": "concentration > 120 mg/L",
+      "true_positive": 1213,
+      "false_positive": 223,
+      "false_negative": 493,
+      "precision": 0.8447075208913649,
+      "recall": 0.7110199296600235
+    },
+    "ridge": {
+      "visits": 13814,
+      "events": 1706,
+      "decision_rule": "concentration > 120 mg/L",
+      "true_positive": 1322,
+      "false_positive": 553,
+      "false_negative": 384,
+      "precision": 0.7050666666666666,
+      "recall": 0.7749120750293084
+    },
+    "boosting": {
+      "visits": 13814,
+      "events": 1706,
+      "decision_rule": "concentration > 120 mg/L",
+      "true_positive": 1322,
+      "false_positive": 453,
+      "false_negative": 384,
+      "precision": 0.7447887323943662,
+      "recall": 0.7749120750293084
+    },
+    "boosting_absolute": {
+      "visits": 13814,
+      "events": 1706,
+      "decision_rule": "concentration > 120 mg/L",
+      "true_positive": 1298,
+      "false_positive": 337,
+      "false_negative": 408,
+      "precision": 0.7938837920489297,
+      "recall": 0.7608440797186401
+    },
+    "classifier": {
+      "visits": 13814,
+      "events": 1706,
+      "decision_rule": "probability >= 0.5",
+      "true_positive": 1311,
+      "false_positive": 339,
+      "false_negative": 395,
+      "precision": 0.7945454545454546,
+      "recall": 0.768464243845252
+    }
+  }
+}

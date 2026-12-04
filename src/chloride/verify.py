@@ -141,7 +141,7 @@ def verify(results: Path, reference: Path, *, check_artifacts: bool = True) -> d
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, default=Path("results"))
-    parser.add_argument("--reference", type=Path, default=Path("docs/receipts"))
+    parser.add_argument("--reference", type=Path, default=Path("reference"))
     parser.add_argument(
         "--summary-only",
         action="store_true",

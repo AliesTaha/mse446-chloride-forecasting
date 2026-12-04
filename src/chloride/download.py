@@ -9,7 +9,7 @@ from pathlib import Path
 
 import requests
 
-DEFAULT_MANIFEST = Path("docs/receipts/source-manifest.json")
+DEFAULT_MANIFEST = Path("config/sources.json")
 
 
 def sha256_file(path: Path) -> str:
