@@ -1,0 +1,71 @@
+{
+  "input_chloride_rows": 50909,
+  "censored_rows": 284,
+  "quality_rejected_rows": 55,
+  "qualifier_counts": {
+    "": 50619,
+    "<T|<T": 74,
+    "<T": 65,
+    "<": 63,
+    "UHT": 35,
+    "RRV": 13,
+    "<=W": 11,
+    "UAL": 7,
+    "UIC": 6,
+    "<MDL": 5,
+    "<=W|<=W": 4,
+    "UPR": 4,
+    "AIN": 3
+  },
+  "exclusion_reason_counts": {
+    "rejected_quality": 55,
+    "invalid_date": 0,
+    "outside_study_years": 0,
+    "censored_excluded": 284,
+    "invalid_target": 125
+  },
+  "excluded_rows": 338,
+  "excluded_by_year": {
+    "2010": 55,
+    "2011": 24,
+    "2012": 24,
+    "2013": 9,
+    "2014": 18,
+    "2015": 5,
+    "2016": 12,
+    "2017": 8,
+    "2018": 2,
+    "2019": 7,
+    "2020": 5,
+    "2021": 23,
+    "2022": 13,
+    "2023": 38,
+    "2024": 25,
+    "2025": 70
+  },
+  "duplicate_rows_before_resolution": 285,
+  "ambiguous_coordinate_stations": [
+    "04001311502"
+  ],
+  "missing_coordinates": 34,
+  "retained_visits": 50425,
+  "retained_by_year": {
+    "2010": 2951,
+    "2011": 3166,
+    "2012": 3095,
+    "2013": 2686,
+    "2014": 2973,
+    "2015": 3091,
+    "2016": 3070,
+    "2017": 3335,
+    "2018": 3435,
+    "2019": 3437,
+    "2020": 1147,
+    "2021": 3505,
+    "2022": 3562,
+    "2023": 3653,
+    "2024": 3695,
+    "2025": 3624
+  },
+  "retained_stations": 522
+}

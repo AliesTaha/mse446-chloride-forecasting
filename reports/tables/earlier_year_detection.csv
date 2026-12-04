@@ -1,0 +1,4 @@
+Model,Detections,False alarms,Misses
+Seasonal median,1213,223,493
+Boosting regression,1322,453,384
+Classifier,1311,339,395

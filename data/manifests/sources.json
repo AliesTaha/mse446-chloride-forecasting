@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Data 2010 - 2018",
+    "url": "https://files.ontario.ca/moe_mapping/downloads/2Water/PWQMN/PWQMN_2010_2018a.csv",
+    "filename": "PWQMN_2010_2018a.csv",
+    "bytes": 106244784,
+    "sha256": "432c20f1f2dca17711a30f9cf65139c1d72f13288a44cf07b6e5e7a61c44cdfe",
+    "archive": "data/raw/PWQMN_2010_2018a.csv.gz",
+    "archive_sha256": "f7cb1e7d7f3ef2700b0f2291adacbd3aace70f640135ad046644228544c04353"
+  },
+  {
+    "name": "Data 2019 - March 2021",
+    "url": "https://files.ontario.ca/moe_mapping/downloads/2Water/PWQMN/PWQMN_2019-2021Marn.csv",
+    "filename": "PWQMN_2019-2021Marn.csv",
+    "bytes": 16589587,
+    "sha256": "befc9da868ade3a659f19ab5cf11b5e1bc563fa442f70066dab87251d4ee2584",
+    "archive": "data/raw/PWQMN_2019-2021Marn.csv.gz",
+    "archive_sha256": "65e5f2e30065a0ab49dd2e654994cb3139f02b1e074d0143a028739b39beb742"
+  },
+  {
+    "name": "Data March 2021 - 2024",
+    "url": "https://files.ontario.ca/moe_mapping/downloads/2Water/PWQMN/PWQMN_March22_2021-2024.csv",
+    "filename": "PWQMN_March22_2021-2024.csv",
+    "bytes": 47040923,
+    "sha256": "ba47814c86e6bea1b64417383a41b8c1908a888632b86ae8545c0eb15531ac99",
+    "archive": "data/raw/PWQMN_March22_2021-2024.csv.gz",
+    "archive_sha256": "2221486a5389a0c332b4555c9d9c4928d4c66184c9d3e86b958d290af47c64f5"
+  },
+  {
+    "name": "Data 2025",
+    "url": "https://files.ontario.ca/moe_mapping/downloads/2Water/PWQMN/PWQMN_2025.csv",
+    "filename": "PWQMN_2025.csv",
+    "bytes": 11509921,
+    "sha256": "2a6cb2875f2079786d853ea62315152c236e90c4db1be97cf9f1104183614cde",
+    "archive": "data/raw/PWQMN_2025.csv.gz",
+    "archive_sha256": "69762f217dc05bc028775a766af01296954fe06fc7f5c2dc6eb4e6bf7be0dbcb"
+  },
+  {
+    "name": "Coordinates",
+    "url": "https://files.ontario.ca/moe_mapping/downloads/2Water/PWQMN/PWQMN-Stations.csv",
+    "filename": "PWQMN-Stations.csv",
+    "bytes": 220898,
+    "sha256": "950f3e0b2b33b5c2ef31c2ebd43a93f58dd9a8ae289ad1ae5a4c9e5d7d751e54",
+    "archive": "data/raw/PWQMN-Stations.csv.gz",
+    "archive_sha256": "50fff157b2b7c4500780b8ca8ad3a39e81b595120981eb38e123369f1172a787"
+  }
+]

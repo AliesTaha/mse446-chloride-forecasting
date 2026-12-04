@@ -1,0 +1,15 @@
+model,params,mae,rmse
+ridge,{'alpha': 0.1},33.54863020998606,112.0143979214378
+ridge,{'alpha': 1.0},33.54881312655061,112.01452438044474
+ridge,{'alpha': 10.0},33.55064979748208,112.01582118008373
+ridge,{'alpha': 100.0},33.57190963948051,112.03185916393552
+ridge,{'alpha': 1000.0},33.96503164359062,112.39240757850743
+boosting,"{'max_leaf_nodes': 7, 'l2_regularization': 0.0, 'min_samples_leaf': 30}",25.731216360534187,95.32189713147628
+boosting,"{'max_leaf_nodes': 7, 'l2_regularization': 10.0, 'min_samples_leaf': 30}",25.834209548208356,96.26820531726635
+boosting,"{'max_leaf_nodes': 7, 'l2_regularization': 100.0, 'min_samples_leaf': 30}",25.905869950521748,95.06877851755243
+boosting,"{'max_leaf_nodes': 15, 'l2_regularization': 0.0, 'min_samples_leaf': 30}",25.757968647590843,96.17430231579013
+boosting,"{'max_leaf_nodes': 15, 'l2_regularization': 10.0, 'min_samples_leaf': 30}",25.794024719223923,97.48068188412317
+boosting,"{'max_leaf_nodes': 15, 'l2_regularization': 100.0, 'min_samples_leaf': 30}",26.012342994935107,96.72613300864103
+boosting,"{'max_leaf_nodes': 31, 'l2_regularization': 0.0, 'min_samples_leaf': 30}",26.425124884585284,100.97368231089321
+boosting,"{'max_leaf_nodes': 31, 'l2_regularization': 10.0, 'min_samples_leaf': 30}",26.080542152782087,98.8955714480246
+boosting,"{'max_leaf_nodes': 31, 'l2_regularization': 100.0, 'min_samples_leaf': 30}",25.812775698016193,96.19776080823794

@@ -1,0 +1,4 @@
+period,role,visits
+2010-2020,train,30664
+2021-2022,validation,6874
+2023-2025,test,10630
